@@ -4,6 +4,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 
 ## [Unreleased]
 
+## [1.17.0] — 2026-12-05
+
+### Added
+- **nextcore-starter** — `nextcore-starter` sets a repo up for AI agents working with GitHub in one command: the eight core
+  rules, four workflows (issue cycle Received → Handoff, commit message, decision inbox, six points of DONE), slash commands
+  (`/claim /handoff /done /decide`), git hooks (`commit-msg` runs `commit-trail`, `pre-commit` refuses secret files) and the
+  `github-bootstrap` templates. Writes the right pointer for Claude Code (`CLAUDE.md`), Codex (`AGENTS.md`) and Antigravity
+  (`GEMINI.md` + `.agent/workflows/`). Idempotent, `--dry-run`, never overwrites your own files. Tests: `tests/starter.test.mjs`.
+
 ## [1.16.0] — 2026-11-26
 
 ### Changed

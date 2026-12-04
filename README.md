@@ -28,6 +28,13 @@ Read https://github.com/kennetvn/nextcore-skills/blob/main/AGENTS.md, measure th
 tell me which skills fit and why, then install those for yourself.
 ```
 
+**New repo, working with GitHub?** One command installs the starter — core rules, issue/commit/decision/done workflows,
+slash commands and git hooks that block a commit without its cause and measurement (Claude Code, Codex, Antigravity):
+
+```bash
+npx -y -p github:kennetvn/nextcore-skills nextcore-starter            # --dry-run first if you like; --github adds labels + inbox
+```
+
 Install by hand for other agents: [install the skills](#install-the-skills). Sample output and the other six tools:
 [try it in one minute](#try-it-in-one-minute).
 

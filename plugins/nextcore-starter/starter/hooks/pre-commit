@@ -1,0 +1,11 @@
+#!/bin/sh
+# nextcore-starter: refuse to commit secrets / env files (any agent, any tool). Bypass: NEXTCORE_STARTER_BYPASS=1
+[ "$NEXTCORE_STARTER_BYPASS" = "1" ] && exit 0
+bad=$(git diff --cached --name-only --diff-filter=ACM | grep -E '(^|/)(\.env(\.[^/]*)?|id_rsa|id_ed25519|[^/]*\.pem|[^/]*\.p12|credentials\.json)$' | grep -v -E '\.env\.example$')
+if [ -n "$bad" ]; then
+  echo "nextcore-starter: refusing to commit secret-looking files:" >&2
+  echo "$bad" | sed 's/^/  - /' >&2
+  echo "Unstage them (git restore --staged <file>) and add the path to .gitignore. Emergency: NEXTCORE_STARTER_BYPASS=1" >&2
+  exit 1
+fi
+exit 0

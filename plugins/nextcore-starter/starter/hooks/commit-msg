@@ -1,0 +1,5 @@
+#!/bin/sh
+# nextcore-starter: rule 8 (cause + measurement in the commit) and the issue reference. Bypass in an emergency: NEXTCORE_STARTER_BYPASS=1
+[ "$NEXTCORE_STARTER_BYPASS" = "1" ] && exit 0
+ROOT="$(git rev-parse --show-toplevel)"
+exec node "$ROOT/.nextcore/tools/commit-trail.mjs" "$1"
