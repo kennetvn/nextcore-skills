@@ -107,11 +107,40 @@ is the expensive default, not the neutral one.
 
 ## 6. When there is work and nothing gets assigned
 
-Count before you change anything. For every waiting task, record the **first** reason it was not assigned (review
-level, score under the threshold, blocked by another task, wrong OS, no free slot, file collision, same-issue rule),
-then sort by count. Fix the largest reason first. Ours was not the lock at all: half the queue sat in review levels.
-A rule that holds back "the second task of an issue" should look at declared files and blocking phases, not at the
-issue number.
+The rule is simple: **a free slot, quota left and a task that fits ⇒ assigned within two minutes.** Anything else is a
+bug in the dispatcher, and it is measurable.
+
+Count before you change anything, and count from the raw event log, not from a summary counter. Our dashboard counter
+said 2 assignments in 24 hours; the event log had 484 assignments for 137 different tasks. Start from the log:
+
+| Measure | Where it came from | Ours |
+|---|---|---|
+| Time from "this tab is free" to "task sent" | one log line per request, with the delay | median ~114 s, worst 258 s |
+| Ticks skipped because the previous one was still running | one line per skip | 217 in a day; a tick took 47 s median, 133 s worst |
+| The same task assigned again and again | count assignments per task title | one test batch 35 times, 158 loop errors |
+| "Find work" scans on a machine that fits nothing in the queue | count per machine | 125 a day on one machine |
+| First reason each waiting task was not assigned | replay the book | half the queue sat in review levels |
+
+What we found, and the rule each one gave:
+
+- **Housekeeping never sits on the assignment path.** Every tick first reconciled the book against git and the issue
+  tracker, one issue at a time, before choosing who gets what. That step hit its 45-second limit 772 times a day,
+  and free tabs waited behind it. Answer a free tab from the book you already have; run reconciliation in the
+  background, cached, in parallel, and apply its result on the next tick. Re-check only the one cheap fact that
+  matters right before sending ("does this phase already have a commit?").
+- **Pin an OS only when the task must run there.** 16 of 25 ready tasks were pinned to Windows because they touched
+  the desktop app, although most only edited code and ran unit tests. The Mac had nothing to take and kept scanning
+  for work instead. Pin for build, package, end-to-end run or a measurement on that machine; editing code is any
+  machine with the repo.
+- **Classify a task by its brief, not by words in its title.** Our preparation step moved any task whose title said
+  "e2e" or "test batch" into the release test batch. Two code-fix tasks were parked there seconds after being marked
+  ready. A brief that says what to change and asks for a commit is a code task, whatever the title says.
+- **Stop repeats.** A task assigned three times in a day with the same outcome is not a task, it is a loop: stop it and
+  send it to review with the measured reason. A machine that fits nothing gets a written reason, not another scan.
+- **Watch the invariant itself.** Every tick, multiply free slots (machine online, quota above the floor) by tasks
+  that fit that machine. Above zero for more than two minutes ⇒ alert with the reason of the first task in the queue.
+- A rule that holds back "the second task of an issue" should look at declared files and blocking phases, not at the
+  issue number.
 
 Related: claims and the shared tree in `parallel-agents.md` · cutting an issue into phases in `task-sizing.md` ·
 the issue cycle in `github-workbench.md`.

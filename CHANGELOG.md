@@ -4,6 +4,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 
 ## [Unreleased]
 
+## [1.18.1] — 2026-12-06
+
+### Changed
+- **nextcore-workflow 1.5.1** — `phase-teamwork.md` §6 is now a dispatcher checklist: free slot + quota + a fitting task
+  ⇒ assigned within two minutes, measured from the raw event log (a summary counter said 2 assignments a day, the log
+  had 484). Rules from the measurement: reconciliation never sits on the assignment path (free tabs waited ~114 s
+  median behind it), pin an OS only when the task must run there (16 of 25 ready tasks were over-pinned), classify by
+  brief not title words, stop repeats after three, alert on the invariant.
+
 ## [1.18.0] — 2026-12-06
 
 ### Added

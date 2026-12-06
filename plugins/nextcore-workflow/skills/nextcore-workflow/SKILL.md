@@ -99,6 +99,9 @@ The real risk is not waiting on each other. It is the **shared git index**.
 - **Open the door once.** Post costly setup (worktree with deps, build, repro, root cause) with `issue-claim bench`;
   the next agent checks it instead of redoing it. Stuck on a small thing another agent has at hand: `issue-claim ask`.
   Details: `references/phase-teamwork.md`.
+- **Free slot + quota + a task that fits ⇒ assigned within two minutes.** Measure it from the raw event log (our summary
+  counter said 2 assignments a day, the log had 484). Keep reconciliation off the assignment path, pin an OS only when
+  the task must run there, classify tasks by brief not title words. Checklist: `references/phase-teamwork.md` §6.
 - **Commit with explicit paths.** Never `git add -A` / `git add .` — it swallows other sessions' work.
 - Pathspec protects *files*, not *hunks*: a shared file can hold another session's half-finished
   edit. Read `git diff HEAD -- <file>` before committing a shared file.
