@@ -73,8 +73,8 @@ test('issue-claim: only the holder renews or releases; release clears label and 
   const w = world({ 12: blank() });
   w.run('issue-claim', ['claim', '12', '--as', 'agent-a', '--ttl', '30m']);
   assert.equal(w.run('issue-claim', ['release', '12', '--as', 'agent-b']).status, 2);
-  assert.equal(w.run('issue-claim', ['renew', '12', '--as', 'agent-b']).status, 2);
-  const renew = w.run('issue-claim', ['renew', '12', '--as', 'agent-a', '--ttl', '3h', '--json']);
+  assert.equal(w.run('issue-claim', ['renew', '12', '--as', 'agent-b', '--progress', 'x']).status, 2);
+  const renew = w.run('issue-claim', ['renew', '12', '--as', 'agent-a', '--ttl', '3h', '--progress', 'api done, tests green', '--json']);
   assert.equal(renew.status, 0);
   const st = JSON.parse(w.run('issue-claim', ['status', '12', '--json']).stdout);
   assert.ok(Date.parse(st.until) - Date.now() > 2.9 * 36e5, 'renew moved the expiry');
@@ -97,9 +97,65 @@ test('issue-claim: release --close refuses unchecked items that name no issue th
   assert.equal(w.state().issues[12].state, 'closed');
 });
 
+test('issue-claim: phases of one issue are claimed in parallel; whole-issue and same-phase claims still collide', () => {
+  const w = world({ 12: blank() });
+  assert.equal(w.run('issue-claim', ['claim', '12', '--phase', 'P1', '--as', 'agent-a']).status, 0);
+  assert.equal(w.run('issue-claim', ['claim', '12', '--phase', 'P2', '--as', 'agent-b']).status, 0, 'another phase is free');
+  const same = w.run('issue-claim', ['claim', '12', '--phase', 'P1', '--as', 'agent-c']);
+  assert.equal(same.status, 2);
+  assert.match(same.stdout, /#12 phase P1 is claimed by agent-a/);
+  const whole = w.run('issue-claim', ['claim', '12', '--as', 'agent-c']);
+  assert.equal(whole.status, 2, 'whole issue blocked while a phase is live');
+  assert.match(whole.stdout, /phase P1[\s\S]*phase P2/);
+  const st = JSON.parse(w.run('issue-claim', ['status', '12', '--json']).stdout);
+  assert.equal(st.claims.length, 2);
+  assert.equal(w.run('issue-claim', ['status', '12', '--phase', 'P3']).status, 0, 'P3 is free');
+  assert.equal(w.run('issue-claim', ['release', '12', '--phase', 'P1', '--as', 'agent-a']).status, 0);
+  assert.deepEqual(w.state().issues[12].labels, ['status:in-progress'], 'label stays while P2 is live');
+  assert.equal(w.run('issue-claim', ['release', '12', '--phase', 'P2', '--as', 'agent-b', '--close']).status, 0);
+});
+
+test('issue-claim: a whole-issue claim blocks every phase; close is refused while another claim is live', () => {
+  const w = world({ 12: blank() });
+  w.run('issue-claim', ['claim', '12', '--as', 'agent-a']);
+  assert.equal(w.run('issue-claim', ['claim', '12', '--phase', 'P4', '--as', 'agent-b']).status, 2);
+  const v = world({ 13: blank() });
+  v.run('issue-claim', ['claim', '13', '--phase', 'P1', '--as', 'agent-a']);
+  v.run('issue-claim', ['claim', '13', '--phase', 'P2', '--as', 'agent-b']);
+  const r = v.run('issue-claim', ['release', '13', '--phase', 'P1', '--as', 'agent-a', '--close']);
+  assert.equal(r.status, 3);
+  assert.match(r.stdout, /still claimed[\s\S]*phase P2 is claimed by agent-b/);
+  assert.equal(v.state().issues[13].state, 'open');
+});
+
+test('issue-claim: renew without --progress is refused — a lock lives on work, not on a timer', () => {
+  const w = world({ 12: blank() });
+  w.run('issue-claim', ['claim', '12', '--as', 'agent-a']);
+  const r = w.run('issue-claim', ['renew', '12', '--as', 'agent-a']);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /renew needs --progress/);
+  assert.equal(w.state().issues[12].comments.length, 1, 'nothing posted');
+});
+
+test('issue-claim: ask stays open until answered; bench notes show in status', () => {
+  const w = world({ 12: blank() });
+  w.run('issue-claim', ['claim', '12', '--phase', 'P3', '--as', 'agent-a']);
+  const a = JSON.parse(w.run('issue-claim', ['ask', '12', '--phase', 'P3', '--as', 'agent-a', '--need', 'macOS e2e summary', '--json']).stdout);
+  w.run('issue-claim', ['bench', '12', '--phase', 'P1', '--as', 'agent-b', '--note', 'worktree .worktrees/wt-12 has deps installed']);
+  let st = JSON.parse(w.run('issue-claim', ['status', '12', '--json']).stdout);
+  assert.equal(st.asks.length, 1);
+  assert.equal(st.asks[0].need, 'macOS e2e summary');
+  assert.match(st.bench[0].note, /deps installed/);
+  assert.equal(w.run('issue-claim', ['answer', '12', '999', '--as', 'agent-b', '--note', 'x']).status, 2, 'unknown ask');
+  assert.equal(w.run('issue-claim', ['answer', '12', String(a.id), '--as', 'agent-b', '--note', '41 passed, log in comment']).status, 0);
+  st = JSON.parse(w.run('issue-claim', ['status', '12', '--json']).stdout);
+  assert.equal(st.asks.length, 0, 'answered ask is closed');
+  assert.equal(st.claims[0].by, 'agent-a', 'asking did not move the claim');
+});
+
 test('issue-claim: bad input answers in one line, no stack trace', () => {
   const w = world();
-  for (const a of [['grab', '12'], ['claim', 'x'], ['claim', '12', '--ttl', 'soon']]) {
+  for (const a of [['grab', '12'], ['claim', 'x'], ['claim', '12', '--ttl', 'soon'], ['claim', '12', '--phase', 'a b'], ['ask', '12'], ['answer', '12', 'x']]) {
     const r = w.run('issue-claim', a);
     assert.equal(r.status, 1, a.join(' '));
     assert.match(r.stderr, /^issue-claim: /);

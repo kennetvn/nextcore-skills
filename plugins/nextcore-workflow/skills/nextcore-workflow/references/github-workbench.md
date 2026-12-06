@@ -26,12 +26,17 @@ npx -y -p github:kennetvn/nextcore-skills github-bootstrap             # apply; 
 ### 1. Claim before the first line of code — `issue-claim`
 
 ```bash
-issue-claim status 12                         # exit 0 free, 3 held (prints who, until when)
-issue-claim claim 12 --as agent-a --ttl 4h    # comment with expiry + status:in-progress + assignee
+issue-claim status 12                         # live claims, open asks, workbench notes (exit 0 free, 3 held)
+issue-claim claim 12 --as agent-a --ttl 2h    # comment with expiry + status:in-progress + assignee
+issue-claim claim 12 --phase P3 --as agent-b  # one phase only: other phases stay free for other agents
 ```
 
 - The claim **comment** is the lock; the label and assignee make it visible in the list. No server, no database.
-- A claim **expires**. A crashed session cannot hold an issue forever; `renew` before the TTL if the work runs long.
+- A claim **expires**. A crashed session cannot hold an issue forever; `renew --progress "…"` before the TTL if the
+  work runs long. No progress to write ⇒ release, so the phase goes to someone who can move it.
+- An issue with phases is claimed per phase. A whole-issue claim blocks every phase; a phase claim blocks only the
+  same phase and the whole-issue claim. Workbench notes (`bench`) and help requests (`ask` / `answer`):
+  `phase-teamwork.md`.
 - A live claim by someone else blocks (exit 2). Pick another issue. Take over only after reading their claim and
   talking to them: `--force-with-lease <their comment id>` — a newer claim than the one you read makes it fail.
 - Two agents in the same second: both post, both re-read, the earlier comment wins, the later deletes itself.

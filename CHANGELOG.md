@@ -4,6 +4,21 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 
 ## [Unreleased]
 
+## [1.18.0] — 2026-12-06
+
+### Added
+- **nextcore-workflow 1.5.0** — several agents on one issue. `issue-claim claim <n> --phase P3` claims one phase:
+  phases run in parallel, a whole-issue claim still blocks every phase. `issue-claim bench` posts setup others can
+  reuse (worktree, build, repro, root cause): check it, do not redo it. `issue-claim ask` / `answer` hands a small
+  concrete need to whoever has it at hand, without moving the claim. `status` lists live claims, open asks and
+  workbench notes. New `references/phase-teamwork.md`, built on one morning's numbers: 243 tasks waiting, 5 of 30
+  agent slots working, claims renewed by a hook for up to 13 hours.
+
+### Changed
+- `issue-claim renew` needs `--progress "…"`: a claim stays alive through work, not a timer. Scripts or hooks that
+  renew blindly now exit 1. Default `--ttl` is 2h (was 4h). `release --close` is refused while another phase is claimed.
+- nextcore-starter `issue-cycle.md`: read `status` first, claim per phase, bench / ask / answer while working.
+
 ## [1.17.0] — 2026-12-05
 
 ### Added

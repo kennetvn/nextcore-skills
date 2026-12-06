@@ -160,7 +160,7 @@ fixes with Root cause + Measured ≥ 90%). A gate switched on cold against a 5% 
 |---|---|
 | Creating | one day of work or less, measurable "done when"; bigger ⇒ split now, not by whoever picks it up |
 | Hour 0 | claim + Received; read the known traps for the area before the first line |
-| Working | one terminal = one issue, continuously; commit + push per slice; release what is done |
+| Working | one terminal = one phase claim (`--phase`), continuously; commit + push per slice; release what is done |
 | 24 h | under half-way ⇒ comment the risk and change direction or split |
 | 48 h | not done by the six points ⇒ **do not close sloppily**: comment "Overdue" with the measured reason, what is done, and the remaining plan with times |
 
@@ -169,4 +169,4 @@ decision) — asked in the one decision inbox, while work that does not depend o
 
 **Concentrate, don't scatter.** One machine per issue leaves many issues half-done at once, all hitting the deadline.
 Put several workers on one issue's slices (with "blocks" relations in the right order) and let its slices go before a
-new issue's.
+new issue's. Each slice is claimed on its own and shares setup through workbench notes: `phase-teamwork.md`.

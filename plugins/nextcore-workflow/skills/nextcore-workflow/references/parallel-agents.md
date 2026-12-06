@@ -32,6 +32,10 @@ worktree, delete leftover folders.
 Each session claims an issue plus a file area (`claim <issue> --paths "<glob>"`), releases when done.
 A commit hook can refuse commits that mention an issue claimed by another session.
 
+An issue with phases is claimed **per phase** (`issue-claim claim 12 --phase P3`), so several agents work on it at
+once; the whole-issue claim is for issues without phases. A claim stays alive through progress notes, not a timer.
+Shared setup and small requests between agents: `phase-teamwork.md`.
+
 **But a free lock is not proof nobody is working.**
 **Happened:** a claim succeeded on an issue another session had been working on for hours without a
 lock. Both sessions built the same slice; each added a different column to the **production**
