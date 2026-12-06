@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 ## [Unreleased]
 
 ### Added
+- **nextcore-workflow 1.5.4 — shell trap: default `windowsHide` once, gate it with a scan test.** Extends the 1.5.3 row in `references/shell-traps.md`: wrap `child_process` at app start, keep explicit `windowsHide:false` for intentional windows, scan the source for new spawns without it, and note that `detached` children need `windowsHide` on their own children.
 - **nextcore-workflow 1.5.3 — shell trap: background processes must not open console windows.** One row in `references/shell-traps.md`: no `Start-Process` / `cmd /c start` / `Invoke-Item` for background work without `-WindowStyle Hidden`; Node spawns need `windowsHide: true`; verify by counting new console processes after a long run.
 
 ## [1.18.2] — 2026-12-06
