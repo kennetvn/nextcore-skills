@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 
 ## [Unreleased]
 
+### Added
+- **nextcore-workflow 1.5.3 — shell trap: background processes must not open console windows.** One row in `references/shell-traps.md`: no `Start-Process` / `cmd /c start` / `Invoke-Item` for background work without `-WindowStyle Hidden`; Node spawns need `windowsHide: true`; verify by counting new console processes after a long run.
+
 ## [1.18.2] — 2026-12-06
 
 ### Changed
