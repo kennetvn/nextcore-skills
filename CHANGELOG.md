@@ -4,6 +4,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 
 ## [Unreleased]
 
+## [1.18.2] — 2026-12-06
+
+### Changed
+- **nextcore-workflow 1.5.2** — `machine-hygiene.md`: background work has an owner and a deadline, and past the deadline
+  it is killed. A "timed out" step that only drops its result leaks child processes (measured: 13 git at once, a tag
+  lookup over 120 s, a step past its deadline 830 times in 26 h). Rules: abort signal per step that kills the process
+  tree, one run per step name, one app-wide cap on child processes with priorities, ask git once per batch.
+
 ## [1.18.1] — 2026-12-06
 
 ### Changed
