@@ -142,5 +142,29 @@ What we found, and the rule each one gave:
 - A rule that holds back "the second task of an issue" should look at declared files and blocking phases, not at the
   issue number.
 
+## 7. An answer needs evidence, and someone grades the conversation
+
+A bench that only stores messages proves nothing. On our own fleet, 50 comments over three team issues held zero
+agent-to-agent messages: every exchange went through the coordinator, and the "teamwork" was a star, not a team.
+Once ask/answer exists, check that it is used and that it is right.
+
+- **An answer carries evidence**: a commit sha, `file:line`, or a measurement with its unit. "Done", "ok", "green"
+  is not evidence. An answer without it is flagged, not trusted.
+- **Every ask gets graded** by the coordinator (a pure function over the thread, so it can be tested): answered or
+  not, how long it took, whether the answer has evidence, whether it led to a phase being reassigned, whether it
+  took a file area another phase holds, whether another phase rejected it.
+- **Red flags become one event each** for the coordinator, raised once (store the flag key), so an open ask older than
+  15 minutes is noticed without being repeated every minute. Late (over 30 minutes) is a yellow note, not an event.
+- **Show the thread where the group is shown**: a timeline of ask then answer, filter by phase and by red flag, a jump
+  to the tab that wrote it, and the live claims of the group. Mirror a short summary to the issue as ONE comment that
+  is edited in place.
+- **A group card says why it is a group.** Phases of one issue: "same issue". Phases of several issues joined by a
+  shared file area: say "grouped by files: #A + #B". Never print "same issue" over a card that holds another issue.
+- **Hide dead claims when displaying** (no heartbeat for an hour and no running work on the issue); releasing them stays
+  the claim tool's job.
+
+Measure whether it pays off per phase: time from assignment to done, times it was reassigned, quota spent, asks the
+group solved itself, reply delay, against doing a task of the same size alone.
+
 Related: claims and the shared tree in `parallel-agents.md` · cutting an issue into phases in `task-sizing.md` ·
 the issue cycle in `github-workbench.md`.
