@@ -1,8 +1,16 @@
 <p align="center"><img src="docs/hero.svg" width="100%" alt="nextcore-skills — AI agents that ship UI and APIs that hold up. Skills and zero-dependency checks learned on a live product: design, dev, workflow."></p>
 
-Three skills an AI coding agent follows — **design**, **dev**, **workflow** — and seven small checks you can run on your
-own project in a minute: Next.js, Laravel, plain PHP, Django, Rails, Vue, anything that renders HTML. Learned on
-[homestaynextcore.org](https://homestaynextcore.org), a live booking platform that AI agents built and still run.
+Four skills an AI coding agent follows — **design**, **dev**, **workflow**, **deploy** — a **starter** that sets a repo
+up for agents in one command, and eleven small checks you can run on your own project in a minute: Next.js, Laravel,
+plain PHP, Django, Rails, Vue, anything that renders HTML. Learned on [homestaynextcore.org](https://homestaynextcore.org),
+a live booking platform that AI agents built and still run.
+
+| You want… | Start with |
+|---|---|
+| to know if this fits your project | `npx -y -p github:kennetvn/nextcore-skills nextcore measure` — read-only, nothing sent |
+| your agent to follow the rules | [install the skills](#install-the-skills) that `measure` recommends |
+| rules a commit cannot skip (cause + measurement in every fix, claim before work, done = 6 points) | [`nextcore-starter`](#quick-start): core rules, slash commands, git hooks |
+| the rules enforced while agents run on their own, across machines and AI accounts | [NextCore Browser](#run-the-rules-on-autopilot-nextcore-browser) |
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0293DA.svg)](LICENSE)
 [![test](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml/badge.svg)](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml)
@@ -38,7 +46,7 @@ npx -y -p github:kennetvn/nextcore-skills nextcore-starter            # --dry-ru
 Install by hand for other agents: [install the skills](#install-the-skills). Sample output and the other six tools:
 [try it in one minute](#try-it-in-one-minute).
 
-## The three skills
+## The four skills
 
 ![How the skills fit together: size → discover → spec + draw → critique → contract → build 1:1 → audit → validate; incidents become cases, rules and checks.](docs/pipeline.svg)
 
@@ -249,12 +257,31 @@ changed before it updates. What an agent should do after installing: [AGENTS.md 
 | changing a screen that already exists, or leaving an old design tool | nextcore-design: [baseline and delta](plugins/nextcore-design/skills/nextcore-design/references/baseline-and-delta.md) · [migrating drawings](plugins/nextcore-design/skills/nextcore-design/references/migrating-drawings.md) |
 | an AI agent asked "is this useful for my project?" | [AGENTS.md](AGENTS.md): measure the project first, then recommend |
 
+## Run the rules on autopilot: NextCore Browser
+
+Skills are text an agent reads; hooks catch a bad commit. Neither one notices an agent that stopped half-way, says
+"done" without proof, or sits idle because an AI account hit its limit. On the product these rules came from, that
+part is run by [NextCore Browser](https://nextcoreops.com/en/nextcore-browser/), a desktop app from the same team
+(Windows, macOS, Linux; paid per machine). What it adds on top of the skills:
+
+| Rule in the skills | With skills + hooks only | In NextCore Browser |
+|---|---|---|
+| work from issues, one owner per task | the agent claims by hand (`issue-claim`) | a task book hands each issue to an idle agent tab on one of your machines; one task, one tab |
+| evidence before "done" | you read the handoff and check it | a lead agent checks the handoff (commit on origin, tests, measurement) and sends it back when the proof is missing |
+| keep working, don't stop at the first error | you notice the stall | stalled or blocked tabs show up on one board; work moves to another machine, model or AI account |
+| several agents on one repo | worktrees + scoped commits | the same, plus file locks per task across machines |
+| draw the screen before the code | HTML prototypes in a folder | prototypes stored with versions, notes and share links; measured in real browser profiles at phone, tablet and desktop widths |
+| ask a person only for what an agent cannot decide | an issue labelled for the owner | one inbox for owner decisions, read on desktop or phone |
+
+The skills stay free and work without it. NextCore Browser is for when you run several agents for hours and want the
+rules held without watching each tab.
+
 ## Built with these skills
 
 | Product | What it is | Stack |
 |---|---|---|
 | [homestaynextcore.org](https://homestaynextcore.org) | homestay booking in Vietnam, plus browser extensions for its operators; where every rule here was measured | Next.js, Prisma, MySQL, Chrome extensions |
-| [NextCore Browser](https://homestaynextcore.org/nextcore-browser) | desktop app for running many browser profiles side by side, each with its own sign-ins, cookies and proxy; AI agents drive it over MCP. Every screen drawn before it was coded, with these skills | Electron, React, TypeScript, Playwright, MCP; Windows, macOS, Linux |
+| [NextCore Browser](https://nextcoreops.com/en/nextcore-browser/) | desktop app for running many browser profiles side by side, each with its own sign-ins, cookies and proxy; AI agents drive it over MCP. Every screen drawn before it was coded, with these skills | Electron, React, TypeScript, Playwright, MCP; Windows, macOS, Linux |
 
 Using the skills or tools on something real? [Add your product](https://github.com/kennetvn/nextcore-skills/issues/new?template=showcase.yml)
 — one line on what it is, your stack, and (if you have one) a number that changed. Lessons from products listed here

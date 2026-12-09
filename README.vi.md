@@ -1,9 +1,17 @@
 <p align="center"><img src="docs/hero.svg" width="100%" alt="nextcore-skills — agent AI giao UI và API chạy được lâu. Skill và công cụ kiểm không phụ thuộc thư viện, rút ra từ một sản phẩm đang chạy: design, dev, workflow."></p>
 
-Ba skill để agent viết code bằng AI làm theo — **design**, **dev**, **workflow** — và bảy cổng kiểm nhỏ bạn chạy được
-trên dự án của mình trong một phút: Next.js, Laravel, PHP thuần, Django, Rails, Vue, bất cứ thứ gì render ra HTML. Rút
-ra từ [homestaynextcore.org](https://homestaynextcore.org), một nền tảng đặt phòng đang chạy thật, do các agent AI viết
-và vẫn vận hành.
+Bốn skill để agent viết code bằng AI làm theo — **design**, **dev**, **workflow**, **deploy** — một bộ **starter** dựng
+repo cho agent trong một lệnh, và mười một cổng kiểm nhỏ bạn chạy được trên dự án của mình trong một phút: Next.js,
+Laravel, PHP thuần, Django, Rails, Vue, bất cứ thứ gì render ra HTML. Rút ra từ
+[homestaynextcore.org](https://homestaynextcore.org), một nền tảng đặt phòng đang chạy thật, do các agent AI viết và vẫn
+vận hành.
+
+| Bạn muốn… | Bắt đầu với |
+|---|---|
+| biết bộ này có hợp dự án không | `npx -y -p github:kennetvn/nextcore-skills nextcore measure` — chỉ đọc, không gửi gì đi |
+| agent làm theo quy tắc | [cài skill](#cài-skill) mà `measure` khuyên |
+| quy tắc mà commit không lách được (sửa lỗi phải nêu gốc + số đo, nhận việc trước khi làm, xong = 6 điểm) | [`nextcore-starter`](#bắt-đầu-nhanh): quy tắc lõi, lệnh slash, git hook |
+| quy tắc được giữ cả khi agent tự chạy, trên nhiều máy và nhiều tài khoản AI | [NextCore Browser](#chạy-quy-tắc-tự-động-nextcore-browser) |
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0293DA.svg)](LICENSE)
 [![test](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml/badge.svg)](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml)
@@ -16,7 +24,7 @@ và vẫn vận hành.
 ```bash
 # Claude Code — thêm skill
 /plugin marketplace add kennetvn/nextcore-skills
-/plugin install nextcore-design@nextcore      # thêm: nextcore-dev, nextcore-workflow
+/plugin install nextcore-design@nextcore      # thêm: nextcore-dev, nextcore-workflow, deploy-integration
 
 # Dự án bất kỳ, stack bất kỳ — đo, xem skill nào hợp (không cài, không gửi gì đi)
 npx -y -p github:kennetvn/nextcore-skills nextcore measure
@@ -29,9 +37,16 @@ npx -y -p github:kennetvn/nextcore-skills nextcore measure
 cho tôi biết skill nào hợp và vì sao, rồi tự cài những skill đó cho bạn.
 ```
 
+**Repo mới, làm việc qua GitHub?** Một lệnh cài bộ starter — quy tắc lõi, quy trình issue/commit/quyết định/xong, lệnh
+slash và git hook chặn commit thiếu nguyên nhân và số đo (Claude Code, Codex, Antigravity):
+
+```bash
+npx -y -p github:kennetvn/nextcore-skills nextcore-starter            # --dry-run để xem trước; --github thêm nhãn + hộp thư quyết định
+```
+
 Cài tay cho agent khác: [cài skill](#cài-skill). Kết quả mẫu và sáu công cụ còn lại: [thử trong một phút](#thử-trong-một-phút).
 
-## Ba skill
+## Bốn skill
 
 ![Các skill khớp với nhau thế nào: xác định cỡ → tìm hiểu vấn đề → đặc tả + vẽ → phản biện → hợp đồng API → thi công 1:1 → kiểm → kiểm chứng; sự cố thành case, quy tắc và cổng kiểm.](docs/pipeline.svg)
 
@@ -243,12 +258,31 @@ cập nhật. Agent làm gì sau khi cài: [AGENTS.md §4](AGENTS.md#4-use--afte
 | người sửa một màn đã có, hoặc rời công cụ thiết kế cũ | nextcore-design: [bản vẽ gốc và delta](plugins/nextcore-design/skills/nextcore-design/references/baseline-and-delta.md) · [chuyển bản vẽ](plugins/nextcore-design/skills/nextcore-design/references/migrating-drawings.md) |
 | một agent AI được hỏi "cái này có ích cho dự án của tôi không?" | [AGENTS.md](AGENTS.md): đo dự án trước, rồi mới khuyến nghị |
 
+## Chạy quy tắc tự động: NextCore Browser
+
+Skill là chữ cho agent đọc; hook bắt commit sai. Cả hai không thấy được agent dừng giữa chừng, báo «xong» mà không có
+bằng chứng, hay ngồi im vì tài khoản AI hết lượt. Trên sản phẩm sinh ra các quy tắc này, phần đó do
+[NextCore Browser](https://nextcoreops.com/vi/nextcore-browser/) chạy — app máy tính của cùng nhóm (Windows, macOS,
+Linux; tính phí theo máy). Nó thêm gì so với skill:
+
+| Quy tắc trong skill | Chỉ có skill + hook | Trong NextCore Browser |
+|---|---|---|
+| làm theo issue, mỗi việc một người nhận | agent tự nhận (`issue-claim`) | sổ việc giao từng issue cho tab agent đang rảnh trên một trong các máy của bạn; một việc một tab |
+| bằng chứng trước khi báo xong | bạn tự đọc bàn giao và kiểm | agent trưởng kiểm bàn giao (commit đã lên origin, test, số đo), thiếu bằng chứng thì trả lại |
+| làm tiếp, không dừng ở lỗi đầu tiên | bạn tự phát hiện agent đứng | tab đứng hay bị chặn hiện trên một bảng; việc chuyển sang máy, model hoặc tài khoản AI khác |
+| nhiều agent trên một repo | worktree + commit theo tệp | như vậy, cộng khoá tệp theo việc giữa các máy |
+| vẽ màn trước khi code | bản mẫu HTML trong thư mục | bản mẫu lưu kèm phiên bản, ghi chú, link chia sẻ; đo trên profile trình duyệt thật ở khổ điện thoại, máy tính bảng, desktop |
+| chỉ hỏi người những gì agent không tự quyết được | issue gắn nhãn cho chủ | một hộp thư quyết định cho chủ, xem trên máy tính hoặc điện thoại |
+
+Skill vẫn miễn phí và chạy được không cần nó. NextCore Browser dành cho lúc bạn chạy nhiều agent hàng giờ và muốn quy
+tắc được giữ mà không phải canh từng tab.
+
 ## Sản phẩm dùng các skill này
 
 | Sản phẩm | Là gì | Stack |
 |---|---|---|
 | [homestaynextcore.org](https://homestaynextcore.org) | đặt phòng homestay ở Việt Nam, kèm các extension trình duyệt cho người vận hành; nơi mọi quy tắc ở đây được đo | Next.js, Prisma, MySQL, Chrome extension |
-| [NextCore Browser](https://homestaynextcore.org/nextcore-browser) | app máy tính chạy nhiều hồ sơ trình duyệt song song, mỗi hồ sơ có đăng nhập, cookie và proxy riêng; agent AI điều khiển qua MCP. Mọi màn được vẽ trước khi code, bằng các skill này | Electron, React, TypeScript, Playwright, MCP; Windows, macOS, Linux |
+| [NextCore Browser](https://nextcoreops.com/vi/nextcore-browser/) | app máy tính chạy nhiều hồ sơ trình duyệt song song, mỗi hồ sơ có đăng nhập, cookie và proxy riêng; agent AI điều khiển qua MCP. Mọi màn được vẽ trước khi code, bằng các skill này | Electron, React, TypeScript, Playwright, MCP; Windows, macOS, Linux |
 
 Bạn đang dùng skill hoặc công cụ cho một sản phẩm thật? [Thêm sản phẩm của bạn](https://github.com/kennetvn/nextcore-skills/issues/new?template=showcase.yml):
 một dòng nói nó là gì, stack, và (nếu có) một con số đã thay đổi. Bài học đến từ sản phẩm có trong bảng này được ghi
