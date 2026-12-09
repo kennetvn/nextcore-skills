@@ -263,7 +263,7 @@ changed before it updates. What an agent should do after installing: [AGENTS.md 
 
 Skills are text an agent reads; hooks catch a bad commit. Neither one notices an agent that stopped half-way, says
 "done" without proof, or sits idle because an AI account hit its limit. On the product these rules came from, that
-part is run by [NextCore Browser](https://nextcoreops.com/en/nextcore-browser/), a desktop app from the same team
+part is run by [NextCore Browser](https://nextcoreops.com/en/nextcore-browser/) and its [Command](https://nextcoreops.com/en/nextcore-command/) task queue, from the same team ([NextCore Ops](#who-maintains-this-nextcore-ops))
 (Windows, macOS, Linux; paid per machine). What it adds on top of the skills:
 
 | Rule in the skills | With skills + hooks only | In NextCore Browser |
@@ -304,6 +304,20 @@ this from scratch — not a market price, revenue or a valuation. Read it as an 
 and AI-written code tends to have more lines per feature than hand-written code, so it overstates. The gap between that
 estimate and what actually happened is not a measurement of what the skills did — see
 [what these numbers show](#what-these-numbers-show-and-what-they-dont).
+
+## Who maintains this: NextCore Ops
+
+[NextCore Ops](https://nextcoreops.com/en/) is the small engineering team in Da Lat, Vietnam, that wrote these skills
+while building and running the products above. Everything here is measured on systems the team uses every day.
+
+| | What it is |
+|---|---|
+| [NextCore Browser](https://nextcoreops.com/en/nextcore-browser/) | the desktop app: many browser profiles for people and agents, one main machine running agents across many machines |
+| [NextCore Command](https://nextcoreops.com/en/nextcore-command/) | inside NextCore Browser: a task queue tied to issues that scores work, hands it to an idle agent tab on the right machine and checks the commit before closing |
+| [NextCore Design](https://nextcoreops.com/en/nextcore-design/) | inside NextCore Browser: agents draw every screen in 5 states × 4 widths over MCP before the code is written |
+| [Services](https://nextcoreops.com/en/services/) | custom web, desktop and mobile software and AI-agent automation, built with the same rules — [tell us about your project](https://nextcoreops.com/en/contact/) |
+
+The skills, checks and cases in this repo stay MIT and free; none of them needs a NextCore Ops product or account.
 
 ## Contribute
 

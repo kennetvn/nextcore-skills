@@ -264,7 +264,7 @@ cập nhật. Agent làm gì sau khi cài: [AGENTS.md §4](AGENTS.md#4-use--afte
 
 Skill là chữ cho agent đọc; hook bắt commit sai. Cả hai không thấy được agent dừng giữa chừng, báo «xong» mà không có
 bằng chứng, hay ngồi im vì tài khoản AI hết lượt. Trên sản phẩm sinh ra các quy tắc này, phần đó do
-[NextCore Browser](https://nextcoreops.com/vi/nextcore-browser/) chạy — app máy tính của cùng nhóm (Windows, macOS,
+[NextCore Browser](https://nextcoreops.com/vi/nextcore-browser/) cùng hàng đợi việc [Command](https://nextcoreops.com/vi/nextcore-command/) chạy — app máy tính của cùng nhóm ([NextCore Ops](#ai-duy-trì-repo-này-nextcore-ops)) (Windows, macOS,
 Linux; tính phí theo máy). Nó thêm gì so với skill:
 
 | Quy tắc trong skill | Chỉ có skill + hook | Trong NextCore Browser |
@@ -305,6 +305,20 @@ không phải giá thị trường, doanh thu hay định giá công ty. Hãy đ
 viết thường nhiều dòng hơn cho cùng một tính năng so với code viết tay, nên con số bị đội lên. Khoảng cách giữa ước
 tính đó và những gì đã thực sự diễn ra không phải phép đo tác dụng của skill — xem
 [các con số này chứng minh gì](#các-con-số-này-chứng-minh-gì-và-không-chứng-minh-gì).
+
+## Ai duy trì repo này: NextCore Ops
+
+[NextCore Ops](https://nextcoreops.com/vi/) là nhóm kỹ sư nhỏ ở Đà Lạt đã viết các skill này trong lúc dựng và vận hành
+những sản phẩm ở trên. Mọi thứ ở đây được đo trên chính hệ thống nhóm dùng hằng ngày.
+
+| | Là gì |
+|---|---|
+| [NextCore Browser](https://nextcoreops.com/vi/nextcore-browser/) | app máy tính: nhiều profile trình duyệt cho người và agent, một máy chính điều phối agent trên nhiều máy |
+| [NextCore Command](https://nextcoreops.com/vi/nextcore-command/) | nằm trong NextCore Browser: hàng đợi việc gắn với issue, chấm điểm việc, giao cho tab agent rảnh đúng máy, kiểm commit trước khi đóng |
+| [NextCore Design](https://nextcoreops.com/vi/nextcore-design/) | nằm trong NextCore Browser: agent vẽ mỗi màn đủ 5 trạng thái × 4 khổ qua MCP trước khi viết mã |
+| [Dịch vụ](https://nextcoreops.com/vi/services/) | làm phần mềm web, máy tính, di động theo yêu cầu và tự động hoá bằng AI agent, theo đúng các quy tắc này — [kể cho chúng tôi về dự án của bạn](https://nextcoreops.com/vi/contact/) |
+
+Skill, công cụ kiểm và case trong repo vẫn theo giấy phép MIT, miễn phí; không cái nào cần sản phẩm hay tài khoản NextCore Ops.
 
 ## Đóng góp
 
