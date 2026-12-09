@@ -260,6 +260,8 @@ cập nhật. Agent làm gì sau khi cài: [AGENTS.md §4](AGENTS.md#4-use--afte
 
 ## Chạy quy tắc tự động: NextCore Browser
 
+![Issue GitHub vào sổ việc, rồi tới tab agent rảnh trên một trong các máy của bạn; bàn giao (commit, test, số đo) được agent trưởng kiểm: thiếu bằng chứng thì trả lại, đủ thì đóng issue. Tab đứng hoặc tài khoản AI hết lượt thì việc chuyển sang máy, model hoặc tài khoản khác; chỉ những gì agent không tự quyết được mới tới hộp thư chủ.](docs/autopilot.vi.svg)
+
 Skill là chữ cho agent đọc; hook bắt commit sai. Cả hai không thấy được agent dừng giữa chừng, báo «xong» mà không có
 bằng chứng, hay ngồi im vì tài khoản AI hết lượt. Trên sản phẩm sinh ra các quy tắc này, phần đó do
 [NextCore Browser](https://nextcoreops.com/vi/nextcore-browser/) chạy — app máy tính của cùng nhóm (Windows, macOS,

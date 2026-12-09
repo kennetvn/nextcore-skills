@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-labelledby="t d">
+  <title id="t">The rules on autopilot with NextCore Browser</title>
+  <desc id="d">A GitHub issue goes into the task book, which hands it to an idle agent tab on one of your machines. The agent hands off a commit, tests and a measurement. A lead agent checks the proof: missing proof sends the task back, a passed check closes it on the issue. A stalled tab or an AI account at its limit moves the task to another machine, model or account. Only decisions an agent cannot make reach the owner inbox.</desc>
+  <style>
+    :root { --bg:#FFFFFF; --ink:#16181D; --soft:#4A5260; --line:#DCE3EA; --card:#F5F8FB; --brand:#0277B3; --brandbg:#E6F4FB; --ok:#1A7F37; --okbg:#E8F5EC; --warn:#9A6700; --warnbg:#FFF6DB; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#0D1117; --ink:#E6EDF3; --soft:#9AA4B2; --line:#30363D; --card:#161B22; --brand:#4FB8EC; --brandbg:#0F2533; --ok:#56D364; --okbg:#0F2A17; --warn:#E3B341; --warnbg:#2B2110; }
+    }
+    text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: var(--ink); }
+    .soft { fill: var(--soft); }
+    .step { fill: var(--card); stroke: var(--line); }
+    .key { fill: var(--brandbg); stroke: var(--brand); }
+    .ok { fill: var(--okbg); stroke: var(--ok); }
+    .warn { fill: var(--warnbg); stroke: var(--warn); }
+    .arrow { stroke: var(--soft); stroke-width: 2; fill: none; marker-end: url(#a); }
+    .back { stroke: var(--warn); stroke-width: 2; fill: none; stroke-dasharray: 6 5; marker-end: url(#w); }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker>
+    <marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--warn)"/></marker>
+  </defs>
+  <rect width="1200" height="380" rx="16" fill="var(--bg)" stroke="var(--line)"/>
+
+  <text x="24" y="36" font-size="15" font-weight="600" class="soft">SKILLS + HOOKS SET THE RULES · NEXTCORE BROWSER KEEPS THEM WHILE YOU ARE AWAY</text>
+
+  <g font-size="18" font-weight="600" text-anchor="middle">
+    <rect class="step" x="24" y="64" width="150" height="96" rx="12"/><text x="99" y="104">GitHub issue</text><text x="99" y="130" class="soft" font-size="14" font-weight="400">done when…</text>
+    <rect class="key" x="206" y="64" width="160" height="96" rx="12"/><text x="286" y="104">Task book</text><text x="286" y="130" class="soft" font-size="14" font-weight="400">one task, one tab</text>
+    <rect class="key" x="398" y="64" width="190" height="96" rx="12"/><text x="493" y="98">Idle agent tab</text>
+    <g font-size="13" font-weight="500"><rect x="414" y="114" width="48" height="26" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="438" y="132">PC 1</text><rect x="469" y="114" width="48" height="26" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="493" y="132">Mac</text><rect x="524" y="114" width="48" height="26" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="548" y="132">PC 2</text></g>
+    <rect class="step" x="620" y="64" width="170" height="96" rx="12"/><text x="705" y="104">Handoff</text><text x="705" y="130" class="soft" font-size="14" font-weight="400">commit · test · number</text>
+    <rect class="key" x="822" y="64" width="170" height="96" rx="12"/><text x="907" y="104">Lead agent</text><text x="907" y="130" class="soft" font-size="14" font-weight="400">checks the proof</text>
+    <rect class="ok" x="1024" y="64" width="152" height="96" rx="12"/><text x="1100" y="104">Done</text><text x="1100" y="130" class="soft" font-size="14" font-weight="400">closed on the issue</text>
+  </g>
+  <g class="arrow"><path d="M174 112H202"/><path d="M366 112H394"/><path d="M588 112H616"/><path d="M790 112H818"/><path d="M992 112H1020"/></g>
+
+  <path class="back" d="M907 160V212H500V164"/>
+  <rect x="610" y="196" width="190" height="32" rx="16" fill="var(--bg)" stroke="var(--warn)"/>
+  <text x="705" y="217" text-anchor="middle" font-size="14" font-weight="600" fill="var(--warn)">no proof → sent back</text>
+
+  <path class="back" d="M440 160V262H330"/>
+  <rect class="warn" x="40" y="238" width="290" height="50" rx="12"/>
+  <text x="185" y="260" text-anchor="middle" font-size="15" font-weight="600">Stalled or limit hit</text>
+  <text x="185" y="279" text-anchor="middle" font-size="13" class="soft">→ another machine · model · AI account</text>
+
+  <rect class="step" x="806" y="238" width="370" height="50" rx="12"/>
+  <text x="991" y="260" text-anchor="middle" font-size="15" font-weight="600">Owner inbox · desktop or phone</text>
+  <text x="991" y="279" text-anchor="middle" font-size="13" class="soft">only what an agent cannot decide</text>
+
+  <rect x="24" y="312" width="1152" height="44" rx="22" fill="var(--bg)" stroke="var(--line)"/>
+  <text x="600" y="340" text-anchor="middle" font-size="15">Skills and checks stay free and work without it · NextCore Browser is a paid desktop app (Windows · macOS · Linux)</text>
+</svg>

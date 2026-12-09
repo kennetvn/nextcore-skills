@@ -259,6 +259,8 @@ changed before it updates. What an agent should do after installing: [AGENTS.md 
 
 ## Run the rules on autopilot: NextCore Browser
 
+![A GitHub issue goes to the task book, then to an idle agent tab on one of your machines; the handoff (commit, test, number) is checked by a lead agent: missing proof is sent back, a passed check closes the issue. A stalled tab or an AI account at its limit moves the task to another machine, model or account; only decisions an agent cannot make reach the owner inbox.](docs/autopilot.svg)
+
 Skills are text an agent reads; hooks catch a bad commit. Neither one notices an agent that stopped half-way, says
 "done" without proof, or sits idle because an AI account hit its limit. On the product these rules came from, that
 part is run by [NextCore Browser](https://nextcoreops.com/en/nextcore-browser/), a desktop app from the same team

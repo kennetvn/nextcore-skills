@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-labelledby="t d">
+  <title id="t">Quy tắc chạy tự động với NextCore Browser</title>
+  <desc id="d">Issue GitHub vào sổ việc, sổ việc giao cho tab agent đang rảnh trên một trong các máy của bạn. Agent bàn giao commit, test và số đo. Agent trưởng kiểm bằng chứng: thiếu thì trả lại, đủ thì đóng trên issue. Tab đứng hay tài khoản AI hết lượt thì việc chuyển sang máy, model hoặc tài khoản khác. Chỉ những gì agent không tự quyết được mới tới hộp thư của chủ.</desc>
+  <style>
+    :root { --bg:#FFFFFF; --ink:#16181D; --soft:#4A5260; --line:#DCE3EA; --card:#F5F8FB; --brand:#0277B3; --brandbg:#E6F4FB; --ok:#1A7F37; --okbg:#E8F5EC; --warn:#9A6700; --warnbg:#FFF6DB; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#0D1117; --ink:#E6EDF3; --soft:#9AA4B2; --line:#30363D; --card:#161B22; --brand:#4FB8EC; --brandbg:#0F2533; --ok:#56D364; --okbg:#0F2A17; --warn:#E3B341; --warnbg:#2B2110; }
+    }
+    text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: var(--ink); }
+    .soft { fill: var(--soft); }
+    .step { fill: var(--card); stroke: var(--line); }
+    .key { fill: var(--brandbg); stroke: var(--brand); }
+    .ok { fill: var(--okbg); stroke: var(--ok); }
+    .warn { fill: var(--warnbg); stroke: var(--warn); }
+    .arrow { stroke: var(--soft); stroke-width: 2; fill: none; marker-end: url(#a); }
+    .back { stroke: var(--warn); stroke-width: 2; fill: none; stroke-dasharray: 6 5; marker-end: url(#w); }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker>
+    <marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--warn)"/></marker>
+  </defs>
+  <rect width="1200" height="380" rx="16" fill="var(--bg)" stroke="var(--line)"/>
+
+  <text x="24" y="36" font-size="15" font-weight="600" class="soft">SKILL + HOOK ĐẶT RA QUY TẮC · NEXTCORE BROWSER GIỮ QUY TẮC KHI BẠN KHÔNG NGỒI CANH</text>
+
+  <g font-size="18" font-weight="600" text-anchor="middle">
+    <rect class="step" x="24" y="64" width="150" height="96" rx="12"/><text x="99" y="104">Issue GitHub</text><text x="99" y="130" class="soft" font-size="14" font-weight="400">xong khi…</text>
+    <rect class="key" x="206" y="64" width="160" height="96" rx="12"/><text x="286" y="104">Sổ việc</text><text x="286" y="130" class="soft" font-size="14" font-weight="400">một việc một tab</text>
+    <rect class="key" x="398" y="64" width="190" height="96" rx="12"/><text x="493" y="98">Tab agent rảnh</text>
+    <g font-size="13" font-weight="500"><rect x="414" y="114" width="48" height="26" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="438" y="132">PC 1</text><rect x="469" y="114" width="48" height="26" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="493" y="132">Mac</text><rect x="524" y="114" width="48" height="26" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="548" y="132">PC 2</text></g>
+    <rect class="step" x="620" y="64" width="170" height="96" rx="12"/><text x="705" y="104">Bàn giao</text><text x="705" y="130" class="soft" font-size="14" font-weight="400">commit · test · số đo</text>
+    <rect class="key" x="822" y="64" width="170" height="96" rx="12"/><text x="907" y="104">Agent trưởng</text><text x="907" y="130" class="soft" font-size="14" font-weight="400">kiểm bằng chứng</text>
+    <rect class="ok" x="1024" y="64" width="152" height="96" rx="12"/><text x="1100" y="104">Xong</text><text x="1100" y="130" class="soft" font-size="14" font-weight="400">đóng trên issue</text>
+  </g>
+  <g class="arrow"><path d="M174 112H202"/><path d="M366 112H394"/><path d="M588 112H616"/><path d="M790 112H818"/><path d="M992 112H1020"/></g>
+
+  <path class="back" d="M907 160V212H500V164"/>
+  <rect x="600" y="196" width="210" height="32" rx="16" fill="var(--bg)" stroke="var(--warn)"/>
+  <text x="705" y="217" text-anchor="middle" font-size="14" font-weight="600" fill="var(--warn)">thiếu bằng chứng → trả lại</text>
+
+  <path class="back" d="M440 160V262H330"/>
+  <rect class="warn" x="40" y="238" width="290" height="50" rx="12"/>
+  <text x="185" y="260" text-anchor="middle" font-size="15" font-weight="600">Tab đứng hoặc hết lượt</text>
+  <text x="185" y="279" text-anchor="middle" font-size="13" class="soft">→ máy khác · model khác · tài khoản AI khác</text>
+
+  <rect class="step" x="806" y="238" width="370" height="50" rx="12"/>
+  <text x="991" y="260" text-anchor="middle" font-size="15" font-weight="600">Hộp thư chủ · máy tính hoặc điện thoại</text>
+  <text x="991" y="279" text-anchor="middle" font-size="13" class="soft">chỉ những gì agent không tự quyết được</text>
+
+  <rect x="24" y="312" width="1152" height="44" rx="22" fill="var(--bg)" stroke="var(--line)"/>
+  <text x="600" y="340" text-anchor="middle" font-size="15">Skill và cổng kiểm vẫn miễn phí, chạy được không cần nó · NextCore Browser là app máy tính trả phí (Windows · macOS · Linux)</text>
+</svg>
