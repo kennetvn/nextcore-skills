@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 402" width="1200" height="402" role="img" aria-labelledby="t d">
+<title id="t">slop-check and token-audit on a small Laravel view</title>
+<desc id="d">Running slop-check on a Laravel view finds hex colours outside tokens, a default purple gradient, transition all, emoji icons, placeholder data and break-all: 9 findings, 4 errors. token-audit finds two text and background pairs below the 4.5 to 1 contrast ratio. Zero dependencies, nothing installed in the app, nothing sent anywhere.</desc>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:16px;fill:#C9D1D9}
+.p{fill:#56D364}.c{fill:#E6EDF3}.err{fill:#FF7B72;font-weight:700}.warn{fill:#E3B341;font-weight:700}.o{fill:#C9D1D9}
+.sum{fill:#E6EDF3;font-weight:700}.note{fill:#8B949E}
+@keyframes k0{0%,2.50%{opacity:0}3.44%,93%{opacity:1}97%,100%{opacity:0}}.l0{animation:k0 16s linear infinite}
+@keyframes k1{0%,13.75%{opacity:0}14.69%,93%{opacity:1}97%,100%{opacity:0}}.l1{animation:k1 16s linear infinite}
+@keyframes k2{0%,16.25%{opacity:0}17.19%,93%{opacity:1}97%,100%{opacity:0}}.l2{animation:k2 16s linear infinite}
+@keyframes k3{0%,18.75%{opacity:0}19.69%,93%{opacity:1}97%,100%{opacity:0}}.l3{animation:k3 16s linear infinite}
+@keyframes k4{0%,21.25%{opacity:0}22.19%,93%{opacity:1}97%,100%{opacity:0}}.l4{animation:k4 16s linear infinite}
+@keyframes k5{0%,23.75%{opacity:0}24.69%,93%{opacity:1}97%,100%{opacity:0}}.l5{animation:k5 16s linear infinite}
+@keyframes k6{0%,26.25%{opacity:0}27.19%,93%{opacity:1}97%,100%{opacity:0}}.l6{animation:k6 16s linear infinite}
+@keyframes k7{0%,30.00%{opacity:0}30.94%,93%{opacity:1}97%,100%{opacity:0}}.l7{animation:k7 16s linear infinite}
+@keyframes k8{0%,40.00%{opacity:0}40.94%,93%{opacity:1}97%,100%{opacity:0}}.l8{animation:k8 16s linear infinite}
+@keyframes k9{0%,50.00%{opacity:0}50.94%,93%{opacity:1}97%,100%{opacity:0}}.l9{animation:k9 16s linear infinite}
+@keyframes k10{0%,52.50%{opacity:0}53.44%,93%{opacity:1}97%,100%{opacity:0}}.l10{animation:k10 16s linear infinite}
+@keyframes k11{0%,60.00%{opacity:0}60.94%,93%{opacity:1}97%,100%{opacity:0}}.l11{animation:k11 16s linear infinite}
+@media (prefers-reduced-motion:reduce){.l0,.l1,.l2,.l3,.l4,.l5,.l6,.l7,.l8,.l9,.l10,.l11{animation:none;opacity:1}}
+</style>
+<rect width="1200" height="402" rx="14" fill="#0D1117" stroke="#30363D"/>
+<rect width="1200" height="40" rx="14" fill="#161B22"/><rect y="26" width="1200" height="14" fill="#161B22"/>
+<circle cx="24" cy="20" r="6" fill="#FF5F57"/><circle cx="44" cy="20" r="6" fill="#FEBC2E"/><circle cx="64" cy="20" r="6" fill="#28C840"/>
+<text x="600" y="25" text-anchor="middle" style="font-size:13px;fill:#8B949E">your project · any stack · about a minute</text>
+<text class="l0" x="28" y="76"><tspan class="p">$ </tspan><tspan class="c">npx -y -p github:kennetvn/nextcore-skills slop-check resources --warn-only</tspan></text>
+<text class="l1" x="28" y="102" xml:space="preserve"><tspan class="err">ERROR</tspan><tspan class="o">  rooms.blade.php:1  [color-literal]    hex outside tokens — use var(--…)</tspan></text>
+<text class="l2" x="28" y="128" xml:space="preserve"><tspan class="warn">warn </tspan><tspan class="o">  rooms.blade.php:1  [purple-gradient]  default AI gradient — use brand tokens</tspan></text>
+<text class="l3" x="28" y="154" xml:space="preserve"><tspan class="err">ERROR</tspan><tspan class="o">  rooms.blade.php:1  [transition-all]   list the properties you animate</tspan></text>
+<text class="l4" x="28" y="180" xml:space="preserve"><tspan class="warn">warn </tspan><tspan class="o">  rooms.blade.php:2  [emoji-icon]       use an icon set, not emoji</tspan></text>
+<text class="l5" x="28" y="206" xml:space="preserve"><tspan class="err">ERROR</tspan><tspan class="o">  rooms.blade.php:3  [placeholder-data] use realistic sample data</tspan></text>
+<text class="l6" x="28" y="232" xml:space="preserve"><tspan class="err">ERROR</tspan><tspan class="o">  rooms.blade.php:4  [break-all]        cuts identifiers in half</tspan></text>
+<text class="l7 sum" x="28" y="258">slop-check: 9 finding(s), 4 error(s)</text>
+<text class="l8" x="28" y="284"><tspan class="p">$ </tspan><tspan class="c">npx -y -p github:kennetvn/nextcore-skills token-audit resources/sass/_tokens.scss</tspan></text>
+<text class="l9" x="28" y="310" xml:space="preserve"><tspan class="err">ERROR</tspan><tspan class="o">  [contrast] light: $warning-fg on $warning   1.63:1 — needs 4.5:1 for body text</tspan></text>
+<text class="l10" x="28" y="336" xml:space="preserve"><tspan class="err">ERROR</tspan><tspan class="o">  [contrast] light: $ink-muted on $bg         2.07:1 — needs 4.5:1 for body text</tspan></text>
+<text class="l11 note" x="28" y="362"># zero dependencies · nothing installed in your app · nothing sent anywhere</text>
+</svg>

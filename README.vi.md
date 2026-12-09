@@ -19,6 +19,8 @@ vận hành.
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-0293DA.svg)](package.json)
 [English](README.md)
 
+![Chạy slop-check trên một view Laravel: 9 phát hiện, 4 lỗi (mã màu ngoài token, gradient tím mặc định, transition all, icon emoji, dữ liệu mẫu giả, break-all); token-audit: hai cặp chữ/nền dưới tương phản 4.5:1. Không phụ thuộc thư viện, không gửi gì đi.](docs/demo.svg)
+
 ## Bắt đầu nhanh
 
 ```bash

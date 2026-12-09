@@ -18,6 +18,8 @@ a live booking platform that AI agents built and still run.
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-0293DA.svg)](package.json)
 [Tiếng Việt](README.vi.md)
 
+![Running slop-check on a Laravel view: 9 findings, 4 errors (hex outside tokens, default purple gradient, transition all, emoji icons, placeholder data, break-all); token-audit: two text/background pairs below 4.5:1 contrast. Zero dependencies, nothing sent anywhere.](docs/demo.svg)
+
 ## Quick start
 
 ```bash
