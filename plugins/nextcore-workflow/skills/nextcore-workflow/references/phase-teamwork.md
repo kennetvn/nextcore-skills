@@ -166,5 +166,38 @@ Once ask/answer exists, check that it is used and that it is right.
 Measure whether it pays off per phase: time from assignment to done, times it was reassigned, quota spent, asks the
 group solved itself, reply delay, against doing a task of the same size alone.
 
+### What 48 hours showed
+
+We ran that measurement on our own fleet: 301 tasks assigned in 48 hours, split three ways. "Parallel phases" means
+two or more phases of one issue were open at the same time. "Sequential phases" means several phases, one after
+another. "Alone" means one task on its issue.
+
+| | Parallel phases | Sequential phases | Alone |
+|---|---|---|---|
+| Tasks | 136 | 91 | 74 |
+| Finished inside the window | 68 % | 87 % | 72 % |
+| Assignment → done, median / p90 (minutes) | 17 / 112 | 18 / 96 | 11 / 84 |
+| Stuck reports per task | 0.50 | 0.36 | 0.41 |
+| … of which "waiting for a build, deploy or CI" | 0.26 | 0.11 | 0.15 |
+| File collisions | 0 | 3 | 2 |
+
+- **Phases by file area are safe.** Parallel phases had no file collisions at all.
+- **Parallel was not faster.** On issues with parallel phases, summed task time divided by wall time was 0.68, so most
+  phases did not actually overlap. They waited on each other, or on a build, instead.
+- **Asks were rare and still went through the coordinator.** There were 2 asks in 48 hours, answered in 19 and
+  21 minutes, both by the coordinator and not by another worker. Both asked for the same thing: a mock-up that the
+  brief said was on the main branch, but that sat committed and unpushed on another machine.
+
+The rules this added:
+
+- **A phase provides only what is pushed.** Before a dependent phase is assigned, check that every path its brief
+  calls "already there" exists on the remote branch (`git cat-file -e origin/<branch>:<path>`). If it is missing, the
+  phase that made it pushes first. Do not send out an agent to ask for it.
+- **Do not open a measuring phase before its build exists.** A phase that measures on a build waits in the queue until
+  that build contains the sha. It should not wait inside an open tab.
+- **Open parallel tabs only when both phases can start now.** Otherwise give the next phase to the agent that just
+  finished the neighbouring one (§5). Sequential phases with context finished most often.
+- **An answer from the coordinator is not the group solving it.** Grade it as "via coordinator".
+
 Related: claims and the shared tree in `parallel-agents.md` · cutting an issue into phases in `task-sizing.md` ·
 the issue cycle in `github-workbench.md`.

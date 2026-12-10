@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 ## [Unreleased]
 
 ### Added
+- **nextcore-workflow 1.5.5 — phase teamwork, 48 hours measured.** `references/phase-teamwork.md` §7 gets the numbers (301 tasks): parallel phases had 0 file collisions but were not faster (median 17 vs 11 minutes alone, overlap factor 0.68); both asks in 48 h were about an unpushed mock-up and were answered by the coordinator. New rules: a phase provides only what is pushed, measuring phases wait for their build in the queue, parallel tabs only when both phases can start now, coordinator answers are graded "via coordinator".
 - **nextcore-workflow 1.5.4 — shell trap: default `windowsHide` once, gate it with a scan test.** Extends the 1.5.3 row in `references/shell-traps.md`: wrap `child_process` at app start, keep explicit `windowsHide:false` for intentional windows, scan the source for new spawns without it, and note that `detached` children need `windowsHide` on their own children.
 - **nextcore-workflow 1.5.3 — shell trap: background processes must not open console windows.** One row in `references/shell-traps.md`: no `Start-Process` / `cmd /c start` / `Invoke-Item` for background work without `-WindowStyle Hidden`; Node spawns need `windowsHide: true`; verify by counting new console processes after a long run.
 
