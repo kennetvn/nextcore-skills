@@ -8,6 +8,7 @@
 //   styles/dark.json as a second file — a variation whose title says dark/night is read as the dark theme),
 //   Tailwind v3 tailwind.config.{js,cjs,mjs,ts} (theme.colors / theme.extend.colors → --color-<group>-<shade>;
 //   read as text, never executed — values that are not literal colours are skipped and counted).
+//   Android values/colors.xml and values-night/colors.xml (→ --android-color-<name>; ARGB and @color references).
 //
 // Checks
 //   contrast      WCAG 2.x contrast of text tokens on the backgrounds they are meant for, in EVERY theme
@@ -126,6 +127,42 @@ function themeJson(text) {
   };
 }
 
+const androidTokenSlug = (name) => String(name)
+  .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+  .replace(/[_\s]+/g, '-')
+  .replace(/-+/g, '-')
+  .replace(/^-|-$/g, '')
+  .toLowerCase();
+
+/** Android values XML → { dark, colors: [[name, value]] }. */
+function androidColors(text, file) {
+  const xml = text.replace(/<!--[\s\S]*?-->/g, '');
+  const tags = [...xml.matchAll(/<color\b([^>]*)>([\s\S]*?)<\/color\s*>/gi)];
+  const tagCount = [...xml.matchAll(/<color\b/gi)].length;
+  if (tags.length !== tagCount) throw new Error(`${file}: could not parse every <color> element`);
+  const colors = tags.map(([, attributes, body]) => {
+    const name = attributes.match(/\bname\s*=\s*(?:"([^"]+)"|'([^']+)')/i);
+    if (!name) throw new Error(`${file}: <color> element is missing its name`);
+    const rawName = name[1] || name[2];
+    const slug = androidTokenSlug(rawName);
+    if (!slug) throw new Error(`${file}: <color> element has an empty name`);
+    let value = body.trim();
+    if (!value) throw new Error(`${file}: <color name="${rawName}"> has no value`);
+    const argb = value.match(/^#([0-9a-f]{8})$/i);
+    if (argb) value = `#${argb[1].slice(2)}${argb[1].slice(0, 2)}`;
+    const shortArgb = value.match(/^#([0-9a-f]{4})$/i);
+    if (shortArgb) {
+      const [alpha, red, green, blue] = shortArgb[1];
+      value = `#${red}${green}${blue}${alpha}`;
+    }
+    return [`android-color-${slug}`, value];
+  });
+  return {
+    dark: /(?:^|[\\/])values-night(?:[\\/]|$)/i.test(file),
+    colors,
+  };
+}
+
 /** Tailwind v3 config → { colors: [[name, value]], skipped }. Tolerant object-literal reader; never executes the file. */
 function tailwindConfig(text) {
   const src = text.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:'"`\\])\/\/[^\n]*/g, '$1');
@@ -186,6 +223,13 @@ for (const f of tokenFiles) {
     sources.push(`${f}: ${colors.length} palette colour(s)${isDark ? ' (dark)' : ''}`);
     continue;
   }
+  if (/\.xml$/i.test(f)) {
+    const { dark: isDark, colors } = androidColors(raw, f);
+    for (const [k, v] of colors) (isDark ? dark : light).set(k, v);
+    if (isDark && colors.length) hasDark = true;
+    sources.push(`${f}: ${colors.length} Android colour(s)${isDark ? ' (dark)' : ''}`);
+    continue;
+  }
   if (/tailwind\.config\.[cm]?[jt]s$/i.test(f)) {
     const { colors, skipped } = tailwindConfig(raw);
     for (const [k, v] of colors) light.set(k, v);
@@ -218,6 +262,8 @@ function resolve(theme, name, seen = new Set()) {
   seen.add(name);
   const raw = theme.get(name);
   if (!raw) return null;
+  const androidRef = raw.match(/^@color\/([\w.-]+)$/);
+  if (androidRef) return resolve(theme, `android-color-${androidTokenSlug(androidRef[1])}`, seen);
   const ref = raw.match(/^var\(\s*--([\w-]+)\s*(?:,\s*(.+))?\)$/);
   if (ref) return resolve(theme, ref[1], seen) ?? (ref[2] ? parseColor(ref[2]) : null);
   const sassRef = raw.match(/^[$@]([a-zA-Z][\w-]*)$/);

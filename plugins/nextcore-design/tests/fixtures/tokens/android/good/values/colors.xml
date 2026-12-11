@@ -1,0 +1,6 @@
+<resources>
+  <color name="background">#FFFFFFFF</color>
+  <color name="foreground">@color/text</color>
+  <color name="text">#FF000000</color>
+  <color name="accent">#804488CC</color>
+</resources>
