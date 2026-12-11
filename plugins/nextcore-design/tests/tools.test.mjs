@@ -109,6 +109,29 @@ test('token-audit: WordPress theme.json palette (+ dark style variation) — bad
   assert.equal(good.code, 0);
 });
 
+test('token-audit: Android colors.xml resolves @color references and ARGB; values-night is dark', () => {
+  const bad = tool(
+    'token-audit.mjs',
+    fx('tokens', 'android', 'bad', 'values', 'colors.xml'),
+    fx('tokens', 'android', 'bad', 'values-night', 'colors.xml'),
+    '--json',
+  );
+  const got = bad.json.findings;
+  assert.ok(got.some((f) => f.rule === 'contrast' && f.where === 'light: --android-color-foreground on --android-color-background'), 'low contrast through @color alias');
+  assert.ok(got.some((f) => f.rule === 'dark-missing' && f.where === '--android-color-pale-surface'), 'missing dark counterpart');
+  assert.equal(bad.code, 1);
+
+  const good = tool(
+    'token-audit.mjs',
+    fx('tokens', 'android', 'good', 'values', 'colors.xml'),
+    fx('tokens', 'android', 'good', 'values-night', 'colors.xml'),
+    '--json',
+  );
+  assert.deepEqual(good.json.findings, []);
+  assert.equal(good.json.tokens, 4);
+  assert.equal(good.code, 0);
+});
+
 test('token-audit: Style Dictionary and Tokens Studio JSON flatten groups and resolve aliases', () => {
   for (const format of ['style-dictionary', 'tokens-studio']) {
     const bad = tool('token-audit.mjs', fx('tokens', format, 'bad.json'), '--json');

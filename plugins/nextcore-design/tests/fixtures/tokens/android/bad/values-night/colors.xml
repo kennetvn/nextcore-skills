@@ -1,0 +1,5 @@
+<resources>
+  <color name="background">#FF000000</color>
+  <color name="foreground">#FFFFFFFF</color>
+  <color name="low_contrast">#FFFFFFFF</color>
+</resources>

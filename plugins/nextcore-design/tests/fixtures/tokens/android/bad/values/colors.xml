@@ -1,0 +1,6 @@
+<resources>
+  <color name="background">#FF666666</color>
+  <color name="foreground">@color/low_contrast</color>
+  <color name="low_contrast">#FF777777</color>
+  <color name="pale_surface">#FFFFFFFF</color>
+</resources>
