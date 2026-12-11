@@ -109,6 +109,21 @@ test('token-audit: WordPress theme.json palette (+ dark style variation) — bad
   assert.equal(good.code, 0);
 });
 
+test('token-audit: Style Dictionary and Tokens Studio JSON flatten groups and resolve aliases', () => {
+  for (const format of ['style-dictionary', 'tokens-studio']) {
+    const bad = tool('token-audit.mjs', fx('tokens', format, 'bad.json'), '--json');
+    assert.ok(
+      bad.json.findings.some((f) => f.rule === 'contrast' && f.where === 'light: --color-foreground on --color-background'),
+      `${format}: low-contrast alias was not reported`,
+    );
+    assert.equal(bad.code, 1);
+
+    const good = tool('token-audit.mjs', fx('tokens', format, 'good.json'), '--json');
+    assert.deepEqual(good.json.findings, [], `${format}: good tokens should stay silent`);
+    assert.equal(good.code, 0);
+  }
+});
+
 test('token-audit: Tailwind v3 config read without executing it — bad fails, good stays silent, skips are counted', () => {
   const bad = tool('token-audit.mjs', fx('tokens', 'tw-bad', 'tailwind.config.js'), '--json');
   const got = bad.json.findings.map((f) => f.where);

@@ -35,7 +35,7 @@ What the checkers found on that codebase on day one (56 drawings, 2,226 UI sourc
 
 | Stack | `slop-check` reads | `token-audit` reads | `design-card` routes |
 |---|---|---|---|
-| Next.js / React / Remix | `.tsx .jsx .css` | CSS custom properties, Tailwind v4 `@theme` | `--app src/app` or `--app pages` |
+| Next.js / React / Remix | `.tsx .jsx .css` | CSS custom properties, Tailwind v4 `@theme`, Style Dictionary / Tokens Studio JSON | `--app src/app` or `--app pages` |
 | Laravel / PHP / WordPress | `.blade.php .php .css .scss` | SCSS `$vars`, CSS custom properties | `--routes routes/web.php` |
 | Symfony / Craft | `.twig` | CSS / SCSS | `--routes routes.txt` |
 | Django / Flask / Jinja | `.html .jinja .j2` | CSS / SCSS | `--routes routes.txt` |
