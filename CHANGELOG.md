@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 ## [Unreleased]
 
 ### Added
+- **Anonymous install counter (opt-out).** `nextcore-install`, `nextcore-starter` and `nextcore all`/`update` send ONE GET to `api.nextcoreops.com/api/skills/ping` after a successful install: command, version, `--agent`, OS — nothing else (no IP / id / path stored). Off with `NEXTCORE_TELEMETRY=0` or `DO_NOT_TRACK=1`; never with `--dry-run`; silent on error, 1.5 s cap. README + AGENTS.md say what is sent; `tests/telemetry.test.mjs` proves env off ⇒ 0 calls.
 - **token-audit** — read Android `values/colors.xml` and dark `values-night` palettes, including ARGB values and `@color` references.
 - **token-audit** — read Style Dictionary and Tokens Studio JSON, flatten nested color groups, and resolve dot-path aliases.
 - **nextcore-workflow 1.5.5 — phase teamwork, 48 hours measured.** `references/phase-teamwork.md` §7 gets the numbers (301 tasks): parallel phases had 0 file collisions but were not faster (median 17 vs 11 minutes alone, overlap factor 0.68); both asks in 48 h were about an unpushed mock-up and were answered by the coordinator. New rules: a phase provides only what is pushed, measuring phases wait for their build in the queue, parallel tabs only when both phases can start now, coordinator answers are graded "via coordinator".

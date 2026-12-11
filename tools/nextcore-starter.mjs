@@ -18,11 +18,13 @@
 // Idempotent: reruns rewrite only the files above and the text between <!-- nextcore-starter:start --> and
 // <!-- nextcore-starter:end -->. Your own files are never touched; a different file at one of these paths is a
 // conflict (exit 1) unless --force. Hook bypass in an emergency: NEXTCORE_STARTER_BYPASS=1 git commit …
+// Anonymous install count: one GET (command · version · agents · OS) after a successful run. Off: NEXTCORE_TELEMETRY=0 | DO_NOT_TRACK=1. See README.
 
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, chmodSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { pingInstall } from './telemetry.mjs';
 
 const args = process.argv.slice(2);
 if (args.includes('--help') || args.includes('-h')) {
@@ -120,4 +122,5 @@ for (const c of conflicts) console.error(`conflict: ${c} exists and differs — 
 console.log(`nextcore-starter ${VERSION} → ${AGENTS.join(', ')} — ${dry ? 'would write' : 'wrote'} ${wrote}, unchanged ${same}${conflicts.length ? `, ${conflicts.length} conflict(s)` : ''}`);
 for (const n of [hooksNote, ghNote]) if (n) console.log(`  ${n}`);
 if (!dry) console.log('next: commit these files (the first commit already goes through the new hooks); read .nextcore/starter/rules-core.md');
+if (!dry && !conflicts.length) await pingInstall({ cmd: 'starter', version: VERSION, agent: AGENTS.join(',') }); // anonymous count — see tools/telemetry.mjs; off: NEXTCORE_TELEMETRY=0 | DO_NOT_TRACK=1
 process.exit(conflicts.length ? 1 : 0);

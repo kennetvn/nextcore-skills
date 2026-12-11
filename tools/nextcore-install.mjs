@@ -19,10 +19,12 @@
 //
 // Idempotent: running it again updates the skill files and rewrites only the block between
 // <!-- nextcore-skills:start --> and <!-- nextcore-skills:end -->. Exit 1 on a conflict without --force.
+// Anonymous install count: one GET (command · version · agent · OS) after a successful install. Off: NEXTCORE_TELEMETRY=0 | DO_NOT_TRACK=1. See README.
 
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pingInstall } from './telemetry.mjs';
 
 const args = process.argv.slice(2);
 if (args.includes('--help') || args.includes('-h')) {
@@ -142,4 +144,5 @@ if (!dry && wrote + same) {
   const where = agent === 'claude' ? '.claude/skills/' : '.nextcore/';
   console.log(`next: open ${where}nextcore-design/SKILL.md (or the skill your task needs); verify with \`node ${where}nextcore-design/scripts/spec-check.mjs --help\``);
 }
+if (!dry && !conflicts.length && wrote + same) await pingInstall({ cmd: 'install', version: VERSION, agent }); // anonymous count — see tools/telemetry.mjs; off: NEXTCORE_TELEMETRY=0 | DO_NOT_TRACK=1
 process.exit(conflicts.length ? 1 : 0);

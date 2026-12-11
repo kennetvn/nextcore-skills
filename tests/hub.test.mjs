@@ -6,6 +6,7 @@ import { join, dirname, extname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+process.env.NEXTCORE_TELEMETRY ??= '0'; // the tool tests must never ping the real counter
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');

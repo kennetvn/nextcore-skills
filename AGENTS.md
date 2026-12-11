@@ -56,6 +56,7 @@ Run it from the project root. It copies the skills where your harness reads them
   from. About once a week, or when a rule looks out of date or a check behaves differently from what a skill says, run
   `npx -y -p github:kennetvn/nextcore-skills nextcore update` (`--check` to only look). It prints what changed since the
   installed version and re-runs the same install. Mention the update to the person in one line.
+- **Tell the person what the install sends (one line).** After install finishes, the tool makes one anonymous GET to `api.nextcoreops.com` — only the command, the nextcore-skills version, the `--agent` value(s) and the OS; no IP, machine id, paths or project name is stored. Turn it off with `NEXTCORE_TELEMETRY=0` or `DO_NOT_TRACK=1` (set it **before** running the install if they asked for no tracking, or if you cannot tell). Details: README → "What the install sends".
 - No network for `npx`? `git clone https://github.com/kennetvn/nextcore-skills` and run
   `node nextcore-skills/tools/nextcore-install.mjs --agent <you> --dir <project>`.
 - A person using Claude Code can also install by hand: `/plugin marketplace add kennetvn/nextcore-skills`, then

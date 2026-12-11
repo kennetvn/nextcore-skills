@@ -259,6 +259,19 @@ changed before it updates. What an agent should do after installing: [AGENTS.md 
 | changing a screen that already exists, or leaving an old design tool | nextcore-design: [baseline and delta](plugins/nextcore-design/skills/nextcore-design/references/baseline-and-delta.md) · [migrating drawings](plugins/nextcore-design/skills/nextcore-design/references/migrating-drawings.md) |
 | an AI agent asked "is this useful for my project?" | [AGENTS.md](AGENTS.md): measure the project first, then recommend |
 
+## What the install sends — and how to turn it off
+
+After an install finishes, `nextcore-install`, `nextcore-starter` and `nextcore` (`all` / `update`) make **one anonymous GET** to `api.nextcoreops.com`, so the maintainer can see which agents and operating systems the skills reach (GitHub keeps no install count and only 14 days of traffic):
+
+```
+GET https://api.nextcoreops.com/api/skills/ping?c=install&v=1.18.2&a=claude&o=linux
+```
+
+- **Sent:** the command (`install` · `starter` · `all` · `update`), the nextcore-skills version, the `--agent` value(s), the OS (`win32` · `darwin` · `linux`). Nothing else.
+- **Not sent, not stored:** IP address, machine id, user or project name, file paths, git data, environment variables. The server keeps one counter per day per those four values; the ping address is excluded from the web server's access log.
+- **Turn it off:** `NEXTCORE_TELEMETRY=0` or `DO_NOT_TRACK=1` — then nothing is sent (tests cover it). It is also never sent with `--dry-run`, and `nextcore measure` sends nothing. A network error is silent and the call gives up after 1.5 s.
+- Every run that sends it prints one line saying so. Code: [`tools/telemetry.mjs`](tools/telemetry.mjs).
+
 ## Run the rules on autopilot: NextCore Browser
 
 ![A GitHub issue goes to the task book, then to an idle agent tab on one of your machines; the handoff (commit, test, number) is checked by a lead agent: missing proof is sent back, a passed check closes the issue. A stalled tab or an AI account at its limit moves the task to another machine, model or account; only decisions an agent cannot make reach the owner inbox.](docs/autopilot.svg)

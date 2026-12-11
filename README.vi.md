@@ -260,6 +260,19 @@ cập nhật. Agent làm gì sau khi cài: [AGENTS.md §4](AGENTS.md#4-use--afte
 | người sửa một màn đã có, hoặc rời công cụ thiết kế cũ | nextcore-design: [bản vẽ gốc và delta](plugins/nextcore-design/skills/nextcore-design/references/baseline-and-delta.md) · [chuyển bản vẽ](plugins/nextcore-design/skills/nextcore-design/references/migrating-drawings.md) |
 | một agent AI được hỏi "cái này có ích cho dự án của tôi không?" | [AGENTS.md](AGENTS.md): đo dự án trước, rồi mới khuyến nghị |
 
+## Lệnh cài gửi gì — và cách tắt
+
+Sau khi cài xong, `nextcore-install`, `nextcore-starter` và `nextcore` (`all` / `update`) gửi **một GET ẩn danh** tới `api.nextcoreops.com` để người duy trì biết skill đến được những agent và hệ điều hành nào (GitHub không có số lượt cài và chỉ giữ 14 ngày traffic):
+
+```
+GET https://api.nextcoreops.com/api/skills/ping?c=install&v=1.18.2&a=claude&o=linux
+```
+
+- **Có gửi:** lệnh (`install` · `starter` · `all` · `update`), phiên bản nextcore-skills, giá trị `--agent`, hệ điều hành (`win32` · `darwin` · `linux`). Không gì khác.
+- **Không gửi, không lưu:** địa chỉ IP, mã máy, tên người dùng/dự án, đường dẫn tệp, dữ liệu git, biến môi trường. Máy chủ chỉ giữ một bộ đếm theo ngày cho bốn giá trị đó; địa chỉ ping không ghi vào access log của máy chủ web.
+- **Cách tắt:** `NEXTCORE_TELEMETRY=0` hoặc `DO_NOT_TRACK=1` — khi đó không gửi gì (có test). Không bao giờ gửi khi `--dry-run`, và `nextcore measure` không gửi gì. Lỗi mạng im lặng, quá 1,5 giây thì bỏ.
+- Mỗi lần có gửi, lệnh in một dòng báo. Mã: [`tools/telemetry.mjs`](tools/telemetry.mjs).
+
 ## Chạy quy tắc tự động: NextCore Browser
 
 ![Issue GitHub vào sổ việc, rồi tới tab agent rảnh trên một trong các máy của bạn; bàn giao (commit, test, số đo) được agent trưởng kiểm: thiếu bằng chứng thì trả lại, đủ thì đóng issue. Tab đứng hoặc tài khoản AI hết lượt thì việc chuyển sang máy, model hoặc tài khoản khác; chỉ những gì agent không tự quyết được mới tới hộp thư chủ.](docs/autopilot.vi.svg)

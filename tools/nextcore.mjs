@@ -62,7 +62,7 @@ if (cmd === 'update') {
     console.log(`${where}: ${m.version} → ${VERSION} (${m.agent}: ${m.skills.join(', ')}) — what changed:\n`);
     for (const [, v, body] of notes) console.log(`## ${v}\n${body.trim()}\n`);
     if (args.includes('--check')) continue;
-    const r = spawnSync(process.execPath, [TOOL.install, '--agent', m.agent, '--skills', m.skills.join(','), '--dir', DIR, ...(args.includes('--force') ? ['--force'] : [])], { stdio: 'inherit' });
+    const r = spawnSync(process.execPath, [TOOL.install, '--agent', m.agent, '--skills', m.skills.join(','), '--dir', DIR, ...(args.includes('--force') ? ['--force'] : [])], { stdio: 'inherit', env: { ...process.env, NEXTCORE_VIA: 'update' } });
     status = Math.max(status, r.status ?? 1);
   }
   process.exit(status);
@@ -269,5 +269,5 @@ if (!agent) { console.error('\nnextcore all: --agent is required (claude · curs
 const chosen = opt('--skills', Object.keys(rec).join(','));
 if (!chosen) { console.log('\nnothing to install: no skill fits this project yet.'); process.exit(0); }
 console.log('');
-const r = spawnSync(process.execPath, [TOOL.install, '--agent', agent, '--skills', chosen, '--dir', DIR, ...(args.includes('--dry-run') ? ['--dry-run'] : []), ...(args.includes('--force') ? ['--force'] : [])], { stdio: 'inherit' });
+const r = spawnSync(process.execPath, [TOOL.install, '--agent', agent, '--skills', chosen, '--dir', DIR, ...(args.includes('--dry-run') ? ['--dry-run'] : []), ...(args.includes('--force') ? ['--force'] : [])], { stdio: 'inherit', env: { ...process.env, NEXTCORE_VIA: 'all' } });
 process.exit(r.status ?? 1);
