@@ -1,0 +1,9 @@
+{
+  "$metadata": { "tokenSetOrder": ["global"] },
+  "color": {
+    "background": { "$type": "color", "$value": "#ffffff" },
+    "text": { "$type": "color", "$value": "#111111" },
+    "foreground": { "$type": "color", "$value": "{color.text}" },
+    "spacing": { "$type": "dimension", "$value": "4px" }
+  }
+}

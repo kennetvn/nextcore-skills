@@ -8,6 +8,7 @@
 //   styles/dark.json as a second file — a variation whose title says dark/night is read as the dark theme),
 //   Tailwind v3 tailwind.config.{js,cjs,mjs,ts} (theme.colors / theme.extend.colors → --color-<group>-<shade>;
 //   read as text, never executed — values that are not literal colours are skipped and counted).
+//   Style Dictionary / Tokens Studio JSON (nested color groups → --group-name; dot-path aliases are resolved).
 //
 // Checks
 //   contrast      WCAG 2.x contrast of text tokens on the backgrounds they are meant for, in EVERY theme
@@ -126,6 +127,32 @@ function themeJson(text) {
   };
 }
 
+/** Style Dictionary / Tokens Studio JSON → { colors: [[name, value]] }. */
+function designTokenJson(text) {
+  const root = JSON.parse(text);
+  const colors = [];
+  const tokenName = (parts) => parts.filter((part) => part !== 'DEFAULT').join('-');
+  const walk = (node, path = []) => {
+    if (!node || typeof node !== 'object' || Array.isArray(node)) return;
+    const value = node.$value ?? node.value;
+    if (value !== undefined) {
+      const type = node.$type ?? node.type;
+      const alias = typeof value === 'string' && /^\{[^{}]+\}$/.test(value);
+      if (typeof value === 'string' && (String(type).toLowerCase() === 'color' || parseColor(value) || alias)) {
+        const name = tokenName(path);
+        if (name) colors.push([name, value]);
+      }
+      return;
+    }
+    for (const [key, child] of Object.entries(node)) {
+      if (key.startsWith('$') || ['type', 'description', 'comment'].includes(key)) continue;
+      walk(child, [...path, key]);
+    }
+  };
+  walk(root);
+  return { colors };
+}
+
 /** Tailwind v3 config → { colors: [[name, value]], skipped }. Tolerant object-literal reader; never executes the file. */
 function tailwindConfig(text) {
   const src = text.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:'"`\\])\/\/[^\n]*/g, '$1');
@@ -181,9 +208,15 @@ for (const f of tokenFiles) {
   const raw = readFileSync(f, 'utf8');
   if (/\.json$/i.test(f)) {
     const { dark: isDark, colors } = themeJson(raw);
-    for (const [k, v] of colors) (isDark ? dark : light).set(k, v);
-    if (isDark && colors.length) hasDark = true;
-    sources.push(`${f}: ${colors.length} palette colour(s)${isDark ? ' (dark)' : ''}`);
+    if (colors.length) {
+      for (const [k, v] of colors) (isDark ? dark : light).set(k, v);
+      if (isDark) hasDark = true;
+      sources.push(`${f}: ${colors.length} palette colour(s)${isDark ? ' (dark)' : ''}`);
+    } else {
+      const designTokens = designTokenJson(raw).colors;
+      for (const [k, v] of designTokens) light.set(k, v);
+      sources.push(`${f}: ${designTokens.length} design token colour(s)`);
+    }
     continue;
   }
   if (/tailwind\.config\.[cm]?[jt]s$/i.test(f)) {
@@ -218,6 +251,8 @@ function resolve(theme, name, seen = new Set()) {
   seen.add(name);
   const raw = theme.get(name);
   if (!raw) return null;
+  const alias = raw.match(/^\{([^{}]+)\}$/);
+  if (alias) return resolve(theme, alias[1].split('.').filter((part) => part !== 'DEFAULT').join('-'), seen);
   const ref = raw.match(/^var\(\s*--([\w-]+)\s*(?:,\s*(.+))?\)$/);
   if (ref) return resolve(theme, ref[1], seen) ?? (ref[2] ? parseColor(ref[2]) : null);
   const sassRef = raw.match(/^[$@]([a-zA-Z][\w-]*)$/);
