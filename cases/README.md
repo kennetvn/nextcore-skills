@@ -23,7 +23,7 @@ the index, nothing private). Cases from other teams are welcome — open a
 ## Index
 
 <!-- cases:start -->
-22 cases in 9 folders. Newest first in each folder.
+23 cases in 10 folders. Newest first in each folder.
 
 ### [zalo](zalo/) — Zalo — official OA API and unofficial personal-account libraries (zca-js)
 
@@ -48,6 +48,12 @@ the index, nothing private). Cases from other teams are welcome — open a
 | Case | Layer | Stack | Kind |
 |---|---|---|---|
 | [The documented Prisma singleton created three connection pools per process in Next.js production](backend/prisma-singleton-three-pools-nextjs.md) | performance, code | prisma, nextjs, mysql | incident |
+
+### [frontend](frontend/) — client rendering, routing, state
+
+| Case | Layer | Stack | Kind |
+|---|---|---|---|
+| [A browser extension that "needed pairing" still injected scripts on every page before sign-in, and two social accounts were locked](frontend/extension-ran-before-sign-in-and-got-accounts-locked.md) | code | chromium, manifest-v3 | incident |
 
 ### [data](data/) — exports, backfills, migrations, data correctness
 
@@ -98,6 +104,7 @@ the index, nothing private). Cases from other teams are welcome — open a
 
 - **aapanel** — [A panel's default nginx config cached /api responses for every site on the server](infra/panel-nginx-default-cached-api.md)
 - **bash** — [Our pre-commit secret check had never run, because it sat after an early exit](testing/secret-gate-after-early-exit-never-ran.md)
+- **chromium** — [A browser extension that "needed pairing" still injected scripts on every page before sign-in, and two social accounts were locked](frontend/extension-ran-before-sign-in-and-got-accounts-locked.md)
 - **chromium-cdp** — [CDP mouse input hangs exactly 5 s and the click is lost when the page navigated while its window was occluded](testing/cdp-input-hangs-on-occluded-window-after-navigation.md)
 - **claude-code** — [An off-the-shelf command blocker for coding agents was wrong 12 times out of 12 on our real history](ai-agents/backtest-command-guard-on-transcripts.md)
 - **claude-design** — [56 screens shipped from approved drawings, none of which said what problem they solved](design/drawings-shipped-without-a-problem.md)
@@ -109,6 +116,7 @@ the index, nothing private). Cases from other teams are welcome — open a
 - **github-actions** — [A self-hosted CI runner's Turbopack cache grew to 8.1 GB and crashed the CSS loader](devops/ci-turbopack-cache-crashed-postcss.md) · [A lockfile written by npm 11 on a laptop failed `npm ci` on the CI runner's npm 10 — twice in eight days](devops/newer-npm-lockfile-rejected-by-ci-npm-ci.md)
 - **html** — [A scene index that is clamped instead of rejected shows the right picture on the wrong sentence](ai-agents/video-cue-index-silently-clamped.md) · [Approved canvas drawings looked worse than the agents' plain HTML pages](design/canvas-drawings-lost-to-html-prototypes.md)
 - **llm** — [Two test accounts on the same workspace made the AI assistant answer itself, about every 4 seconds](zalo/two-test-accounts-bots-answered-each-other.md)
+- **manifest-v3** — [A browser extension that "needed pairing" still injected scripts on every page before sign-in, and two social accounts were locked](frontend/extension-ran-before-sign-in-and-got-accounts-locked.md)
 - **mysql** — [The documented Prisma singleton created three connection pools per process in Next.js production](backend/prisma-singleton-three-pools-nextjs.md) · [mysql batch output turned TO_BASE64 line breaks into a literal backslash-n and silently corrupted 60% of a backfill](data/mysql-batch-escapes-base64-newlines.md)
 - **nextjs** — [The documented Prisma singleton created three connection pools per process in Next.js production](backend/prisma-singleton-three-pools-nextjs.md) · [56 screens shipped from approved drawings, none of which said what problem they solved](design/drawings-shipped-without-a-problem.md) · [A self-hosted CI runner's Turbopack cache grew to 8.1 GB and crashed the CSS loader](devops/ci-turbopack-cache-crashed-postcss.md) · [A lockfile written by npm 11 on a laptop failed `npm ci` on the CI runner's npm 10 — twice in eight days](devops/newer-npm-lockfile-rejected-by-ci-npm-ci.md) · [PM2 reload sends SIGINT, so a SIGTERM-only shutdown handler never ran](devops/pm2-reload-sends-sigint.md) · [nginx `if ($var)` treats the string "0" as false, so a header block let "0" through](infra/nginx-if-zero-is-false.md) · [A panel's default nginx config cached /api responses for every site on the server](infra/panel-nginx-default-cached-api.md)
 - **nginx** — [nginx `if ($var)` treats the string "0" as false, so a header block let "0" through](infra/nginx-if-zero-is-false.md) · [A panel's default nginx config cached /api responses for every site on the server](infra/panel-nginx-default-cached-api.md)
