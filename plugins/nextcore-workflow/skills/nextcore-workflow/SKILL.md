@@ -102,6 +102,7 @@ The real risk is not waiting on each other. It is the **shared git index**.
 - **Free slot + quota + a task that fits ⇒ assigned within two minutes.** Measure it from the raw event log (our summary
   counter said 2 assignments a day, the log had 484). Keep reconciliation off the assignment path, pin an OS only when
   the task must run there, classify tasks by brief not title words. Checklist: `references/phase-teamwork.md` §6.
+- **Oldest first, then check what is newer.** Pick work by ascending issue number (exceptions: red CI, production down, a release, something urgent): a fix to an old issue written after newer fixes landed in the same files rewinds them. Before starting issue N, look for newer issues and commits after N's date that touch the same files; if the fix is already there, close N with "already in <sha>" instead of redoing it, and never overwrite the newer change.
 - **Commit with explicit paths.** Never `git add -A` / `git add .` — it swallows other sessions' work.
 - Pathspec protects *files*, not *hunks*: a shared file can hold another session's half-finished
   edit. Read `git diff HEAD -- <file>` before committing a shared file.
