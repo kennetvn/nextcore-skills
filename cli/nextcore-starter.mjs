@@ -2,7 +2,7 @@
 // nextcore-starter — one command that sets a repo up for AI agents working with GitHub: core rules, workflows, slash
 // commands, git hooks and the GitHub workbench (labels, issue forms, PR template). Zero dependencies.
 //
-//   npx -y -p github:kennetvn/nextcore-skills nextcore-starter [--dir .] [--agents claude,codex,gemini]
+//   npx -y -p github:kennetvn/nextcore-skills nextcore-starter [--dir .] [--agents claude,codex,gemini,cursor,copilot,windsurf]
 //                                                              [--github] [--no-hooks] [--dry-run] [--force]
 //
 // What lands in the project
@@ -14,6 +14,10 @@
 //   --agents claude   .claude/commands/{claim,handoff,done,decide}.md + a marked block in CLAUDE.md
 //   --agents codex    a marked block in AGENTS.md
 //   --agents gemini   a marked block in GEMINI.md + .agent/workflows/*.md   (Antigravity)
+//   --agents cursor   a marked block in .cursor/rules/nextcore-starter.mdc   (alwaysApply)
+//   --agents copilot  a marked block in .github/copilot-instructions.md
+//   --agents windsurf a marked block in .windsurfrules
+//   (default: claude,codex,gemini — name cursor, copilot, windsurf to add them)
 //
 // Idempotent: reruns rewrite only the files above and the text between <!-- nextcore-starter:start --> and
 // <!-- nextcore-starter:end -->. Your own files are never touched; a different file at one of these paths is a
@@ -35,8 +39,9 @@ if (args.includes('--help') || args.includes('-h')) {
 const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : d; };
 const DIR = opt('--dir', process.cwd());
 const AGENTS = opt('--agents', 'claude,codex,gemini').split(',').map((s) => s.trim()).filter(Boolean);
-const bad = AGENTS.filter((a) => !['claude', 'codex', 'gemini'].includes(a));
-if (bad.length) { console.error(`nextcore-starter: unknown agent(s): ${bad.join(', ')} (claude, codex, gemini)`); process.exit(2); }
+const KNOWN = ['claude', 'codex', 'gemini', 'cursor', 'copilot', 'windsurf'];
+const bad = AGENTS.filter((a) => !KNOWN.includes(a));
+if (bad.length) { console.error(`nextcore-starter: unknown agent(s): ${bad.join(', ')} (${KNOWN.join(', ')})`); process.exit(2); }
 const dry = args.includes('--dry-run');
 const force = args.includes('--force');
 const wantHooks = !args.includes('--no-hooks');
@@ -79,6 +84,9 @@ if (AGENTS.includes('gemini')) {
   for (const f of list(join(SRC, 'workflows'))) want(`.agent/workflows/${f}`, read(SRC, 'workflows', f));
   blocks.push(['GEMINI.md', pointerBlock(['Antigravity workflows: `.agent/workflows/` (same files).'])]);
 }
+if (AGENTS.includes('cursor')) blocks.push(['.cursor/rules/nextcore-starter.mdc', pointerBlock(), '---\ndescription: nextcore-starter rules — read before any task\nalwaysApply: true\n---\n\n']);
+if (AGENTS.includes('copilot')) blocks.push(['.github/copilot-instructions.md', pointerBlock()]);
+if (AGENTS.includes('windsurf')) blocks.push(['.windsurfrules', pointerBlock()]);
 
 let wrote = 0, same = 0;
 const conflicts = [];
@@ -95,12 +103,13 @@ for (const p of plan) {
   }
   put(p.path, p.content, p.mode);
 }
-for (const [file, blk] of blocks) {
+for (const [file, blk, head = ''] of blocks) { // head: file start for a file we create (e.g. Cursor's frontmatter)
   const path = join(DIR, file);
   const old = existsSync(path) ? readFileSync(path, 'utf8') : '';
-  const a = old.indexOf(START), b = old.indexOf(END);
-  const next = a >= 0 && b > a ? old.slice(0, a) + blk + old.slice(b + END.length).replace(/^\r?\n/, '')
-    : `${old}${old && !old.endsWith('\n') ? '\n' : ''}${old ? '\n' : ''}${blk}`;
+  const base = old || head;
+  const a = base.indexOf(START), b = base.indexOf(END);
+  const next = a >= 0 && b > a ? base.slice(0, a) + blk + base.slice(b + END.length).replace(/^\r?\n/, '')
+    : `${base}${old && !old.endsWith('\n') ? '\n' : ''}${old ? '\n' : ''}${blk}`;
   if (next === old) { same++; continue; }
   put(path, next);
 }

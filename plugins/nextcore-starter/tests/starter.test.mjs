@@ -1,7 +1,7 @@
 // nextcore-starter: installed into an empty repo it must create the files and hooks, block a bad commit, pass a good one.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
@@ -68,6 +68,27 @@ test('starter: pre-commit refuses secret files; .env.example passes', () => {
   writeFileSync(join(dir, '.env.example'), 'TOKEN=\n');
   sh('git', ['add', '.env.example'], dir);
   assert.equal(sh('git', ['commit', '-m', 'chore(env): #1 add example'], dir).status, 0);
+});
+
+test('starter: --agents cursor, copilot, windsurf write one marked block each; re-run changes nothing; the user\'s own text survives', () => {
+  const dir = fresh();
+  const files = ['.cursor/rules/nextcore-starter.mdc', '.github/copilot-instructions.md', '.windsurfrules'];
+  mkdirSync(join(dir, '.github'), { recursive: true });
+  writeFileSync(join(dir, '.github/copilot-instructions.md'), 'Our own Copilot rules.\n');
+  writeFileSync(join(dir, '.windsurfrules'), 'Our own Windsurf rules');
+  const r = install(dir, ['--agents', 'cursor,copilot,windsurf']);
+  assert.equal(r.status, 0, r.stderr + r.stdout);
+  for (const f of files) assert.equal(readFileSync(join(dir, f), 'utf8').split('nextcore-starter:start').length, 2, f);
+  assert.match(readFileSync(join(dir, files[0]), 'utf8'), /^---\ndescription: .*\nalwaysApply: true\n---\n\n<!-- nextcore-starter:start -->/);
+  assert.match(readFileSync(join(dir, files[1]), 'utf8'), /^Our own Copilot rules\.\n\n<!-- nextcore-starter:start -->/);
+  assert.match(readFileSync(join(dir, files[2]), 'utf8'), /^Our own Windsurf rules\n\n<!-- nextcore-starter:start -->/);
+  assert.ok(!existsSync(join(dir, 'CLAUDE.md')) && !existsSync(join(dir, 'AGENTS.md')) && !existsSync(join(dir, 'GEMINI.md')));
+  const before = files.map((f) => readFileSync(join(dir, f), 'utf8'));
+  writeFileSync(join(dir, files[1]), before[1].replace('Our own Copilot rules.', 'Our own Copilot rules, edited.'));
+  const again = install(dir, ['--agents', 'cursor,copilot,windsurf']);
+  assert.match(again.stdout, /wrote 0/);
+  assert.deepEqual([before[0], before[2]], [files[0], files[2]].map((f) => readFileSync(join(dir, f), 'utf8')));
+  assert.match(readFileSync(join(dir, files[1]), 'utf8'), /edited\./);
 });
 
 test('starter: --agents limits the output; unknown agent is rejected; a foreign hooksPath is left alone', () => {
