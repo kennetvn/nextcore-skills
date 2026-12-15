@@ -46,3 +46,12 @@ prototype may change the layout — write the reason on the ticket.
 - `var(--token, fallback)` counts as a token; only literal colours / spacing are raw.
 - Short uppercase labels styled with `text-transform` are not a sentence-case violation.
 - Report "cells imported from HTML" and the SSIM to the prototype next to the compliance numbers.
+
+## Why this flow — what was measured (moved from SKILL §0)
+
+Measured on one product (2026-11): screens drawn in a canvas tool through a restricted component/JSX subset looked worse
+than the same screens built by agents as plain HTML, and the owner noticed. Causes: the drawing subset dropped
+`::before`, dashed borders, SVG fills, gradients, `color-mix()` and web fonts; the drawing checker scored *compliance*
+(every state × 4 widths, raw values, uppercase) not quality, so agents optimised the checker; 20 cells per screen
+thinned the effort; drawings were rarely looked at after rendering; cloning a bad live screen carried its flaws over;
+sample data hid density and long-string problems.

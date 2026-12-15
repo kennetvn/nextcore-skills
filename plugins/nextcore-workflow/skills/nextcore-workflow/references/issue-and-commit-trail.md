@@ -170,3 +170,16 @@ decision) — asked in the one decision inbox, while work that does not depend o
 **Concentrate, don't scatter.** One machine per issue leaves many issues half-done at once, all hitting the deadline.
 Put several workers on one issue's slices (with "blocks" relations in the right order) and let its slices go before a
 new issue's. Each slice is claimed on its own and shares setup through workbench notes: `phase-teamwork.md`.
+
+## What each step must contain (moved from SKILL §7)
+
+What each step must contain — measured on our own trail, where anything a hook fills reached ~100% and anything left
+to conscience stayed under 35% (Received 15%, complete Handoff 33%, documented commit template 5–9%):
+- **Issue card** at the top (area · type · source · related) + five sections: current state (measured now) · evidence ·
+  root cause (or "unknown — hypothesis") · done when (command ⇒ expected result) · out of scope.
+- **A Progress line after every push**: sessions die mid-task; the last line on the issue must be enough to continue.
+- **Commit shape** `type(area): #n summary` + Problem / Root cause (fix) / Measured (fix, feat, perf) / Risk·Rollback.
+  `../scripts/commit-trail.mjs` is the `commit-msg` hook and reports coverage over a range before you turn it on.
+- **Definition of done, six points**: items ticked with evidence · root cause fixed + something that blocks recurrence
+  · measured on what users use · reached users · Handoff · closed through a check. A deadline never buys a skipped
+  gate; a gate is bypassed only when it is provably wrong, with a gate-fix issue and a log line.

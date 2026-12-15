@@ -76,3 +76,23 @@ one is a proposal; if they prefer to code directly or use their own tool, follow
 - ❌ Opening the gate with an opinion, or with "redesign" that is not a verbatim quote from the owner.
 - ❌ Updating the baseline before the change ships; keeping a task's clone around as a second "baseline".
 - ❌ Imposing your product's tokens, widths or rules on a client's repository.
+
+## The rules, in short (moved from SKILL §3b)
+
+Measured on one app: 132 drawing folders, 3 matched the running app; one area had 14 loose drawings and none was
+"the app today"; one proposed a notification bell for an app without notifications. Drawing from blank re-draws —
+and silently changes — the parts nobody meant to change.
+
+- **One baseline per product**, tagged with the version it shows, built from screenshots of the running app with real
+  data. **UI work = clone the latest baseline screen, draw the delta**, mark the changed region.
+- **Drift check first:** live screenshot vs baseline, dynamic regions masked; ≥ 3% of pixels different ⇒ update the
+  baseline before cloning. Run the meter A↔A on one build first (unmasked it reported 4/57 false drifts; masked +
+  double capture 0/43).
+- **Update the baseline only from what shipped**, never from a drawing.
+- **Drawing from scratch is gated:** a truly new screen (searches return 0) · the owner asked for a redesign
+  (verbatim quote, from the owner) · the live screen is measurably bad (≥ 30% text fails AA, ≥ 30% targets < 24 px,
+  overflow at ≥ 2 widths). Opinions do not open the gate.
+- In a client's repo: their live app, their tokens — never yours.
+- Any tool works (a Figma branch is a clone of the baseline). Details + traps: `baseline-and-delta.md`.
+  Moving drawings out of an old tool (inventory, dry run, idempotent, score through the app's own viewer, dark render
+  checked): `migrating-drawings.md`.

@@ -1,6 +1,6 @@
 ---
 name: nextcore-design
-description: "Design-first discipline and UI measurement for AI agents. Use when building or redesigning a page or component, when changing a screen that already exists (clone the live baseline, draw only the delta), when migrating drawings from another design tool, when the user shares a reference image or says the UI looks generic / like a template / flat / AI-made, and when auditing or measuring UI: images blurry or reported as upscaled, wrong skeleton or loading flash, slow TBT, contrast reading ~1.00, dark mode not applying, dead space at wide viewports. Sequence: size the task, product discovery, build a runnable HTML prototype before app code (locked tokens, real states, real data) and open it for the user to see, store it in the design tool, separate critic, build 1:1 from the prototype, audit with scripts in a real browser, validate the user can finish the job."
+description: "Design-first discipline and UI measurement for AI agents. Use when building or redesigning a page or component, when changing the layout of a screen that already exists, on desktop or mobile (clone the live baseline, draw only the delta), when migrating drawings from another design tool, when the user shares a reference image or says the UI looks generic / like a template / flat / AI-made, and when auditing or measuring UI: images blurry or reported as upscaled, wrong skeleton or loading flash, slow TBT, contrast reading ~1.00, dark mode not applying, dead space at wide viewports."
 ---
 
 # nextcore-design — draw first, code second
@@ -16,12 +16,7 @@ description: "Design-first discipline and UI measurement for AI agents. Use when
 
 ## §0 The drawing is a runnable HTML prototype — design tools store and review it
 
-Measured on one product (2026-11): screens drawn in a canvas tool through a restricted component/JSX subset looked worse
-than the same screens built by agents as plain HTML, and the owner noticed. Causes: the drawing subset dropped
-`::before`, dashed borders, SVG fills, gradients, `color-mix()` and web fonts; the drawing checker scored *compliance*
-(every state × 4 widths, raw values, uppercase) not quality, so agents optimised the checker; 20 cells per screen
-thinned the effort; drawings were rarely looked at after rendering; cloning a bad live screen carried its flaws over;
-sample data hid density and long-string problems. Details and the replacement flow: `references/prototype-first.md`.
+Why (measured, 2026-11): drawings made in a canvas tool looked worse than plain HTML prototypes, and the drawing checker scored compliance, not quality. Evidence and the replacement flow: `references/prototype-first.md`.
 
 1. **Build one self-contained HTML file** per screen in the drawing folder: real tokens (`var(--token, fallback)`),
    **real data** (read-only from the app/API/DB, anonymised), the longest real strings, only the states that really
@@ -80,55 +75,15 @@ Canvas drawing tools stay useful for small edits and annotations on a stored scr
 
 ## §3 One master canvas, sources in the repo, a card on every drawing
 
-- **The repo is the original.** One folder per drawing next to the code (`design/<slug>/` with the artboards,
-  the canvas index and a `card.json`). The canvas on claude.ai is only a projection: any account or machine can
-  rebuild it from the repo, and switching accounts never loses a drawing.
-- **One master canvas for the whole product**, one *page* per product area (CRM, onboarding, settings…). A new
-  feature is a new folder + a page section, never a new canvas or artifact. Reuse the area's frame artboards
-  (sidebar, list column, light/dark) instead of redrawing them. Name artboards with a feature prefix.
-- **Every drawing carries a design card** — what a reviewer needs before saying yes: feature, live route(s),
-  why this design, built yet, plus measured devices / states / colour DNA / type DNA
-  (`scripts/design-card.mjs`). Orange card = fix it before asking for approval.
-- Draw in an **Artifact canvas**, not a claude.ai/design project — agents cannot read those back. Several Claude
-  accounts or parallel agents on one canvas: `references/canvas-workflow.md`.
+The repo holds the originals (`design/<slug>/` + `card.json`); one master canvas per product, a page per area; every drawing carries a design card — orange means fix it before asking for approval. Read when you create, move or review drawings: `references/canvas-workflow.md`.
 
 ## §3b Existing screen? Clone the live baseline, draw only the delta
 
-Measured on one app: 132 drawing folders, 3 matched the running app; one area had 14 loose drawings and none was
-"the app today"; one proposed a notification bell for an app without notifications. Drawing from blank re-draws —
-and silently changes — the parts nobody meant to change.
-
-- **One baseline per product**, tagged with the version it shows, built from screenshots of the running app with real
-  data. **UI work = clone the latest baseline screen, draw the delta**, mark the changed region.
-- **Drift check first:** live screenshot vs baseline, dynamic regions masked; ≥ 3% of pixels different ⇒ update the
-  baseline before cloning. Run the meter A↔A on one build first (unmasked it reported 4/57 false drifts; masked +
-  double capture 0/43).
-- **Update the baseline only from what shipped**, never from a drawing.
-- **Drawing from scratch is gated:** a truly new screen (searches return 0) · the owner asked for a redesign
-  (verbatim quote, from the owner) · the live screen is measurably bad (≥ 30% text fails AA, ≥ 30% targets < 24 px,
-  overflow at ≥ 2 widths). Opinions do not open the gate.
-- In a client's repo: their live app, their tokens — never yours.
-- Any tool works (a Figma branch is a clone of the baseline). Details + traps: `references/baseline-and-delta.md`.
-  Moving drawings out of an old tool (inventory, dry run, idempotent, score through the app's own viewer, dark render
-  checked): `references/migrating-drawings.md`.
+Clone the latest baseline screen, check drift against the live screen first, draw only the delta. A from-scratch drawing needs a measured reason (a truly new screen, the owner's verbatim redesign request, or a live screen that measurably fails), never an opinion. Read when you change a screen that exists: `references/baseline-and-delta.md`.
 
 ## §4 Every screen = at least 5 artboards
 
-| Artboard | Must contain |
-|---|---|
-| **Empty** | icon + a specific instruction + a primary action (never a blank screen) |
-| **Loading** | an **in-flow** skeleton shaped like the real content (no full-screen spinner, no `position:fixed; inset:0` overlay) |
-| **Data** | **real-looking** sample data — real local names, organic numbers (1,247 not 1,000), varied dates |
-| **Error** | inline field error under the field + a toast for the action; plain sentence, no exclamation mark |
-| **Success** | confirmation toast or a state change |
-
-Also consider **partial · permission denied · offline · long / unexpected content**, and the **interactive**
-states that matter (hover, focus-visible, pressed, disabled, loading) — on touch there is no hover, so every
-hover-only affordance needs a visible alternative. Draw them or rule them out in the spec with a reason.
-
-**Device matrix — three widths, not one.** Draw 1280–1440 (desktop), **768 (tablet)** and 390 (phone) whenever the
-layout changes shape, not just shrinks. Tablet is the one everybody skips: measured on 56 production drawings,
-only 5 had a tablet artboard — and tablet is where two-column layouts break.
+Empty · Loading (in-flow skeleton) · Data (real-looking) · Error (inline + toast) · Success — on three widths: 1280–1440, 768, 390. Table, the extra states and the tablet trap: `references/states-and-devices.md` — read before you draw a screen.
 
 ## §5 Lock the tokens INSIDE the drawing
 
@@ -170,12 +125,7 @@ invisible glass). Text over an image needs a scrim **measured at the text positi
 
 ## §6b Critique, separately — then the squint tests
 
-- **A different agent critiques the drawing** before any code (`agents/design-critic.md`): it sees only the
-  artefacts, cites artboard + element for each point, and answers `ship` or `revise`. Pipeline and stop rule:
-  `references/agent-pipeline.md`.
-- **Squint tests** on `scripts/design-review.mjs` (25% / 50% / grayscale / no-decoration views): the 5-second test
-  (where am I, what is this for, what matters most, what next), the distance test, the black-and-white test.
-  If hierarchy disappears without colour or decoration, fix type, spacing, grouping and position — not colour.
+A different agent critiques the drawing before any code (`agents/design-critic.md`: `ship` or `revise`, each point cites artboard + element); then run `scripts/design-review.mjs` (25% / 50% / grayscale / no-decoration views). If hierarchy disappears without colour, fix type, spacing, grouping — not colour. Stop rule and the squint tests: `references/agent-pipeline.md`.
 
 ## §7 Hand-off to code
 
@@ -187,26 +137,7 @@ drawing is wrong, fix the drawing first (D1 → D2), then the code.
 
 ## §8 Acceptance — drawing vs running page
 
-- **Versions:** never overwrite D1; duplicate to D2. Commits say which version they implement.
-- **Before/after:** screenshot production BEFORE the change and AFTER the deploy completes, same width,
-  same theme, same URL. Any metric that got worse rejects the change.
-- **Match table:** compare code to drawing with `getComputedStyle` (token names, absolute font sizes,
-  spacing ±2px, all 5 states). Every mismatch is fixed in code or becomes D(n+1).
-- **Real data:** map every field to its API/DB source before drawing; draw with edge-case data from
-  production (longest name, empty optional field, huge number).
-- **Priority order when auditing:** accessibility (contrast, keyboard, aria) → tap targets ≥44px →
-  performance (images, CLS) → layout per breakpoint → type & colour → motion → forms → navigation →
-  charts. A failure higher up blocks checking lower items.
-- **Before asking for approval:** `scripts/design-card.mjs <drawings> --tokens … --fonts … --app … --strict`
-  must pass (phone + tablet + desktop, 4 states, ≥85% colours on token, brand fonts only, routes exist).
-- **Validate, not only verify** (MEDIUM+): walk the primary job on the real page from the real entry point, phone first,
-  through every flow branch; count steps and decisions; for the business goal write the expected mechanism and the
-  measurement (event, baseline, date) — never a claimed uplift. `templates/validation-report.md`,
-  `references/validation.md`. A screen that matches its drawing can still be one the user cannot finish.
-- Open the real page at 390 / 768 / 1440 and **look at the screenshot**; also read
-  `references/measurement-traps.md` — most "it passed" reports come from a wrong measurement. Symptom router:
-  blurry or missing images → §Images (20–23) · wrong skeleton, flash, slow TBT → §Loading (24–28) · contrast ~1.00,
-  dark mode "not working", all-green audit that still looks wrong → §More meter traps (29–31).
+Same-condition before/after screenshots (any metric worse rejects the change); compare computed style to the drawing; `scripts/design-card.mjs … --strict` must pass before you ask for approval; MEDIUM+ also validate the job end to end. Checklist, audit priority order, match table: `references/acceptance.md` — read before saying done. Auditing or measuring? Read `references/measurement-traps.md` (blurry images §20–23 · wrong skeleton, flash, slow TBT §24–28 · contrast ~1.00, dark mode "not working", an all-green audit that still looks wrong §29–31).
 
 ## §9 Kill-list
 

@@ -108,3 +108,33 @@ each: `shared-tree-git.md`.
 - Each ends with a status: DONE · DONE_WITH_CONCERNS · BLOCKED · NEEDS_CONTEXT.
 - BLOCKED means something must change before a retry. Same failure 3 times → escalate.
 - Do not run the human's dev server. Pipe build/test output through `tail`.
+
+## The rules in full (moved from SKILL §5)
+
+The real risk is not waiting on each other. It is the **shared git index**.
+
+- **Claim** an issue plus a file area before starting. A free lock does not prove nobody is working:
+  check the latest issue comments and the last 3 hours of commits, and ask the other session.
+- **Claim a phase, not the whole issue**, when the issue has phases: `issue-claim claim 12 --phase P3`. Phases
+  without shared files or a blocking phase run in parallel. Renew only with `--progress`, never on a timer: one
+  hook-renewed claim held an issue 13 hours while 25 of 30 agent slots sat empty.
+- **Open the door once.** Post costly setup (worktree with deps, build, repro, root cause) with `issue-claim bench`;
+  the next agent checks it instead of redoing it. Stuck on a small thing another agent has at hand: `issue-claim ask`.
+  Details: `phase-teamwork.md`.
+- **Free slot + quota + a task that fits ⇒ assigned within two minutes.** Measure it from the raw event log (our summary
+  counter said 2 assignments a day, the log had 484). Keep reconciliation off the assignment path, pin an OS only when
+  the task must run there, classify tasks by brief not title words. Checklist: `phase-teamwork.md` §6.
+- **Oldest first, then check what is newer.** Pick work by ascending issue number (exceptions: red CI, production down, a release, something urgent): a fix to an old issue written after newer fixes landed in the same files rewinds them. Before starting issue N, look for newer issues and commits after N's date that touch the same files; if the fix is already there, close N with "already in <sha>" instead of redoing it, and never overwrite the newer change.
+- **Commit with explicit paths.** Never `git add -A` / `git add .` — it swallows other sessions' work.
+- Pathspec protects *files*, not *hunks*: a shared file can hold another session's half-finished
+  edit. Read `git diff HEAD -- <file>` before committing a shared file.
+- `git pull --rebase` before every push. One trunk. Deploy only through CI.
+- Long or risky work → a worktree **inside** the repo on the same branch. No new branches.
+- Other sessions' uncommitted files: leave them. No reset, checkout, stash, or committing for them.
+- Ask other agents by message. Do not guess what they are doing.
+- In a shared tree: no `stash` (not even `--autostash`), no relative refs (`HEAD~1`) — record the absolute sha;
+  update an old worktree with `rebase`, never `reset --soft`; read the full `git diff --name-status` before push.
+
+Details: `parallel-agents.md` · eleven git incidents that deleted or rewound other agents' work:
+`shared-tree-git.md` · shell commands that silently did the wrong thing or leaked a secret:
+`shell-traps.md`.

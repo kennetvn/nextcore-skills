@@ -42,3 +42,12 @@ Then, after the designer stage: *"Use the design-critic agent on design/billing"
 *"Use the design-auditor agent on src/app/billing with tokens src/styles/tokens.css"*.
 Other agents (Cursor, Codex): run the two prompts in `agents/` as separate chats or background tasks; the inputs and
 outputs are files, so any runner works.
+
+## Critique, separately — then the squint tests (moved from SKILL §6b)
+
+- **A different agent critiques the drawing** before any code (`../agents/design-critic.md`): it sees only the
+  artefacts, cites artboard + element for each point, and answers `ship` or `revise`. Pipeline and stop rule:
+  `agent-pipeline.md`.
+- **Squint tests** on `../scripts/design-review.mjs` (25% / 50% / grayscale / no-decoration views): the 5-second test
+  (where am I, what is this for, what matters most, what next), the distance test, the black-and-white test.
+  If hierarchy disappears without colour or decoration, fix type, spacing, grouping and position — not colour.

@@ -1,0 +1,166 @@
+{
+  "note": "What an agent opens for each kind of task (scripts/load-map.mjs). budget = measured bytes + 5%; a PR that grows a route past it must say why. before = the same route before the SKILL.md split.",
+  "skills": [
+    "plugins/nextcore-design/skills/nextcore-design/SKILL.md",
+    "plugins/nextcore-dev/skills/nextcore-dev/SKILL.md",
+    "plugins/nextcore-workflow/skills/nextcore-workflow/SKILL.md",
+    "plugins/deploy-integration/skills/deploy-integration/SKILL.md"
+  ],
+  "descriptionsBefore": 2357,
+  "descriptionsBudget": 2400,
+  "routes": [
+    {
+      "id": "new-screen",
+      "task": "new screen or redesign (MEDIUM+)",
+      "files": [
+        "plugins/nextcore-design/skills/nextcore-design/SKILL.md",
+        "plugins/nextcore-design/skills/nextcore-design/references/product-discovery.md",
+        "plugins/nextcore-design/skills/nextcore-design/templates/spec.md",
+        "plugins/nextcore-design/skills/nextcore-design/references/states-and-devices.md"
+      ],
+      "budget": 23800,
+      "before": 26656
+    },
+    {
+      "id": "existing-screen",
+      "task": "change to a screen that already exists",
+      "files": [
+        "plugins/nextcore-design/skills/nextcore-design/SKILL.md",
+        "plugins/nextcore-design/skills/nextcore-design/references/baseline-and-delta.md"
+      ],
+      "budget": 22500,
+      "before": 25156
+    },
+    {
+      "id": "small-ui",
+      "task": "small UI change",
+      "files": [
+        "plugins/nextcore-design/skills/nextcore-design/SKILL.md"
+      ],
+      "budget": 14600,
+      "before": 19136
+    },
+    {
+      "id": "ui-audit",
+      "task": "audit or measure UI (blurry images, flash, contrast)",
+      "files": [
+        "plugins/nextcore-design/skills/nextcore-design/SKILL.md",
+        "plugins/nextcore-design/skills/nextcore-design/references/measurement-traps.md"
+      ],
+      "budget": 23300,
+      "before": 27379
+    },
+    {
+      "id": "api-route",
+      "task": "API route, form, mutation",
+      "files": [
+        "plugins/nextcore-dev/skills/nextcore-dev/SKILL.md",
+        "plugins/nextcore-dev/skills/nextcore-dev/references/api-contract.md"
+      ],
+      "budget": 16700,
+      "before": 15789
+    },
+    {
+      "id": "data",
+      "task": "schema, migration, SQL, cache",
+      "files": [
+        "plugins/nextcore-dev/skills/nextcore-dev/SKILL.md",
+        "plugins/nextcore-dev/skills/nextcore-dev/references/data.md"
+      ],
+      "budget": 16800,
+      "before": 15853
+    },
+    {
+      "id": "security",
+      "task": "auth and security",
+      "files": [
+        "plugins/nextcore-dev/skills/nextcore-dev/SKILL.md",
+        "plugins/nextcore-dev/skills/nextcore-dev/references/security.md"
+      ],
+      "budget": 15700,
+      "before": 14814
+    },
+    {
+      "id": "jobs",
+      "task": "background job, resources, operations",
+      "files": [
+        "plugins/nextcore-dev/skills/nextcore-dev/SKILL.md",
+        "plugins/nextcore-dev/skills/nextcore-dev/references/jobs-and-ops.md"
+      ],
+      "budget": 17700,
+      "before": 16792
+    },
+    {
+      "id": "bug-twice",
+      "task": "a bug fixed twice already",
+      "files": [
+        "plugins/nextcore-workflow/skills/nextcore-workflow/SKILL.md",
+        "plugins/nextcore-workflow/skills/nextcore-workflow/references/diagnose-before-patch.md"
+      ],
+      "budget": 18500,
+      "before": 20155
+    },
+    {
+      "id": "parallel",
+      "task": "several agents on one repo",
+      "files": [
+        "plugins/nextcore-workflow/skills/nextcore-workflow/SKILL.md",
+        "plugins/nextcore-workflow/skills/nextcore-workflow/references/parallel-agents.md"
+      ],
+      "budget": 22700,
+      "before": 21492
+    },
+    {
+      "id": "issue",
+      "task": "working from a GitHub issue",
+      "files": [
+        "plugins/nextcore-workflow/skills/nextcore-workflow/SKILL.md",
+        "plugins/nextcore-workflow/skills/nextcore-workflow/references/issue-and-commit-trail.md"
+      ],
+      "budget": 25200,
+      "before": 25348
+    },
+    {
+      "id": "deploy-pipeline",
+      "task": "deploy through an existing pipeline",
+      "files": [
+        "plugins/deploy-integration/skills/deploy-integration/SKILL.md",
+        "plugins/deploy-integration/skills/deploy-integration/references/channel-detection.md",
+        "plugins/deploy-integration/skills/deploy-integration/references/profile-schema.md"
+      ],
+      "budget": 19600,
+      "before": 18550
+    },
+    {
+      "id": "deploy-server",
+      "task": "take over a server you can already reach",
+      "files": [
+        "plugins/deploy-integration/skills/deploy-integration/SKILL.md",
+        "plugins/deploy-integration/skills/deploy-integration/references/existing-vps-import.md",
+        "plugins/deploy-integration/skills/deploy-integration/references/profile-schema.md"
+      ],
+      "budget": 19800,
+      "before": 18750
+    },
+    {
+      "id": "deploy-new-server",
+      "task": "set up a new server from address + root + password",
+      "files": [
+        "plugins/deploy-integration/skills/deploy-integration/SKILL.md",
+        "plugins/deploy-integration/skills/deploy-integration/references/new-vps-bootstrap.md",
+        "plugins/deploy-integration/skills/deploy-integration/references/profile-schema.md"
+      ],
+      "budget": 20800,
+      "before": 19690
+    },
+    {
+      "id": "platform",
+      "task": "third-party platform (Zalo)",
+      "files": [
+        "cases/zalo/README.md"
+      ],
+      "budget": 9200,
+      "before": 8738
+    }
+  ]
+}

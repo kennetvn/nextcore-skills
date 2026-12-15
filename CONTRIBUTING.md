@@ -36,7 +36,7 @@ plugins/<skill>/
   tests/ · tests/fixtures/    the plugin's own tests: bad + good inputs for every check
 cli/                        nextcore · nextcore-install (puts the skills where each agent reads them) · nextcore-starter · telemetry
 cli/tests/hub.test.mjs      repo-wide checks: marketplace, links, privacy, cases, layout, CLI
-scripts/                    repo maintenance, never installed: cases-index · gen-demo-svg
+scripts/                    repo maintenance, never installed: cases-index · gen-demo-svg · load-map
 showcase/<system>/          demo/ (HTML) + screenshots/ (PNG 1440 / 390) — outside the plugin, never installed
 docs/                       long-form docs split from the README (install, skills, tools, telemetry, faq, autopilot-ncb; + .vi)
 ```
@@ -70,7 +70,7 @@ guess) and a paragraph of traps in §2, from a project you run.
 
 Merged when it:
 - comes from something that happened, with a number (count, size, time, before → after);
-- changes one thing, and `npm test` is green;
+- changes one thing, and `npm test` is green — including the load-map budget: what one kind of task has to read (`docs/load-map.json`) may not grow without the PR saying why;
 - is checked where it can be (fixture, test, `--check`);
 - keeps private data out (the privacy scan in `npm test` checks hostnames, IPs, emails, internal paths and ticket
   numbers — naming your own product and linking it is fine).

@@ -125,6 +125,32 @@ Say which level and why, quoting what you measured. "L0 — you already do this"
 | deploy, set up deploys, add a server | `deploy-integration/SKILL.md` → the road's `references/` file | `deploy-profile-check` passes; the run completed and verify measured the shipped commit |
 | working with a third-party platform (Zalo, Facebook, Discord…) | its playbook `cases/<platform>/README.md` in this repo — status table, then *Audit it yourself* | re-check the rows you relied on; report a row that is no longer true (§6) |
 
+**What each route loads** — measured with `node scripts/load-map.mjs`, budgets in [`docs/load-map.json`](docs/load-map.json),
+enforced by `npm test`. Open only the files in your row: a SKILL.md is an index (routing + the rules every task of that
+skill needs); what one kind of task needs sits in `references/` behind a "read when" line. "Before" = the same route
+before the SKILL.md split (#48). A route that grows past its budget fails the test; the PR says why or moves the detail out.
+
+<!-- load-map:start -->
+| Task | Opens, in order | Bytes now | Before | ≈ tokens now |
+|---|---|---|---|---|
+| always loaded: the 4 skill descriptions | `nextcore-design` → `nextcore-dev` → `nextcore-workflow` → `deploy-integration` | 2.2 KB | 2.3 KB (−3%) | ~600 |
+| new screen or redesign (MEDIUM+) | `nextcore-design/SKILL.md` → `nextcore-design/references/product-discovery.md` → `nextcore-design/templates/spec.md` → `nextcore-design/references/states-and-devices.md` | 22.1 KB | 26.0 KB (−15%) | ~5700 |
+| change to a screen that already exists | `nextcore-design/SKILL.md` → `nextcore-design/references/baseline-and-delta.md` | 20.9 KB | 24.6 KB (−15%) | ~5400 |
+| small UI change | `nextcore-design/SKILL.md` | 13.6 KB | 18.7 KB (−27%) | ~3500 |
+| audit or measure UI (blurry images, flash, contrast) | `nextcore-design/SKILL.md` → `nextcore-design/references/measurement-traps.md` | 21.6 KB | 26.7 KB (−19%) | ~5500 |
+| API route, form, mutation | `nextcore-dev/SKILL.md` → `nextcore-dev/references/api-contract.md` | 15.5 KB | 15.4 KB (same) | ~4000 |
+| schema, migration, SQL, cache | `nextcore-dev/SKILL.md` → `nextcore-dev/references/data.md` | 15.5 KB | 15.5 KB (same) | ~4000 |
+| auth and security | `nextcore-dev/SKILL.md` → `nextcore-dev/references/security.md` | 14.5 KB | 14.5 KB (same) | ~3700 |
+| background job, resources, operations | `nextcore-dev/SKILL.md` → `nextcore-dev/references/jobs-and-ops.md` | 16.5 KB | 16.4 KB (same) | ~4200 |
+| a bug fixed twice already | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/diagnose-before-patch.md` | 17.1 KB | 19.7 KB (−13%) | ~4400 |
+| several agents on one repo | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/parallel-agents.md` | 21.1 KB | 21.0 KB (+1%) | ~5400 |
+| working from a GitHub issue | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/issue-and-commit-trail.md` | 23.4 KB | 24.8 KB (−6%) | ~6000 |
+| deploy through an existing pipeline | `deploy-integration/SKILL.md` → `deploy-integration/references/channel-detection.md` → `deploy-integration/references/profile-schema.md` | 18.1 KB | 18.1 KB (same) | ~4600 |
+| take over a server you can already reach | `deploy-integration/SKILL.md` → `deploy-integration/references/existing-vps-import.md` → `deploy-integration/references/profile-schema.md` | 18.3 KB | 18.3 KB (same) | ~4700 |
+| set up a new server from address + root + password | `deploy-integration/SKILL.md` → `deploy-integration/references/new-vps-bootstrap.md` → `deploy-integration/references/profile-schema.md` | 19.3 KB | 19.2 KB (same) | ~4900 |
+| third-party platform (Zalo) | `cases/zalo/README.md` | 8.5 KB | 8.5 KB (same) | ~2200 |
+<!-- load-map:end -->
+
 3. Write unknowns as UNKNOWN / ASSUMPTION and keep going. Ask the person once, and only when the answer changes the
    architecture, a business rule, permissions or the user flow.
 

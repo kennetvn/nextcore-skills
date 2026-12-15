@@ -102,3 +102,17 @@ tablet artboard. None of that was visible by eyeballing the canvas.
 Draw in an artifact canvas, not a Design-app project · repo folder per drawing is the original · one master
 canvas, one page per area, shared *Can edit* with every account you use · one publisher at a time, read
 before publish · a measured design card on every drawing · archive in the repo, let a human delete.
+
+## One master canvas, sources in the repo, a card on every drawing (moved from SKILL §3)
+
+- **The repo is the original.** One folder per drawing next to the code (`design/<slug>/` with the artboards,
+  the canvas index and a `card.json`). The canvas on claude.ai is only a projection: any account or machine can
+  rebuild it from the repo, and switching accounts never loses a drawing.
+- **One master canvas for the whole product**, one *page* per product area (CRM, onboarding, settings…). A new
+  feature is a new folder + a page section, never a new canvas or artifact. Reuse the area's frame artboards
+  (sidebar, list column, light/dark) instead of redrawing them. Name artboards with a feature prefix.
+- **Every drawing carries a design card** — what a reviewer needs before saying yes: feature, live route(s),
+  why this design, built yet, plus measured devices / states / colour DNA / type DNA
+  (`../scripts/design-card.mjs`). Orange card = fix it before asking for approval.
+- Draw in an **Artifact canvas**, not a claude.ai/design project — agents cannot read those back. Several Claude
+  accounts or parallel agents on one canvas: `canvas-workflow.md`.

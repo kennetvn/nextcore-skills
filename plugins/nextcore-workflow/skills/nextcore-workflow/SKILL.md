@@ -1,6 +1,6 @@
 ---
 name: nextcore-workflow
-description: Operating rules for AI coding agents that build and run a real product — use when setting up or running agents that commit, deploy, measure, or work in parallel (several CLIs, several AI accounts, one shared working tree), before any git command that rewrites HEAD/index/stash or bumps a submodule in a shared checkout, when a gate or test is green but you doubt it, when setting up a GitHub repo for agents, writing an issue or a commit message, claiming / handing off / closing an issue, or when an agent is about to claim "done", patch the same bug again, trust a zero, or ask a human a question.
+description: Operating rules for AI coding agents that build and run a real product — use when setting up or running agents that commit, deploy, measure, or work in parallel (several CLIs, several AI accounts, one shared working tree), before any git command that rewrites HEAD/index/stash or bumps a submodule in a shared checkout, when a gate or test is green but you doubt it, when setting up a GitHub repo for agents (labels, issue forms, PR template), writing an issue or a commit message, claiming / handing off / closing an issue, when work or artifacts disappear after switching AI accounts, or when an agent is about to claim "done", patch a bug that came back after two fixes, trust a zero, or ask a human a question.
 ---
 
 # nextcore-workflow
@@ -89,33 +89,12 @@ Details: `references/autonomy-and-issues.md`.
 
 ## 5. Many agents, one tree
 
-The real risk is not waiting on each other. It is the **shared git index**.
-
-- **Claim** an issue plus a file area before starting. A free lock does not prove nobody is working:
-  check the latest issue comments and the last 3 hours of commits, and ask the other session.
-- **Claim a phase, not the whole issue**, when the issue has phases: `issue-claim claim 12 --phase P3`. Phases
-  without shared files or a blocking phase run in parallel. Renew only with `--progress`, never on a timer: one
-  hook-renewed claim held an issue 13 hours while 25 of 30 agent slots sat empty.
-- **Open the door once.** Post costly setup (worktree with deps, build, repro, root cause) with `issue-claim bench`;
-  the next agent checks it instead of redoing it. Stuck on a small thing another agent has at hand: `issue-claim ask`.
-  Details: `references/phase-teamwork.md`.
-- **Free slot + quota + a task that fits ⇒ assigned within two minutes.** Measure it from the raw event log (our summary
-  counter said 2 assignments a day, the log had 484). Keep reconciliation off the assignment path, pin an OS only when
-  the task must run there, classify tasks by brief not title words. Checklist: `references/phase-teamwork.md` §6.
-- **Oldest first, then check what is newer.** Pick work by ascending issue number (exceptions: red CI, production down, a release, something urgent): a fix to an old issue written after newer fixes landed in the same files rewinds them. Before starting issue N, look for newer issues and commits after N's date that touch the same files; if the fix is already there, close N with "already in <sha>" instead of redoing it, and never overwrite the newer change.
-- **Commit with explicit paths.** Never `git add -A` / `git add .` — it swallows other sessions' work.
-- Pathspec protects *files*, not *hunks*: a shared file can hold another session's half-finished
-  edit. Read `git diff HEAD -- <file>` before committing a shared file.
-- `git pull --rebase` before every push. One trunk. Deploy only through CI.
-- Long or risky work → a worktree **inside** the repo on the same branch. No new branches.
-- Other sessions' uncommitted files: leave them. No reset, checkout, stash, or committing for them.
-- Ask other agents by message. Do not guess what they are doing.
-- In a shared tree: no `stash` (not even `--autostash`), no relative refs (`HEAD~1`) — record the absolute sha;
-  update an old worktree with `rebase`, never `reset --soft`; read the full `git diff --name-status` before push.
-
-Details: `references/parallel-agents.md` · eleven git incidents that deleted or rewound other agents' work:
-`references/shared-tree-git.md` · shell commands that silently did the wrong thing or leaked a secret:
-`references/shell-traps.md`.
+The real risk is the **shared git index**, not waiting. Claim an issue (or one phase of it) plus a file area before
+starting; commit with explicit paths, never `git add -A` / `git add .`; `git pull --rebase` before every push — one
+trunk, deploy only through CI; long or risky work goes in a worktree inside the repo on the same branch; leave other
+sessions' uncommitted files alone (no reset, checkout, stash, or committing for them); in a shared tree no `stash` and no
+relative refs. Read when more than one agent works the tree: `references/parallel-agents.md` (the rules in full: phase
+claims, workbench, oldest-first, hunks, slot assignment) · `references/shared-tree-git.md` · `references/shell-traps.md`.
 
 ## 6. Several AI accounts
 
@@ -138,17 +117,7 @@ done when · risks) before the first line of code → findings become issues in 
 `scripts/issue-claim.mjs` — it refuses `--close` while an unchecked item names no issue it moved to.
 Templates, takeover rules, the 48-hour deadline and the open-issue cap: `references/github-workbench.md`.
 
-What each step must contain — measured on our own trail, where anything a hook fills reached ~100% and anything left
-to conscience stayed under 35% (Received 15%, complete Handoff 33%, documented commit template 5–9%):
-- **Issue card** at the top (area · type · source · related) + five sections: current state (measured now) · evidence ·
-  root cause (or "unknown — hypothesis") · done when (command ⇒ expected result) · out of scope.
-- **A Progress line after every push**: sessions die mid-task; the last line on the issue must be enough to continue.
-- **Commit shape** `type(area): #n summary` + Problem / Root cause (fix) / Measured (fix, feat, perf) / Risk·Rollback.
-  `scripts/commit-trail.mjs` is the `commit-msg` hook and reports coverage over a range before you turn it on.
-- **Definition of done, six points**: items ticked with evidence · root cause fixed + something that blocks recurrence
-  · measured on what users use · reached users · Handoff · closed through a check. A deadline never buys a skipped
-  gate; a gate is bypassed only when it is provably wrong, with a gate-fix issue and a log line.
-Details: `references/issue-and-commit-trail.md`.
+Each step has a required shape (issue card, a Progress line after every push, commit `type(area): #n summary` with Problem / Root cause / Measured / Risk·Rollback, a six-point definition of done); hooks fill ~100% of it, conscience under 35%, so the shape is checked by `scripts/commit-trail.mjs` and `scripts/issue-claim.mjs`, not remembered. Read the fields and the six points before writing a card, a commit or a Handoff: Details: `references/issue-and-commit-trail.md`.
 
 ## 8. Documentation has an expiry date
 

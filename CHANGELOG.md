@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 ## [Unreleased]
 
 ### Added
+- **Load map, routing test and byte budget.** `node scripts/load-map.mjs` measures what an agent opens for each kind of
+  task (16 routes, in order, bytes and ≈ tokens, before → after); the table is in AGENTS.md §4 and `docs/load-map.json`
+  holds the budgets. `npm test` fails when a route or the four descriptions grow past their budget, and checks that 40
+  sample task sentences each route to one skill. nextcore-design's SKILL.md went from 19,136 to 13,881 bytes and
+  nextcore-workflow's from 15,267 to 12,636: the long sections moved word for word into `references/` behind a "read when"
+  line (a line-by-line diff of both skills found no rule lost). The small-UI route dropped 27%. (#48)
 - **Cases from real incidents:** payments (a compensation state reconciliation had no marker for), a CDN edge serving old static files for 4 hours, a cross-schema delete cascade the counting account could not see, two AI-agent safety cases (a delete probe on a real row; a stuck approval that runs late), and the first Facebook playbook with a measured trap.
 - **README in Spanish, Chinese, Japanese and Portuguese** (`README.es.md`, `.zh.md`, `.ja.md`, `.pt.md`), linked from the language line; prose translated, commands and numbers unchanged; native review welcome.
 - **`issue-claim` on GitLab and Gitea / Forgejo.** The forge is read from `git remote origin` (or `--host`); one adapter
