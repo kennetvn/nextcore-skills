@@ -14,9 +14,9 @@
 | `doc-drift` | numbers written in docs that are no longer true | at session start, in CI |
 | `third-patch` | blocks a third fix to the same file in 72 h without a diagnosis note | pre-commit hook |
 | `github-bootstrap` | turns a repo into the agents' workbench: status / priority labels, issue forms with "done when", a PR template, one pinned decision inbox; idempotent, `--dry-run` | once per repo |
-| `issue-claim` | a claim lock on an issue with an expiry (comment + label + assignee), takeover only with `--force-with-lease`; `release --close` refuses unchecked items that name no issue | before starting / after handing off an issue |
-| `deploy-profile-check` | a deploy profile still matches its workflow (push branch and paths, dispatch, name, every `secrets.*` / `vars.*` both ways, runner labels) and holds no password, key or token | in CI next to the deploy workflow |
-| `commit-trail` | commit messages name the issue, a fix states its root cause, a fix / feature / perf change shows the command it ran and the number — "tested" is refused; `--range` reports coverage of your history | `commit-msg` hook; a report before turning it on |
+| `issue-claim` | a claim lock on an issue with an expiry (comment + label + assignee), takeover only with `--force-with-lease`; `release --close` refuses unchecked items that name no issue; works on GitHub (`gh`), GitLab (`glab`) and Gitea / Forgejo (REST, `$GITEA_TOKEN`) — the forge is read from `git remote origin`, or `--host` | before starting / after handing off an issue |
+| `deploy-profile-check` | a deploy profile still matches its workflow (push branch and paths, dispatch, name, every `secrets.*` / `vars.*` both ways, runner labels; GitLab CI `.gitlab-ci.yml`; Vercel / Netlify / Fly.io / Render / Railway config) and holds no password, key or token | in CI next to the deploy workflow |
+| `commit-trail` | commit messages name the issue, a fix states its root cause, a fix / feature / perf change shows the command it ran and the number — "tested" is refused; `--range` reports coverage of your history; pure git, so it works on any forge (`#12`, `group/sub/project#12`) | `commit-msg` hook; a report before turning it on |
 
 Run any of them with `npx -y -p github:kennetvn/nextcore-skills <tool> …`; `<tool> --help` prints its options. All are plain Node ≥18 with no dependencies, and each is tested both ways: it must catch a bad example
 and stay silent on a good one.

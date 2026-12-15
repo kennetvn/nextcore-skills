@@ -29,7 +29,7 @@
     "nextcore-starter": "cli/nextcore-starter.mjs"
   },
   "scripts": {
-    "test": "node --test cli/tests/hub.test.mjs cli/tests/telemetry.test.mjs plugins/nextcore-design/tests/tools.test.mjs plugins/nextcore-design/tests/systems.test.mjs plugins/nextcore-workflow/tests/workflow-tools.test.mjs plugins/nextcore-workflow/tests/workflow-github.test.mjs plugins/nextcore-workflow/tests/workflow-commit-trail.test.mjs plugins/nextcore-starter/tests/starter.test.mjs plugins/deploy-integration/tests/deploy-profile.test.mjs",
+    "test": "node --test cli/tests/hub.test.mjs cli/tests/telemetry.test.mjs plugins/nextcore-design/tests/tools.test.mjs plugins/nextcore-design/tests/systems.test.mjs plugins/nextcore-workflow/tests/workflow-tools.test.mjs plugins/nextcore-workflow/tests/workflow-github.test.mjs plugins/nextcore-workflow/tests/workflow-hosts.test.mjs plugins/nextcore-workflow/tests/workflow-commit-trail.test.mjs plugins/nextcore-starter/tests/starter.test.mjs plugins/deploy-integration/tests/deploy-profile.test.mjs",
     "cases": "node scripts/cases-index.mjs"
   },
   "keywords": [

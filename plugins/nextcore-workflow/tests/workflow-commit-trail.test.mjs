@@ -30,6 +30,15 @@ test('commit-trail: a full fix message passes; the same message without its fiel
   assert.match(r.stderr, /Shape that passes/);
 });
 
+test('commit-trail: issue references from GitLab and Gitea pass — nested groups, trailer — and a bare word does not', () => {
+  const ok = (subject, extra = '') => run([msg(`${subject}\n${extra}`)]).status;
+  assert.equal(ok('docs(readme): group/sub/project#12 explain the flags'), 0);
+  assert.equal(ok('docs(readme): acme/shop#12 explain the flags'), 0);
+  assert.equal(ok('docs(readme): explain the flags', '\nIssue: platform/team/shop#7\n'), 0);
+  assert.equal(ok('docs(readme): explain the flags #12'), 0);
+  assert.equal(ok('docs(readme): explain the flags group/sub/project 12'), 1, 'no # number, no issue');
+});
+
 test('commit-trail: "Measured: tested" is refused, "not run — <reason>" is accepted, a number or a command passes', () => {
   const base = 'feat(mail): #7 read customer replies into the ticket\n\nFix: IMAP job\n';
   assert.match(run([msg(`${base}Measured: tested\n`)]).stderr, /not checkable/);

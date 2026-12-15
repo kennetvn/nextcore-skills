@@ -16,7 +16,7 @@
 //   issue-claim ask 12 --need "one concrete thing" [--phase P3]   # ask whoever is closest to it (a wrench, a build, a fact)
 //   issue-claim answer 12 <ask-id> --note "where it is / the result"
 //   issue-claim bench 12 --note "what is set up and reusable" [--phase P1]   # the door is open: worktree, build, fixture
-//   [--repo owner/name] (default: the repo of the current directory)  [--json]
+//   [--repo owner/name] (default: the repo of the current directory)  [--host github|gitlab|gitea]  [--json]
 //
 // Scopes: a claim without --phase holds the whole issue and blocks every phase; a phase claim blocks the whole-issue claim
 // and the same phase, never another phase. Renew needs --progress: a lock kept alive by a timer, not by work, is how one
@@ -24,7 +24,11 @@
 // <comment-id> takes over only if that comment is still the live claim, so you never override a claim you have not read.
 // Two agents claiming in the same second: both post, both re-read, the earlier comment wins and the later one deletes itself.
 // Identity: --as, else $ISSUE_CLAIM_AS, else your GitHub login. Give each parallel session its own --as.
-// Needs the GitHub CLI (gh), signed in. Exit 1 = usage or gh error, 2 = held by someone else, 3 = held / close refused.
+// Forge: GitHub (gh, signed in) · GitLab (glab, signed in) · Gitea / Forgejo / Codeberg (REST: $GITEA_TOKEN or $FORGEJO_TOKEN with
+// write:issue, server from the remote or $GITEA_URL). Read from `git remote get-url origin`; force it with --host github|gitlab|gitea
+// or $ISSUE_CLAIM_HOST. On GitLab / Gitea --repo is the project path (group/sub/project). GitLab shows the lock as a note, the label
+// and the assignee as on GitHub.
+// Exit 1 = usage or CLI/API error, 2 = held by someone else, 3 = held / close refused.
 
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -51,23 +55,115 @@ if (cmd === 'ask') need('--need', 'one concrete thing, e.g. "run the e2e suite o
 if (cmd === 'bench') need('--note', 'what is set up and how to reuse it, e.g. "worktree .worktrees/wt-12 has deps installed"');
 if (cmd === 'answer') { if (!/^\d+$/.test(args[2] || '')) die('give the ask id, e.g. issue-claim answer 12 987654 --note "…"'); need('--note', 'where the thing is, or the result'); }
 
-// gh runner. NEXTCORE_GH = path of a stand-in script run with this node (the tests use one; no network).
-function gh(a, soft = false) {
-  const fake = process.env.NEXTCORE_GH;
-  const r = fake ? spawnSync(process.execPath, [fake, ...a], { encoding: 'utf8' }) : spawnSync('gh', a, { encoding: 'utf8' });
-  if (r.error) die(r.error.code === 'ENOENT' ? 'GitHub CLI (gh) not found — install it and run `gh auth login`' : r.error.message);
+// ── The host: one small adapter per forge (comments · label · assignee · close). The claim logic below never sees it. ──
+// github → `gh api` · gitlab → `glab api` · gitea (Gitea, Forgejo, Codeberg) → REST with a token. NEXTCORE_GH /
+// NEXTCORE_GLAB = a stand-in script run with this node (the tests use them; no network).
+function cli(bin, fakeVar, name, hint, a, { soft = false, input } = {}) {
+  const fake = process.env[fakeVar];
+  const r = fake ? spawnSync(process.execPath, [fake, ...a], { encoding: 'utf8', input }) : spawnSync(bin, a, { encoding: 'utf8', input });
+  if (r.error) die(r.error.code === 'ENOENT' ? `${name} (${bin}) not found — ${hint}` : r.error.message);
   if (r.status !== 0) {
     if (soft) return null;
-    die(`gh ${a.slice(0, 4).join(' ')} failed: ${(r.stderr || r.stdout).trim().split('\n')[0]}`);
+    die(`${bin} ${a.slice(0, 4).join(' ')} failed: ${(r.stderr || r.stdout).trim().split('\n')[0]}`);
   }
   return r.stdout.trim();
 }
-const api = (a, soft) => { const o = gh(['api', ...a], soft); return o ? JSON.parse(o) : null; };
+const paged = (get, size) => { const all = []; for (let page = 1; ; page++) { const b = get(page); all.push(...b); if (b.length < size) return all; } };
 
-const repo = opt('--repo') || gh(['repo', 'view', '--json', 'nameWithOwner', '-q', '.nameWithOwner']);
-const login = api(['user']).login;
+function github(repo) {
+  const base = `repos/${repo}/issues/${num}`;
+  const gh = (a, soft) => cli('gh', 'NEXTCORE_GH', 'GitHub CLI', 'install it and run `gh auth login`', a, { soft });
+  const api = (a, soft) => { const o = gh(['api', ...a], soft); return o ? JSON.parse(o) : null; };
+  return {
+    login: () => api(['user']).login,
+    comments: () => paged((page) => api([`${base}/comments?per_page=100&page=${page}`]), 100),
+    post: (body) => api(['-X', 'POST', `${base}/comments`, '-f', `body=${body}`]),
+    del: (id) => api(['-X', 'DELETE', `repos/${repo}/issues/comments/${id}`], true),
+    addLabel: (l) => api(['-X', 'POST', `${base}/labels`, '-f', `labels[]=${l}`], true),
+    delLabel: (l) => api(['-X', 'DELETE', `${base}/labels/${encodeURIComponent(l)}`], true),
+    assign: (u) => api(['-X', 'POST', `${base}/assignees`, '-f', `assignees[]=${u}`], true),
+    unassign: (u) => api(['-X', 'DELETE', `${base}/assignees`, '-f', `assignees[]=${u}`], true),
+    body: () => api([base]).body || '',
+    close: () => api(['-X', 'PATCH', base, '-f', 'state=closed']),
+  };
+}
+
+function gitlab(repo) {
+  const base = `projects/${encodeURIComponent(repo)}/issues/${num}`;
+  const glab = (method, path, body, soft) => {
+    const a = ['api', path, '--method', method, ...(body ? ['--input', '-', '-H', 'Content-Type: application/json'] : [])];
+    const o = cli('glab', 'NEXTCORE_GLAB', 'GitLab CLI', 'install it and run `glab auth login`', a, { soft, input: body ? JSON.stringify(body) : undefined });
+    return o ? JSON.parse(o) : null;
+  };
+  let user; const self = () => (user ||= glab('GET', 'user'));
+  const setAssignees = (fn) => { const cur = (glab('GET', base, null, true)?.assignees || []).map((x) => x.id); glab('PUT', base, { assignee_ids: fn(new Set(cur), self().id) }, true); };
+  return {
+    login: () => self().username,
+    comments: () => paged((page) => glab('GET', `${base}/notes?per_page=100&page=${page}&order_by=created_at&sort=asc`), 100),
+    post: (body) => glab('POST', `${base}/notes`, { body }),
+    del: (id) => glab('DELETE', `${base}/notes/${id}`, null, true),
+    addLabel: (l) => glab('PUT', base, { add_labels: l }, true),
+    delLabel: (l) => glab('PUT', base, { remove_labels: l }, true),
+    assign: () => setAssignees((s, id) => [...s.add(id)]),
+    unassign: () => setAssignees((s, id) => [...(s.delete(id), s)]),
+    body: () => glab('GET', base).description || '',
+    close: () => glab('PUT', base, { state_event: 'close' }),
+  };
+}
+
+// Gitea / Forgejo / Codeberg: no CLI to lean on, so plain REST. Token: $GITEA_TOKEN or $FORGEJO_TOKEN; server: https://<remote host>
+// or $GITEA_URL. The request runs in a child node (fetch) so this script stays synchronous like the other two.
+const FETCH = "const [m,u,t,b]=process.argv.slice(1);fetch(u,{method:m,headers:{authorization:'token '+t,'content-type':'application/json',accept:'application/json'},body:b||undefined}).then(async(r)=>{process.stdout.write(JSON.stringify({status:r.status,text:await r.text()}))}).catch((e)=>{process.stdout.write(JSON.stringify({status:0,text:String(e.message)}))})";
+function gitea(repo, server) {
+  const token = process.env.GITEA_TOKEN || process.env.FORGEJO_TOKEN;
+  if (!server && !process.env.GITEA_URL) die('cannot tell the Gitea server — run inside a clone (git remote origin) or set $GITEA_URL');
+  if (!token) die('Gitea / Forgejo needs an access token in $GITEA_TOKEN (scope: write:issue) — create one under Settings → Applications');
+  const root = `${(process.env.GITEA_URL || server).replace(/\/$/, '')}/api/v1`;
+  const rest = (method, path, body, soft) => {
+    const r = spawnSync(process.execPath, ['-e', FETCH, method, `${root}/${path}`, token, body ? JSON.stringify(body) : ''], { encoding: 'utf8' });
+    const o = JSON.parse(r.stdout || '{"status":0,"text":"no output"}');
+    if (o.status < 200 || o.status >= 300) { if (soft) return null; die(`${method} ${path} → ${o.status}: ${o.text.slice(0, 120)}`); }
+    return o.text ? JSON.parse(o.text) : null;
+  };
+  const base = `repos/${repo}/issues/${num}`;
+  let user; const self = () => (user ||= rest('GET', 'user'));
+  const labelId = (name, create) => {
+    const hit = paged((page) => rest('GET', `repos/${repo}/labels?limit=50&page=${page}`, null, true) || [], 50).find((l) => l.name === name);
+    return hit ? hit.id : create ? rest('POST', `repos/${repo}/labels`, { name, color: '#fbca04' }, true)?.id : undefined;
+  };
+  const setAssignees = (fn) => rest('PATCH', base, { assignees: fn(new Set((rest('GET', base, null, true)?.assignees || []).map((x) => x.login)), self().login) }, true);
+  return {
+    login: () => self().login,
+    comments: () => paged((page) => rest('GET', `${base}/comments?limit=50&page=${page}`), 50),
+    post: (body) => rest('POST', `${base}/comments`, { body }),
+    del: (id) => rest('DELETE', `repos/${repo}/issues/comments/${id}`, null, true),
+    addLabel: (l) => { const id = labelId(l, true); if (id) rest('POST', `${base}/labels`, { labels: [id] }, true); },
+    delLabel: (l) => { const id = labelId(l, false); if (id) rest('DELETE', `${base}/labels/${id}`, null, true); },
+    assign: () => setAssignees((s, me) => [...s.add(me)]),
+    unassign: () => setAssignees((s, me) => [...(s.delete(me), s)]),
+    body: () => rest('GET', base).body || '',
+    close: () => rest('PATCH', base, { state: 'closed' }),
+  };
+}
+
+// Which forge: --host, $ISSUE_CLAIM_HOST, else the host name of `git remote get-url origin` (gitlab… → gitlab; gitea, forgejo,
+// codeberg → gitea; anything else → github, which also covers GitHub Enterprise).
+function remote() {
+  const r = spawnSync('git', ['remote', 'get-url', 'origin'], { encoding: 'utf8' });
+  const m = r.status === 0 && /^(?:[a-z+]+:\/\/)?(?:[^@/]+@)?([^/:]+)(?::\d*)?[/:](.+?)(?:\.git)?\/?$/.exec(r.stdout.trim());
+  return m ? { host: m[1], path: m[2], scheme: /^http:\/\//.test(r.stdout) ? 'http' : 'https' } : null;
+}
+const origin = remote();
+const KIND = opt('--host') || process.env.ISSUE_CLAIM_HOST
+  || (origin && (/gitlab/i.test(origin.host) ? 'gitlab' : /gitea|forgejo|codeberg/i.test(origin.host) ? 'gitea' : 'github')) || 'github';
+if (!['github', 'gitlab', 'gitea'].includes(KIND)) die(`--host wants github, gitlab or gitea, got "${KIND}"`);
+const noRepo = () => die(`cannot tell the ${KIND} project — run inside a clone (git remote origin) or pass --repo group/project`);
+const repo = opt('--repo') || (KIND === 'github'
+  ? cli('gh', 'NEXTCORE_GH', 'GitHub CLI', 'install it and run `gh auth login`', ['repo', 'view', '--json', 'nameWithOwner', '-q', '.nameWithOwner'])
+  : origin?.path || noRepo());
+const H = { github, gitlab, gitea }[KIND](repo, origin ? `${origin.scheme}://${origin.host}` : '');
+const login = H.login();
 const me = opt('--as') || process.env.ISSUE_CLAIM_AS || login;
-const base = `repos/${repo}/issues/${num}`;
 const LABEL = 'status:in-progress';
 const MARK = /<!-- issue-claim (\{.*?\}) -->/;
 
@@ -77,14 +173,6 @@ function ttlMs(s) {
   return Number(m[1]) * { m: 6e4, h: 36e5, d: 864e5 }[m[2]];
 }
 
-function comments() {
-  const all = [];
-  for (let page = 1; ; page++) {
-    const batch = api([`${base}/comments?per_page=100&page=${page}`]);
-    all.push(...batch);
-    if (batch.length < 100) return all;
-  }
-}
 
 // Locks held by others that a claim on scope `s` by `by` would collide with, at time `at`.
 const collide = (locks, s, by, at) =>
@@ -123,7 +211,7 @@ function resolve(list, now = Date.now()) {
 }
 
 const post = (op, extra, text) =>
-  api(['-X', 'POST', `${base}/comments`, '-f', `body=<!-- issue-claim ${JSON.stringify({ op, by: me, ...extra })} -->\n${text}`]);
+  H.post(`<!-- issue-claim ${JSON.stringify({ op, by: me, ...extra })} -->\n${text}`);
 const out = (o, code = 0) => { console.log(asJson ? JSON.stringify(o) : o.text); process.exit(code); };
 const where = (l) => `#${num}${l.phase ? ` phase ${l.phase}` : ''}`;
 const held = (l) => `${where(l)} is claimed by ${l.by} until ${l.until} (claim comment ${l.id})`;
@@ -131,7 +219,7 @@ const label = (s) => (s === WHOLE ? `#${num}` : `#${num} phase ${s}`);
 const untilFromTtl = () => new Date(Date.now() + ttlMs(opt('--ttl', '2h'))).toISOString();
 const ph = phase ? { phase } : {};
 
-const state = resolve(comments());
+const state = resolve(H.comments());
 const { locks } = state;
 const blocking = collide(locks, scope, me, Date.now());
 
@@ -163,13 +251,13 @@ if (cmd === 'claim') {
   const note = opt('--note');
   const mine = post('claim', { until, ...ph, ...(lease ? { lease } : {}) },
     `**Claimed** ${phase ? `phase **${phase}** ` : ''}by \`${me}\` until ${until}${lease ? ` (took over claim ${lease})` : ''}.${note ? `\n\n${note}` : ''}`);
-  const winner = resolve(comments()).locks.get(scope);
+  const winner = resolve(H.comments()).locks.get(scope);
   if (!winner || winner.id !== mine.id) {
-    api(['-X', 'DELETE', `repos/${repo}/issues/comments/${mine.id}`], true);
+    H.del(mine.id);
     out({ ok: false, ...(winner || {}), text: `lost the race: ${winner ? held(winner) : 'the claim did not register'}` }, 2);
   }
-  api(['-X', 'POST', `${base}/labels`, '-f', `labels[]=${LABEL}`], true);
-  api(['-X', 'POST', `${base}/assignees`, '-f', `assignees[]=${login}`], true);
+  H.addLabel(LABEL);
+  H.assign(login);
   out({ ok: true, id: mine.id, by: me, until, ...ph, text: `claimed ${label(scope)} as ${me} until ${until} (comment ${mine.id})` });
 }
 
@@ -189,16 +277,16 @@ if (cmd === 'release') {
   const others = [...locks.values()].filter((l) => l !== lock);
   if (close) {
     if (others.length) out({ ok: false, claims: others, text: `close refused: still claimed —\n${others.map((l) => `  ${held(l)}`).join('\n')}` }, 3);
-    const body = api([base]).body || '';
+    const body = H.body();
     const open = body.split(/\r?\n/).filter((l) => /^\s*[-*] \[ \]/.test(l) && !/#\d+/.test(l));
     if (open.length) out({ ok: false, open, text: `close refused: ${open.length} unchecked item(s) name no issue they moved to:\n${open.map((l) => `  ${l.trim()}`).join('\n')}\nTick them, or append "→ moved to #n" to each.` }, 3);
   }
   if (lock) post('release', ph, `**Released** ${phase ? `phase **${phase}** ` : ''}by \`${me}\`.`);
   if (!others.length) {
-    api(['-X', 'DELETE', `${base}/labels/${encodeURIComponent(LABEL)}`], true);
-    api(['-X', 'DELETE', `${base}/assignees`, '-f', `assignees[]=${login}`], true);
+    H.delLabel(LABEL);
+    H.unassign(login);
   }
-  if (close) api(['-X', 'PATCH', base, '-f', 'state=closed']);
+  if (close) H.close();
   out({ ok: true, text: `released ${label(scope)}${close ? ' and closed it' : ''}` });
 }
 

@@ -14,7 +14,7 @@
 //
 // Rules
 //   subject        `type(scope): summary`, at most 72 characters, no trailing period
-//   issue          `#12` or `owner/repo#12` in the subject, or an `Issue: #12` trailer        (skip with --no-issue)
+//   issue          `#12`, `owner/repo#12` or GitLab's `group/sub/project#12` in the subject, or an `Issue: #12` trailer   (skip with --no-issue)
 //   fix            a `Root cause:` line that names the proven cause (or "unknown — hypothesis: …")
 //   fix/feat/perf  a `Measured:` line with a command in backticks or a number. "tested", "works", "ok" are refused;
 //                  `Measured: not run — <reason>` is accepted: an honest gap beats an invented result
@@ -61,7 +61,7 @@ export function check(msg) {
   if (subject.length > 72) problems.push(`subject: ${subject.length} characters, keep it at most 72`);
   if (/\.$/.test(subject)) problems.push('subject: no trailing period');
   const body = lines.slice(1);
-  const issueRe = /(^|[\s(:])([\w.-]+\/[\w.-]+)?#\d+\b/;
+  const issueRe = /(^|[\s(:])([\w.-]+(?:\/[\w.-]+)+)?#\d+\b/; // GitHub owner/repo#12 · GitLab group/sub/project#12
   if (needIssue && !issueRe.test(subject) && !issueRe.test(field(body, 'Issue') || '')) {
     problems.push('issue: name it in the subject ("fix(cart): #12 …") or add a trailer "Issue: #12"');
   }

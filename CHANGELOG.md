@@ -7,6 +7,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 ### Added
 - **Cases from real incidents:** payments (a compensation state reconciliation had no marker for), a CDN edge serving old static files for 4 hours, a cross-schema delete cascade the counting account could not see, two AI-agent safety cases (a delete probe on a real row; a stuck approval that runs late), and the first Facebook playbook with a measured trap.
 - **README in Spanish, Chinese, Japanese and Portuguese** (`README.es.md`, `.zh.md`, `.ja.md`, `.pt.md`), linked from the language line; prose translated, commands and numbers unchanged; native review welcome.
+- **`issue-claim` on GitLab and Gitea / Forgejo.** The forge is read from `git remote origin` (or `--host`); one adapter
+  per forge behind the same claim logic — GitLab through `glab api`, Gitea / Forgejo / Codeberg through REST with
+  `$GITEA_TOKEN`; no new dependency. Tested with a stand-in `glab` and a local fake Gitea server (claim, collision,
+  `release --close`, nested groups). `commit-trail` accepts GitLab's `group/sub/project#12`. (#46)
 - **`nextcore-starter --agents cursor,copilot,windsurf`.** One marked block each in `.cursor/rules/nextcore-starter.mdc`
   (with `alwaysApply` frontmatter when the file is new), `.github/copilot-instructions.md` and `.windsurfrules`; a re-run
   replaces only the block, your own text stays. The default is still `claude,codex,gemini`. (#45)

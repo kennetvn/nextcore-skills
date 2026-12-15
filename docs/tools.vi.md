@@ -14,7 +14,7 @@
 | `doc-drift` | con số ghi trong tài liệu nay không còn đúng | đầu phiên, trong CI |
 | `third-patch` | chặn lần sửa thứ ba vào cùng một tệp trong 72 h nếu chưa có ghi chú chẩn đoán | pre-commit hook |
 | `github-bootstrap` | biến repo thành bàn làm việc của agent: nhãn trạng thái / ưu tiên, mẫu issue có "xong khi", mẫu PR, một hộp thư quyết định ghim đầu; chạy lại không đổi gì, có `--dry-run` | một lần mỗi repo |
-| `issue-claim` | khoá nhận việc trên issue có hạn (comment + nhãn + người nhận), giành chỉ bằng `--force-with-lease`; `release --close` từ chối khi còn ô chưa tick mà không ghi chuyển sang issue nào | trước khi làm / sau khi bàn giao issue |
+| `issue-claim` | khoá nhận việc trên issue có hạn (comment + nhãn + người nhận), chạy trên GitHub (`gh`), GitLab (`glab`), Gitea / Forgejo (REST, `$GITEA_TOKEN`; nền tảng đọc từ `git remote origin` hoặc `--host`); giành chỉ bằng `--force-with-lease`; `release --close` từ chối khi còn ô chưa tick mà không ghi chuyển sang issue nào | trước khi làm / sau khi bàn giao issue |
 | `deploy-profile-check` | hồ sơ deploy còn khớp workflow (nhánh và paths kích hoạt, chạy tay, tên, mọi `secrets.*` / `vars.*` hai chiều, nhãn runner) và không chứa mật khẩu, khoá, token | trong CI cạnh workflow deploy |
 | `commit-trail` | commit phải nêu issue, commit sửa lỗi phải nêu nguyên nhân gốc, commit sửa lỗi / tính năng / hiệu năng phải ghi lệnh đã chạy và con số; "tested" bị từ chối; `--range` đo độ phủ trên lịch sử của bạn | hook `commit-msg`; chạy báo cáo trước khi bật |
 
