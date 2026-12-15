@@ -134,10 +134,10 @@ before the SKILL.md split (#48). A route that grows past its budget fails the te
 | Task | Opens, in order | Bytes now | Before | ≈ tokens now |
 |---|---|---|---|---|
 | always loaded: the 4 skill descriptions | `nextcore-design` → `nextcore-dev` → `nextcore-workflow` → `deploy-integration` | 2.2 KB | 2.3 KB (−3%) | ~600 |
-| new screen or redesign (MEDIUM+) | `nextcore-design/SKILL.md` → `nextcore-design/references/product-discovery.md` → `nextcore-design/templates/spec.md` → `nextcore-design/references/states-and-devices.md` | 22.1 KB | 26.0 KB (−15%) | ~5700 |
-| change to a screen that already exists | `nextcore-design/SKILL.md` → `nextcore-design/references/baseline-and-delta.md` | 20.9 KB | 24.6 KB (−15%) | ~5400 |
+| new screen or redesign (MEDIUM+) | `nextcore-design/SKILL.md` → `nextcore-design/references/product-discovery.md` → `nextcore-design/templates/spec.md` → `nextcore-design/references/states-and-devices.md` | 22.2 KB | 26.0 KB (−15%) | ~5700 |
+| change to a screen that already exists | `nextcore-design/SKILL.md` → `nextcore-design/references/baseline-and-delta.md` | 21.0 KB | 24.6 KB (−15%) | ~5400 |
 | small UI change | `nextcore-design/SKILL.md` | 13.6 KB | 18.7 KB (−27%) | ~3500 |
-| audit or measure UI (blurry images, flash, contrast) | `nextcore-design/SKILL.md` → `nextcore-design/references/measurement-traps.md` | 21.6 KB | 26.7 KB (−19%) | ~5500 |
+| audit or measure UI (blurry images, flash, contrast) | `nextcore-design/SKILL.md` → `nextcore-design/references/measurement-traps.md` | 21.7 KB | 26.7 KB (−19%) | ~5600 |
 | API route, form, mutation | `nextcore-dev/SKILL.md` → `nextcore-dev/references/api-contract.md` | 15.5 KB | 15.4 KB (same) | ~4000 |
 | schema, migration, SQL, cache | `nextcore-dev/SKILL.md` → `nextcore-dev/references/data.md` | 15.5 KB | 15.5 KB (same) | ~4000 |
 | auth and security | `nextcore-dev/SKILL.md` → `nextcore-dev/references/security.md` | 14.5 KB | 14.5 KB (same) | ~3700 |
