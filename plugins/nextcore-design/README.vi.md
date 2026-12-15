@@ -221,6 +221,7 @@ Dùng kết hợp: để một skill về gu đề xuất hướng đi cho sản
 | Hệ | Có gì |
 |---|---|
 | **NextCore Browser · MoonSilver** | `systems/moonsilver/`: [token](systems/moonsilver/tokens/tokens.css) · [thành phần](systems/moonsilver/components/components.css) đủ trạng thái · [mẫu màn](systems/moonsilver/patterns/app-frame.html) · [GUIDE.vi.md](systems/moonsilver/GUIDE.vi.md) (làm style một màn, từng bước) · [CASES.md](systems/moonsilver/CASES.md). Demo và ảnh: [showcase/moonsilver](../../showcase/moonsilver/demo/index.html). Tên được bảo hộ theo [TRADEMARKS.md](../../TRADEMARKS.md). |
+| **HABI · EmberGlow** | `systems/emberglow/`: [token](systems/emberglow/tokens/tokens.css) · [thành phần](systems/emberglow/components/components.css) đủ trạng thái · [mẫu màn](systems/emberglow/patterns/landing.html) (trang chủ, điều hành, lãi lỗ tháng, đăng nhập, trạng thái) · [GUIDE.vi.md](systems/emberglow/GUIDE.vi.md) · [CASES.md](systems/emberglow/CASES.md). Một bảng màu, hai nhịp: công khai 44 px / quản trị `.eg-dense`. Demo dùng thực đơn và giá thật của quán: [showcase/emberglow](../../showcase/emberglow/demo/index.html). Tên: [TRADEMARKS.md](../../TRADEMARKS.md). |
 
 ## Câu hỏi thường gặp
 

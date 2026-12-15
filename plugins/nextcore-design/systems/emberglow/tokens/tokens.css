@@ -1,0 +1,67 @@
+/* HABI · EmberGlow — foundation tokens.
+   The design language of a Saigon rice-porridge chain: warm, plain, steam over the pot at dawn, yellow lamps at night.
+   Public pages speak in dishes and opening hours; the owner's back office speaks in numbers. One palette, two rhythms:
+   public is airy, back office is dense (add .eg-dense on the screen root).
+   Values match the production app (chaohabi.com, tokens --habi-*); the one-to-one map is tokens.json → app.map. */
+:root {
+  /* surfaces */
+  --eg-bg: #FFF9F0;          /* page */
+  --eg-bg-sunk: #FFEFD6;     /* segmented control, disabled field, skeleton */
+  --eg-paper: #FFFFFF;       /* card, table, input */
+  --eg-cream: #FFF1D6;       /* dish photo frame */
+
+  /* brand: ember is a FILL only (2.7:1 on bg). Text, button fill under white text, focus ring use ember-ink. */
+  --eg-ember: #ED7A2F;
+  --eg-ember-ink: #984509;   /* white on it 6.6:1 · it on bg 6.3:1 */
+  --eg-ember-deep: #7A3705;  /* primary hover */
+  --eg-ember-tint: #FFE3CA;  /* selected tab (dense), focus halo */
+
+  /* state — never decoration */
+  --eg-ok: #4A8B3F;   --eg-ok-ink: #2F6B28;   --eg-ok-tint: #E3F0D9;
+  --eg-bad: #D63A2F;  --eg-bad-ink: #A82217;  --eg-bad-tint: #FBE3E0;
+  --eg-warn: #F5BB3D; --eg-warn-ink: #7A5A00; --eg-warn-tint: #FFF0C7;
+
+  /* ink */
+  --eg-ink: #2A1A0E;         /* 16:1 on bg */
+  --eg-ink2: #5C4636;        /* 8.4:1 */
+  --eg-ink3: #76604E;        /* 5.7:1 — labels, hints, input borders */
+  --eg-ink-on-dark: #E8D5BD; /* secondary text on an ink block */
+
+  /* lines: decorative only (1.4:1) — never an input border */
+  --eg-line: #F0D9B5;
+  --eg-line2: #F7E9CC;
+
+  /* type: Lora for headings (full Vietnamese), Be Vietnam Pro for body. Newsreader is banned (broken stacked marks). */
+  --eg-serif: "Lora", "Noto Serif", Georgia, serif;
+  --eg-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --eg-fs-12: 12px; --eg-fs-13: 13px; --eg-fs-14: 14px; --eg-fs-16: 16px;
+  --eg-fs-20: 20px; --eg-fs-28: 28px; --eg-fs-40: 40px; --eg-fs-56: 56px;
+
+  /* space: 4 px steps */
+  --eg-sp-1: 4px; --eg-sp-2: 8px; --eg-sp-3: 12px; --eg-sp-4: 16px; --eg-sp-5: 20px;
+  --eg-sp-6: 24px; --eg-sp-8: 32px; --eg-sp-10: 40px; --eg-sp-14: 56px;
+
+  /* corners */
+  --eg-r-sm: 6px; --eg-r-md: 10px; --eg-r-lg: 16px; --eg-r-pill: 999px;
+
+  /* depth: brown-ink shadows, never black */
+  --eg-z-raise: 0 1px 2px rgba(42, 26, 14, .06), 0 2px 8px rgba(42, 26, 14, .04);
+  --eg-z-float: 0 12px 32px rgba(42, 26, 14, .12);
+  --eg-z-modal: 0 12px 32px rgba(42, 26, 14, .12), 0 28px 56px rgba(42, 26, 14, .08);
+  --eg-scrim: rgba(42, 26, 14, .4);
+
+  /* motion: state changes only */
+  --eg-t-fast: 150ms; --eg-t-base: 200ms; --eg-ease: cubic-bezier(.2, 0, 0, 1);
+
+  /* density */
+  --eg-h-touch: 44px;  /* public, phones */
+  --eg-h-dense: 40px;  /* back office, desktop */
+  --eg-row: 33px;      /* dense table row */
+  --eg-wrap: 1120px;   /* public frame */
+  --eg-wrap-dense: 1320px;
+  --eg-bar-dense: 52px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

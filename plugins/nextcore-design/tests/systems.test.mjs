@@ -24,9 +24,16 @@ test('design systems: every html page links stylesheets and images that exist', 
   assert.deepEqual(broken, [])
 })
 
-test('design systems: screenshots are 1440 and 390 wide PNGs, demo has the same pages', () => {
-  const shots = readdirSync(join(root, 'showcase/moonsilver/screenshots')).filter((n) => n.endsWith('.png'))
-  for (const n of shots) assert.match(n, /-(1440|390)\.png$/)
-  const demo = readdirSync(join(root, 'showcase/moonsilver/demo')).filter((n) => n.endsWith('.html')).map((n) => n.replace('.html', ''))
-  for (const d of demo) for (const w of [1440, 390]) assert.ok(shots.includes(`${d}-${w}.png`), `missing screenshot ${d}-${w}.png`)
-})
+for (const sys of readdirSync(join(root, 'showcase')).filter((n) => statSync(join(root, 'showcase', n)).isDirectory())) {
+  test(`design systems: ${sys} screenshots are 1440 and 390 wide PNGs, demo has the same pages`, () => {
+    assert.ok(existsSync(join(root, 'plugins/nextcore-design/systems', sys, 'GUIDE.md')), `showcase/${sys} has no systems/${sys}/GUIDE.md`)
+    const shots = readdirSync(join(root, 'showcase', sys, 'screenshots')).filter((n) => n.endsWith('.png'))
+    for (const n of shots) assert.match(n, /-(1440|390)\.png$/)
+    for (const n of shots) {
+      const b = readFileSync(join(root, 'showcase', sys, 'screenshots', n))
+      assert.equal(b.readUInt32BE(16), +n.match(/-(\d+)\.png$/)[1], `${n} width`)
+    }
+    const demo = readdirSync(join(root, 'showcase', sys, 'demo')).filter((n) => n.endsWith('.html')).map((n) => n.replace('.html', ''))
+    for (const d of demo) for (const w of [1440, 390]) assert.ok(shots.includes(`${d}-${w}.png`), `missing screenshot ${sys}/${d}-${w}.png`)
+  })
+}

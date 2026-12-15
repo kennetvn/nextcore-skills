@@ -55,8 +55,9 @@ Canvas drawing tools stay useful for small edits and annotations on a stored scr
    map, states, responsive structure. Label every claim **FACT / ASSUMPTION / HYPOTHESIS / DECISION** — never invent
    research. Inventory the existing product first; reuse it and name its inconsistencies instead of starting a
    second design system. Every non-content element gets a one-phrase **"why"** (hierarchy, status, scanning…) or is
-   removed. Details: `references/design-thinking.md`. A ready-made system exists: for a NextCore Browser screen follow
-   `systems/moonsilver/GUIDE.md` (tokens → components → patterns → look-then-fix → measure) instead of inventing tokens.
+   removed. Details: `references/design-thinking.md`. Ready-made systems exist: for a NextCore Browser screen follow
+   `systems/moonsilver/GUIDE.md`, for a shop site or its back office (warm, public + dense admin) `systems/emberglow/GUIDE.md`
+   (tokens → components → patterns → look-then-fix → measure) instead of inventing tokens.
 
 1. **One reading line** at the top of the artboard (also for redesigns):
    `Reading as: <screen kind> for <who uses it>, <feel>, layout type <named skeleton>.`

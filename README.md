@@ -55,10 +55,15 @@ send one anonymous count (command, version, agent, OS); `NEXTCORE_TELEMETRY=0` t
 
 Ready-made design systems ship inside nextcore-design, under `plugins/nextcore-design/systems/<name>/` (tokens,
 components, patterns and a guide the agent follows). Their HTML demos and 1440 / 390 px screenshots live in
-`showcase/<name>/`, outside the plugin, so an install never pulls images. First system: **NextCore Browser · MoonSilver**
-([step-by-step guide](plugins/nextcore-design/systems/moonsilver/GUIDE.md) · [demo](showcase/moonsilver/demo/index.html) · name: [TRADEMARKS.md](TRADEMARKS.md)).
+`showcase/<name>/`, outside the plugin, so an install never pulls images. Names: [TRADEMARKS.md](TRADEMARKS.md).
+
+| System | For | Guide · demo |
+|---|---|---|
+| **NextCore Browser · MoonSilver** | a dark control room for one person running many jobs | [guide](plugins/nextcore-design/systems/moonsilver/GUIDE.md) · [demo](showcase/moonsilver/demo/index.html) |
+| **HABI · EmberGlow** | a warm shop: public menu site + dense back office, one palette, two rhythms | [guide](plugins/nextcore-design/systems/emberglow/GUIDE.md) · [demo](showcase/emberglow/demo/index.html) |
 
 ![MoonSilver app frame at 1440 px](showcase/moonsilver/screenshots/app-frame-1440.png)
+![EmberGlow back office at 1440 px](showcase/emberglow/screenshots/back-office-1440.png)
 
 ## Where to go next
 

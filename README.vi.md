@@ -56,10 +56,15 @@ lượt đếm ẩn danh (lệnh, phiên bản, agent, hệ điều hành); `NEX
 
 Các hệ thiết kế dựng sẵn đi kèm nextcore-design, ở `plugins/nextcore-design/systems/<tên>/` (token, component, pattern
 và hướng dẫn cho agent). Bản demo HTML và ảnh 1440 / 390 px nằm ở `showcase/<tên>/`, ngoài plugin, nên cài đặt không bao
-giờ kéo ảnh theo. Hệ đầu tiên: **NextCore Browser · MoonSilver**
-([hướng dẫn từng bước](plugins/nextcore-design/systems/moonsilver/GUIDE.vi.md) · [demo](showcase/moonsilver/demo/index.html) · tên: [TRADEMARKS.md](TRADEMARKS.md)).
+giờ kéo ảnh theo. Tên: [TRADEMARKS.md](TRADEMARKS.md).
+
+| Hệ | Cho | Hướng dẫn · demo |
+|---|---|---|
+| **NextCore Browser · MoonSilver** | trạm điều khiển tối cho một người chạy nhiều việc | [hướng dẫn](plugins/nextcore-design/systems/moonsilver/GUIDE.vi.md) · [demo](showcase/moonsilver/demo/index.html) |
+| **HABI · EmberGlow** | quán ấm: trang thực đơn công khai + quản trị dày, một bảng màu hai nhịp | [hướng dẫn](plugins/nextcore-design/systems/emberglow/GUIDE.vi.md) · [demo](showcase/emberglow/demo/index.html) |
 
 ![Khung app MoonSilver ở 1440 px](showcase/moonsilver/screenshots/app-frame-1440.png)
+![Màn điều hành EmberGlow ở 1440 px](showcase/emberglow/screenshots/back-office-1440.png)
 
 ## Đi tiếp đâu
 
