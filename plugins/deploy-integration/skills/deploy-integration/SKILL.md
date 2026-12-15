@@ -25,7 +25,7 @@ sites that belong to someone else.
 
 | Field | Answers |
 |---|---|
-| `channel` | `gha` (CI pipeline) · `vps-ssh` (agent runs commands on a server) · `paas` (Vercel, Fly, Render…) · `manual` |
+| `channel` | `gha` (GitHub Actions) · `gitlab` (GitLab CI) · `vps-ssh` (agent runs commands on a server) · `paas` (Vercel, Fly, Render…) · `manual` |
 | `trigger` | push to which branch and paths · manual dispatch · a command a human runs — and **who** presses it |
 | `host` | the server **role** (`web`, `db`, `runner`, `backup`) first; address only as a fallback |
 | `steps` | what the pipeline does, in order, in one line each |
@@ -42,7 +42,9 @@ npx -y -p github:kennetvn/nextcore-skills deploy-profile-check deploy-profile.js
 
 For a `gha` target it compares the profile with the workflow file **both ways**: push branch and paths, manual
 dispatch, workflow name, every `secrets.*` and `vars.*` the workflow reads, runner labels. Run it in CI next to the
-workflow, so changing the pipeline without the profile goes red.
+workflow, so changing the pipeline without the profile goes red. A `gitlab` target is read the same way from
+`.gitlab-ci.yml` (branches, `changes:`, `when: manual`, `$VARIABLES`, `tags:`); a `paas` target (Vercel, Netlify, Fly,
+Render, Railway) from its config file (build command, app name, a public URL in `verify`).
 
 ## 2. Pick the road from evidence, not from habit
 

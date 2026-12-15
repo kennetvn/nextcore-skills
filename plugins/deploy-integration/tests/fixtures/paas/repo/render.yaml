@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: example-worker
+    runtime: node
+    buildCommand: npm ci && npm run build
+    startCommand: node dist/index.js

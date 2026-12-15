@@ -12,9 +12,13 @@ const CHECK = join(root, 'plugins/deploy-integration/skills/deploy-integration/s
 const FIX = join(root, 'plugins/deploy-integration/tests/fixtures/deploy/repo');
 const run = (dir, ...a) => spawnSync(process.execPath, [CHECK, join(dir, 'deploy-profile.json'), ...a], { encoding: 'utf8' });
 
-function withProfile(mutate) {
+const FIX_GL = join(root, 'plugins/deploy-integration/tests/fixtures/gitlab/repo');
+const FIX_PAAS = join(root, 'plugins/deploy-integration/tests/fixtures/paas/repo');
+
+function withProfile(mutate, fix = FIX, edit = null) {
   const d = mkdtempSync(join(tmpdir(), 'dpc-'));
-  cpSync(FIX, d, { recursive: true });
+  cpSync(fix, d, { recursive: true });
+  if (edit) { const [name, fn] = edit; writeFileSync(join(d, name), fn(readFileSync(join(d, name), 'utf8'))); }
   const f = join(d, 'deploy-profile.json');
   const p = JSON.parse(readFileSync(f, 'utf8'));
   mutate(p);
@@ -74,6 +78,61 @@ test('deploy-profile-check: shape — verify, rollback, channel, host for vps-ss
     assert.equal(r.status, 1, `${re}\n${r.stdout}`);
     assert.match(r.stdout, re);
   }
+});
+
+test('deploy-profile-check: a GitLab CI target that matches .gitlab-ci.yml passes (comments, CI_*, $HOME, own variables ignored)', () => {
+  const r = run(FIX_GL);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /ok — 1 target\(s\) match/);
+});
+
+test('deploy-profile-check: every kind of drift from .gitlab-ci.yml is reported', () => {
+  const cases = [
+    [(p) => { p.targets[0].trigger.push.branch = 'release'; }, null, /branch "release" not in workflow branches \[main\]/],
+    [(p) => p.targets[0].trigger.push.paths.pop(), null, /paths differ/],
+    [(p) => { p.targets[0].trigger.dispatch = false; }, null, /"when: manual" is present/],
+    [(p) => p.targets[0].gitlab.vars.push('EXTRA_KEY'), null, /gitlab\.vars .* ≠ workflow \$VARIABLES/],
+    [(p) => p.targets[0].gitlab.vars.pop(), null, /gitlab\.vars .* ≠ workflow \$VARIABLES/],
+    [(p) => p.targets[0].gitlab.runsOn.push('gpu'), null, /runner tag "gpu"/],
+    [(p) => { p.targets[0].gitlab.workflow = 'nope.yml'; }, null, /workflow not found/],
+    [() => {}, ['.gitlab-ci.yml', (s) => s.replace('when: manual', 'when: on_success')], /"when: manual" is absent/],
+    [() => {}, ['.gitlab-ci.yml', (s) => s.replace('./deploy.sh', './deploy.sh $NEW_SECRET')], /NEW_SECRET/],
+  ];
+  for (const [mutate, edit, re] of cases) {
+    const r = withProfile(mutate, FIX_GL, edit);
+    assert.equal(r.status, 1, `${re}: expected exit 1\n${r.stdout}`);
+    assert.match(r.stdout, re);
+  }
+});
+
+test('deploy-profile-check: PaaS targets (vercel, netlify, fly, render, railway) match their config files', () => {
+  const r = run(FIX_PAAS);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /ok — 5 target\(s\) match/);
+});
+
+test('deploy-profile-check: PaaS drift — missing config, other build command, other app name, no public URL', () => {
+  const cases = [
+    [(p) => { p.targets[0].paas.build = 'npm run other'; }, null, /paas\.build "npm run other" ≠ vercel\.json/],
+    [(p) => { p.targets[1].paas.build = 'make'; }, null, /paas\.build "make" ≠ netlify\.toml/],
+    [(p) => { p.targets[2].paas.app = 'someone-else'; }, null, /paas\.app "someone-else" not in fly\.toml \[example-api\]/],
+    [(p) => { p.targets[3].paas.build = 'npm run build'; }, null, /paas\.build "npm run build" ≠ render\.yaml/],
+    [(p) => { p.targets[4].paas.build = 'yarn build'; }, null, /paas\.build "yarn build" ≠ railway\.json/],
+    [(p) => { p.targets[2].paas.config = 'fly.prod.toml'; }, null, /paas\.config not found: fly\.prod\.toml/],
+    [(p) => { p.targets[4].paas.provider = 'render'; }, null, /paas\.config|paas\.app|names no app|no build command|≠/],
+    [(p) => { p.targets[0].verify[0].via = 'host'; }, null, /verify needs at least one public URL/],
+    [() => {}, ['fly.toml', (s) => s.replace(/^app = .*$/m, '')], /paas\.app "example-api" set but fly\.toml names no app/],
+    [() => {}, ['netlify.toml', (s) => s.replace(/^\s*command = .*$/m, '')], /paas\.build set but netlify\.toml has no build command/],
+  ];
+  for (const [mutate, edit, re] of cases) {
+    const r = withProfile(mutate, FIX_PAAS, edit);
+    assert.equal(r.status, 1, `${re}: expected exit 1\n${r.stdout}`);
+    assert.match(r.stdout, re);
+  }
+  // a provider without a checker still needs its config file, and only warns about the rest
+  const w = withProfile((p) => { Object.assign(p.targets[0].paas, { provider: 'koyeb', config: 'vercel.json' }); delete p.targets[0].paas.build; }, FIX_PAAS);
+  assert.equal(w.status, 0, w.stdout);
+  assert.match(w.stdout, /WARN site-vercel: paas\.provider "koyeb" has no checker/);
 });
 
 test('deploy-profile-check: --json and --help', () => {

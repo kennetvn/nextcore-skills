@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "targets": [
+    {
+      "id": "site-vercel", "channel": "paas", "trigger": { "dispatch": false, "who": "push to main (dashboard integration)" },
+      "paas": { "provider": "vercel", "build": "npm run build" },
+      "verify": [{ "url": "https://vercel.example.com/", "via": "public", "expect": 200 }],
+      "rollback": { "how": "promote the previous deployment in the dashboard" }
+    },
+    {
+      "id": "site-netlify", "channel": "paas", "trigger": { "dispatch": false },
+      "paas": { "provider": "netlify", "build": "npm run build:docs" },
+      "verify": [{ "url": "https://netlify.example.com/", "via": "public", "expect": 200 }],
+      "rollback": { "how": "publish the previous deploy" }
+    },
+    {
+      "id": "api-fly", "channel": "paas", "trigger": { "dispatch": true },
+      "paas": { "provider": "fly", "app": "example-api" },
+      "verify": [{ "url": "https://example-api.fly.dev/health", "via": "public", "expect": 200 }],
+      "rollback": { "how": "fly releases rollback" }
+    },
+    {
+      "id": "worker-render", "channel": "paas", "trigger": { "dispatch": false },
+      "paas": { "provider": "render", "app": "example-worker", "build": "npm ci && npm run build" },
+      "verify": [{ "url": "https://example-worker.onrender.com/", "via": "public", "expect": 200 }],
+      "rollback": { "how": "roll back from the Render dashboard" }
+    },
+    {
+      "id": "app-railway", "channel": "paas", "trigger": { "dispatch": false },
+      "paas": { "provider": "railway", "build": "npm run build" },
+      "verify": [{ "url": "https://example.up.railway.app/", "via": "public", "expect": 200 }],
+      "rollback": { "how": "redeploy the previous deployment" }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[build]
+  command = "npm run build:docs"
+  publish = "dist"
+
+[[redirects]]
+  from = "/old"
+  to = "/new"

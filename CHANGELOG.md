@@ -7,6 +7,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 ### Added
 - **Cases from real incidents:** payments (a compensation state reconciliation had no marker for), a CDN edge serving old static files for 4 hours, a cross-schema delete cascade the counting account could not see, two AI-agent safety cases (a delete probe on a real row; a stuck approval that runs late), and the first Facebook playbook with a measured trap.
 - **README in Spanish, Chinese, Japanese and Portuguese** (`README.es.md`, `.zh.md`, `.ja.md`, `.pt.md`), linked from the language line; prose translated, commands and numbers unchanged; native review welcome.
+- **deploy-profile-check reads GitLab CI and five PaaS providers.** Channel `gitlab` is compared with `.gitlab-ci.yml`
+  (branches, `changes:`, `when: manual`, `$VARIABLES`, `tags:`); `paas` targets for Vercel, Netlify, Fly.io, Render and
+  Railway are compared with their config (file exists, build command, app name) and must have a public URL in `verify`.
+  Fixtures for a match and each drift, schema doc updated. (#42, #43)
 
 ### Changed
 - **Repository layout.** Every tool keeps its command name — `npx -y -p github:kennetvn/nextcore-skills <tool>` and the

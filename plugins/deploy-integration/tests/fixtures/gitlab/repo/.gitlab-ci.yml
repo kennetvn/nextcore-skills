@@ -1,0 +1,18 @@
+stages: [deploy]
+
+variables:
+  APP_DIR: /srv/app
+
+deploy:
+  stage: deploy
+  tags: [self-hosted, app-runner]
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      changes:
+        - src/**/*
+        - package.json
+    - when: manual
+  script:
+    # $OLD_TOKEN was removed - comments must not count
+    - echo "$CI_COMMIT_SHA to $HOME"
+    - cd $APP_DIR && ./deploy.sh "$DEPLOY_SSH_KEY" "${DEPLOY_HOST}"

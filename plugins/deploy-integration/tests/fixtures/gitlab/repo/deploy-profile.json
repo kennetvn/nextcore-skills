@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "targets": [
+    {
+      "id": "web",
+      "channel": "gitlab",
+      "trigger": { "push": { "branch": "main", "paths": ["src/**/*", "package.json"] }, "dispatch": true },
+      "gitlab": { "runsOn": ["self-hosted", "app-runner"], "vars": ["DEPLOY_SSH_KEY", "DEPLOY_HOST"] },
+      "host": { "role": "web" },
+      "verify": [{ "url": "https://app.example.com/health", "via": "public", "expect": 200 }],
+      "rollback": { "how": "re-run the previous pipeline" }
+    }
+  ]
+}
