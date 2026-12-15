@@ -13,7 +13,7 @@ vận hành.
 | quy tắc mà commit không lách được (sửa lỗi phải nêu gốc + số đo, nhận việc trước khi làm, xong = 6 điểm) | [`nextcore-starter`](#bắt-đầu-nhanh): quy tắc lõi, lệnh slash, git hook |
 | quy tắc được giữ cả khi agent tự chạy, trên nhiều máy và nhiều tài khoản AI | [NextCore Browser](#chạy-quy-tắc-tự-động-nextcore-browser) |
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-0293DA.svg)](LICENSE)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-0293DA.svg)](LICENSE)
 [![test](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml/badge.svg)](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml)
 [![Node ≥18](https://img.shields.io/badge/node-%E2%89%A518-16181D.svg)](package.json)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-0293DA.svg)](package.json)
@@ -333,7 +333,7 @@ những sản phẩm ở trên. Mọi thứ ở đây được đo trên chính 
 | [NextCore Design](https://nextcoreops.com/vi/nextcore-design/) | nằm trong NextCore Browser: agent vẽ mỗi màn đủ 5 trạng thái × 4 khổ qua MCP trước khi viết mã |
 | [Dịch vụ](https://nextcoreops.com/vi/services/) | làm phần mềm web, máy tính, di động theo yêu cầu và tự động hoá bằng AI agent, theo đúng các quy tắc này — [kể cho chúng tôi về dự án của bạn](https://nextcoreops.com/vi/contact/) |
 
-Skill, công cụ kiểm và case trong repo vẫn theo giấy phép MIT, miễn phí; không cái nào cần sản phẩm hay tài khoản NextCore Ops.
+Skill, công cụ kiểm và case trong repo miễn phí cho cá nhân, học tập, nghiên cứu và việc phi thương mại; không cái nào cần sản phẩm hay tài khoản NextCore Ops. Dùng để kiếm tiền (bán lại, đổi tên, dịch vụ thu phí, đưa vào sản phẩm công ty) cần [giấy phép thương mại](https://nextcoreops.com/vi/contact/).
 
 ## Đóng góp
 
@@ -399,7 +399,7 @@ Repo design đã được gộp vào
 </details>
 ## Ghi công
 
-Viết bằng lời của chúng tôi, với ý tưởng học từ các dự án MIT sau:
+Viết bằng lời của chúng tôi (không chép mã), với ý tưởng học từ các dự án MIT sau:
 [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) ·
 [Nutlope/hallmark](https://github.com/nutlope/hallmark) ·
 [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) ·
@@ -408,4 +408,4 @@ Viết bằng lời của chúng tôi, với ý tưởng học từ các dự á
 
 ## Giấy phép
 
-[MIT](LICENSE)
+[PolyForm Noncommercial 1.0.0](LICENSE): miễn phí cho việc phi thương mại; dùng thương mại cần [giấy phép riêng](https://nextcoreops.com/vi/contact/). Các bản tới commit `5872099` vẫn là MIT. Tên và logo: [TRADEMARKS.md](TRADEMARKS.md). Người đóng góp: [CLA.md](CLA.md). Xem [NOTICE](NOTICE).

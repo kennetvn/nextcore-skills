@@ -4,7 +4,7 @@
 Cursor, Codex, Windsurf, Gemini CLI, Copilot), a critic/auditor agent pair, and four zero-dependency tools that turn "looks good to me"
 into numbers.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-0293DA.svg)](../../LICENSE)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-0293DA.svg)](../../LICENSE)
 [![Node ≥18](https://img.shields.io/badge/node-%E2%89%A518-16181D.svg)](../../package.json)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-0293DA.svg)](../../package.json)
 [![test](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml/badge.svg)](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml)
@@ -249,4 +249,4 @@ Written in our own words, with ideas learned from these MIT projects (stars as o
 
 ## License
 
-[MIT](../../LICENSE)
+[PolyForm Noncommercial 1.0.0](../../LICENSE) · commercial use: [license](https://nextcoreops.com/en/contact/) · [TRADEMARKS](../../TRADEMARKS.md)

@@ -6,6 +6,6 @@
   "author": { "name": "kennetvn", "url": "https://github.com/kennetvn" },
   "homepage": "https://github.com/kennetvn/nextcore-skills#readme",
   "repository": "https://github.com/kennetvn/nextcore-skills",
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "keywords": ["api-contract", "backend", "security", "migrations", "laravel", "nextjs", "django", "rails"]
 }

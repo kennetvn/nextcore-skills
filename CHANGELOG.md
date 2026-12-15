@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 
 ## [Unreleased]
 
+### Changed
+- **License: MIT → PolyForm Noncommercial 1.0.0.** Free for personal, study, research and noncommercial use; commercial use (selling, rebranding, paid services, inside a company's product) needs a separate license (https://nextcoreops.com/en/contact/). Releases up to `5872099` stay MIT. New `NOTICE` (required notice + MIT history + outside contributions still under MIT), `TRADEMARKS.md` (names and logos not licensed), `CLA.md` (contributors grant NextCore the right to relicense).
+
 ### Added
 - **Anonymous install counter (opt-out).** `nextcore-install`, `nextcore-starter` and `nextcore all`/`update` send ONE GET to `api.nextcoreops.com/api/skills/ping` after a successful install: command, version, `--agent`, OS — nothing else (no IP / id / path stored). Off with `NEXTCORE_TELEMETRY=0` or `DO_NOT_TRACK=1`; never with `--dry-run`; silent on error, 1.5 s cap. README + AGENTS.md say what is sent; `tests/telemetry.test.mjs` proves env off ⇒ 0 calls.
 - **token-audit** — read Android `values/colors.xml` and dark `values-night` palettes, including ARGB values and `@color` references.

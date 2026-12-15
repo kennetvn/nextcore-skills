@@ -22,3 +22,7 @@
 - [ ] **stack note:** from a project I run; `—` where I am not sure
 - [ ] line added under `## [Unreleased]` in `CHANGELOG.md` (no version bump)
 - [ ] no hostnames, IPs, emails, people or internal ticket numbers (my own product's name and link are fine)
+
+## License
+
+- [ ] I agree to the [Contributor License Agreement](../CLA.md) for this contribution.

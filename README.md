@@ -12,7 +12,7 @@ a live booking platform that AI agents built and still run.
 | rules a commit cannot skip (cause + measurement in every fix, claim before work, done = 6 points) | [`nextcore-starter`](#quick-start): core rules, slash commands, git hooks |
 | the rules enforced while agents run on their own, across machines and AI accounts | [NextCore Browser](#run-the-rules-on-autopilot-nextcore-browser) |
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-0293DA.svg)](LICENSE)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-0293DA.svg)](LICENSE)
 [![test](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml/badge.svg)](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml)
 [![Node ≥18](https://img.shields.io/badge/node-%E2%89%A518-16181D.svg)](package.json)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-0293DA.svg)](package.json)
@@ -332,7 +332,7 @@ while building and running the products above. Everything here is measured on sy
 | [NextCore Design](https://nextcoreops.com/en/nextcore-design/) | inside NextCore Browser: agents draw every screen in 5 states × 4 widths over MCP before the code is written |
 | [Services](https://nextcoreops.com/en/services/) | custom web, desktop and mobile software and AI-agent automation, built with the same rules — [tell us about your project](https://nextcoreops.com/en/contact/) |
 
-The skills, checks and cases in this repo stay MIT and free; none of them needs a NextCore Ops product or account.
+The skills, checks and cases in this repo are free for personal, study, research and noncommercial use; none of them needs a NextCore Ops product or account. Using them to make money (selling, rebranding, paid services, inside a company's product) needs a [commercial license](https://nextcoreops.com/en/contact/).
 
 ## Contribute
 
@@ -398,7 +398,7 @@ The design repo was merged into
 </details>
 ## Credits
 
-Written in our own words, with ideas learned from these MIT projects:
+Written in our own words (no code copied), with ideas learned from these MIT projects:
 [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) ·
 [Nutlope/hallmark](https://github.com/nutlope/hallmark) ·
 [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) ·
@@ -407,4 +407,4 @@ Written in our own words, with ideas learned from these MIT projects:
 
 ## License
 
-[MIT](LICENSE)
+[PolyForm Noncommercial 1.0.0](LICENSE): free for noncommercial use; commercial use needs a [separate license](https://nextcoreops.com/en/contact/). Releases up to commit `5872099` stay MIT. Names and logos: [TRADEMARKS.md](TRADEMARKS.md). Contributors: [CLA.md](CLA.md). See [NOTICE](NOTICE).

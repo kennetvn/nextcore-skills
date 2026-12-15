@@ -4,6 +4,8 @@ This repo grows from real incidents. A contribution is useful when it starts wit
 rather than "agents should probably…". This page says what we take, where it goes, how to make it, and what gets
 closed — so the repo stays small, checked and worth reading.
 
+Every pull request is accepted under [CLA.md](CLA.md); the repo is licensed [PolyForm Noncommercial 1.0.0](LICENSE).
+
 Issues and discussions in Vietnamese are welcome; files in the repo are in English (the READMEs have a Vietnamese copy).
 
 ## 1. Pick the kind of contribution
