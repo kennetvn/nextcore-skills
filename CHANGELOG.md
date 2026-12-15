@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 ## [Unreleased]
 
 ### Added
+- **App screenshot for directory listings.** `docs/screenshots/nextcore-browser-mcp-library.png` (NextCore Browser, MCP library screen, no account details) so MCP and plugin directories can link one real image.
 - **Load map, routing test and byte budget.** `node scripts/load-map.mjs` measures what an agent opens for each kind of
   task (16 routes, in order, bytes and ≈ tokens, before → after); the table is in AGENTS.md §4 and `docs/load-map.json`
   holds the budgets. `npm test` fails when a route or the four descriptions grow past their budget, and checks that 40
