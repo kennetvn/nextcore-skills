@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 
 ## [Unreleased]
 
+### Added
+- **Cases from real incidents:** payments (a compensation state reconciliation had no marker for), a CDN edge serving old static files for 4 hours, a cross-schema delete cascade the counting account could not see, two AI-agent safety cases (a delete probe on a real row; a stuck approval that runs late), and the first Facebook playbook with a measured trap.
+- **README in Spanish, Chinese, Japanese and Portuguese** (`README.es.md`, `.zh.md`, `.ja.md`, `.pt.md`), linked from the language line; prose translated, commands and numbers unchanged; native review welcome.
+
 ### Changed
 - **Repository layout.** Every tool keeps its command name — `npx -y -p github:kennetvn/nextcore-skills <tool>` and the
   `/plugin install …@nextcore` names work as before; only the files moved (`git mv`, history kept). A plugin holds what

@@ -10,7 +10,7 @@ vận hành.
 [![test](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml/badge.svg)](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml)
 [![Node ≥18](https://img.shields.io/badge/node-%E2%89%A518-16181D.svg)](package.json)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-0293DA.svg)](package.json)
-[English](README.md)
+[English](README.md) · [Español](README.es.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [Português](README.pt.md)
 
 ![Chạy slop-check trên một view Laravel: 9 phát hiện, 4 lỗi (mã màu ngoài token, gradient tím mặc định, transition all, icon emoji, dữ liệu mẫu giả, break-all); token-audit: hai cặp chữ/nền dưới tương phản 4.5:1. Không phụ thuộc thư viện, không gửi gì đi.](docs/demo.svg)
 
