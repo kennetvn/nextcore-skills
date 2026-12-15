@@ -1,0 +1,115 @@
+/* PineGrid — components. Tokens only (var(--pg-*)); every state named in GUIDE.md §3 exists here.
+   Phones and tablets: every tap area 44 px. Desktop: buttons and inputs 40, segments 32. */
+
+.pg-root { margin: 0; background: var(--pg-paper); color: var(--pg-ink); font: 400 var(--pg-fs-14)/1.5 var(--pg-sans); -webkit-font-smoothing: antialiased; }
+:where(.pg-root) *, :where(.pg-root) *::before, :where(.pg-root) *::after { box-sizing: border-box; }
+:where(.pg-root) :where(h1, h2, h3) { font-family: var(--pg-serif); font-weight: 600; margin: 0; line-height: 1.25; }
+:where(.pg-root) p { margin: 0; }
+:where(.pg-root) a { color: inherit; }
+:where(.pg-root) button { font: inherit; color: inherit; }
+.pg-root :focus-visible { outline: 2px solid var(--pg-focus); outline-offset: 2px; }
+.pg-num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.pg-mono { font-family: var(--pg-mono); font-variant-numeric: tabular-nums; }
+.pg-muted { color: var(--pg-ink3); }
+
+/* button: primary · secondary · ghost · danger */
+.pg-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--pg-sp-2); min-height: var(--pg-h-desk); padding: 0 var(--pg-sp-5); border: 0; border-radius: var(--pg-r-md); background: var(--pg-ridge); color: var(--pg-on-ridge); font: 600 var(--pg-fs-14)/1 var(--pg-sans); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background var(--pg-t-fast) var(--pg-ease); }
+.pg-btn:hover { background: var(--pg-ridge-hover); }
+.pg-btn:disabled, .pg-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.pg-btn[aria-busy="true"] { cursor: progress; }
+.pg-btn[aria-busy="true"]::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
+.pg-btn--secondary { background: var(--pg-surface); color: var(--pg-ink); box-shadow: inset 0 0 0 1px var(--pg-line-strong); }
+.pg-btn--secondary:hover { background: var(--pg-sunk); }
+.pg-btn--ghost { background: transparent; color: var(--pg-ridge); }
+.pg-btn--ghost:hover { background: var(--pg-sunk); }
+.pg-btn--danger { background: var(--pg-full); color: var(--pg-surface); }
+.pg-btn--danger:hover { background: var(--pg-full-ink); }
+.pg-btn--block { width: 100%; }
+
+/* field: label above, hint or error below */
+.pg-field { display: grid; gap: var(--pg-sp-1); }
+.pg-field__label { font-weight: 600; font-size: var(--pg-fs-14); }
+.pg-field__hint { font-size: var(--pg-fs-12); color: var(--pg-ink3); }
+.pg-field__error { font-size: var(--pg-fs-12); color: var(--pg-full-ink); font-weight: 500; }
+.pg-input { width: 100%; min-height: var(--pg-h-desk); padding: 0 var(--pg-sp-3); border: 1px solid var(--pg-line-strong); border-radius: var(--pg-r-md); background: var(--pg-surface); color: var(--pg-ink); font: 400 var(--pg-fs-16)/1.4 var(--pg-sans); }
+.pg-input::placeholder { color: var(--pg-ink3); }
+.pg-input:hover { border-color: var(--pg-ink3); }
+.pg-input:disabled { background: var(--pg-sunk); color: var(--pg-ink3); cursor: not-allowed; }
+.pg-input[aria-invalid="true"] { border-color: var(--pg-full); box-shadow: inset 0 0 0 1px var(--pg-full); }
+
+/* chip: a state or a count. Text on a soft fill is always the -ink colour. */
+.pg-chip { display: inline-flex; align-items: center; gap: var(--pg-sp-1); min-height: 24px; padding: 0 var(--pg-sp-2); border-radius: var(--pg-r-sm); background: var(--pg-sunk); color: var(--pg-ink2); font: 500 var(--pg-fs-12)/1 var(--pg-sans); white-space: nowrap; }
+.pg-chip--free { background: var(--pg-free-soft); color: var(--pg-free-ink); }
+.pg-chip--few { background: var(--pg-few-soft); color: var(--pg-few-ink); }
+.pg-chip--full { background: var(--pg-full-soft); color: var(--pg-full-ink); }
+.pg-chip--dawn { background: var(--pg-dawn-soft); color: var(--pg-dawn-ink); }
+
+/* night strip: one cell per night. free · few · full (struck) · open (empty sheet cell, dashed) · picked (dawn frame) */
+.pg-nights { display: flex; flex-wrap: wrap; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.pg-night { width: var(--pg-night); height: var(--pg-night); border-radius: var(--pg-r-sm); background: var(--pg-free); }
+.pg-night--few { background: var(--pg-few); }
+.pg-night--full { background-color: var(--pg-sunk); box-shadow: inset 0 0 0 1px var(--pg-line-strong); background-image: linear-gradient(135deg, transparent 45%, var(--pg-line-strong) 45%, var(--pg-line-strong) 55%, transparent 55%); }
+.pg-night--open { background: transparent; box-shadow: inset 0 0 0 1.5px var(--pg-free); }
+.pg-night--picked { outline: 2px solid var(--pg-dawn); outline-offset: 1px; }
+.pg-legend { display: flex; flex-wrap: wrap; gap: var(--pg-sp-4); font-size: var(--pg-fs-12); color: var(--pg-ink2); }
+.pg-legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* stay card: photo, name, address, nights, price, one count chip. The whole card is the link. */
+.pg-stay { display: grid; grid-template-columns: 1fr; border: 1px solid var(--pg-line); border-radius: var(--pg-r-lg); background: var(--pg-surface); overflow: hidden; color: inherit; text-decoration: none; box-shadow: var(--pg-z-raise); }
+.pg-stay:hover { border-color: var(--pg-ridge); }
+.pg-stay__photo { aspect-ratio: 4 / 3; background: var(--pg-sunk); display: grid; place-items: center; color: var(--pg-ink3); font-size: var(--pg-fs-12); }
+.pg-stay__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pg-stay__body { display: grid; gap: var(--pg-sp-2); padding: var(--pg-sp-4); align-content: start; }
+.pg-stay__name { font: 600 var(--pg-fs-18)/1.3 var(--pg-serif); }
+.pg-stay__addr { font-size: var(--pg-fs-14); color: var(--pg-ink2); }
+.pg-stay__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--pg-sp-2); }
+.pg-stay__price b { font: 600 var(--pg-fs-18)/1 var(--pg-sans); font-variant-numeric: tabular-nums; }
+.pg-stay__price span { font-size: var(--pg-fs-12); color: var(--pg-ink3); }
+.pg-stay__warn { font-size: var(--pg-fs-12); color: var(--pg-few-ink); font-weight: 500; }
+@media (min-width: 820px) { .pg-stay--row { grid-template-columns: 220px 1fr; } .pg-stay--row .pg-stay__photo { aspect-ratio: auto; min-height: 100%; } }
+
+/* panel and KPI */
+.pg-panel { background: var(--pg-surface); border: 1px solid var(--pg-line); border-radius: var(--pg-r-lg); padding: var(--pg-sp-4); display: grid; gap: var(--pg-sp-3); }
+.pg-panel__title { font: 600 var(--pg-fs-16)/1.3 var(--pg-serif); }
+.pg-kpi { display: grid; gap: 2px; }
+.pg-kpi__v { font: 600 var(--pg-fs-28)/1.1 var(--pg-sans); font-variant-numeric: tabular-nums; }
+.pg-kpi__l { font-size: var(--pg-fs-12); color: var(--pg-ink3); }
+
+/* segmented control: period, view */
+.pg-seg { display: inline-flex; padding: 2px; border-radius: var(--pg-r-md); background: var(--pg-sunk); gap: 2px; }
+.pg-seg > button { min-height: 32px; padding: 0 var(--pg-sp-3); border: 0; border-radius: var(--pg-r-sm); background: transparent; color: var(--pg-ink2); font: 500 var(--pg-fs-14)/1 var(--pg-sans); cursor: pointer; }
+.pg-seg > button[aria-pressed="true"] { background: var(--pg-surface); color: var(--pg-ink); box-shadow: var(--pg-z-raise); }
+
+/* host sheet grid: rooms × nights. An empty cell is bookable (the booking engine reads a missing row as free). */
+.pg-table { width: 100%; border-collapse: collapse; font-size: var(--pg-fs-14); }
+.pg-table th, .pg-table td { padding: var(--pg-sp-2) var(--pg-sp-3); text-align: left; border-bottom: 1px solid var(--pg-line); white-space: nowrap; }
+.pg-table th { font-weight: 600; color: var(--pg-ink2); background: var(--pg-sunk); }
+.pg-table td.pg-r, .pg-table th.pg-r { text-align: right; font-variant-numeric: tabular-nums; }
+.pg-table tr.pg-total td { border-top: 2px solid var(--pg-ink); font-weight: 600; background: var(--pg-sunk); }
+.pg-table td.pg-cell-free { background: var(--pg-free-soft); color: var(--pg-free-ink); }
+.pg-table td.pg-cell-full { background: var(--pg-full-soft); color: var(--pg-full-ink); }
+.pg-table td.pg-cell-open { box-shadow: inset 0 0 0 1.5px var(--pg-free); color: var(--pg-ink3); }
+.pg-table td.pg-cell-fix { background: var(--pg-few-soft); color: var(--pg-few-ink); }
+.pg-tablewrap { overflow-x: auto; border: 1px solid var(--pg-line); border-radius: var(--pg-r-lg); background: var(--pg-surface); }
+
+/* dialog, toast */
+.pg-scrim { position: fixed; inset: 0; background: var(--pg-scrim); display: grid; place-items: center; padding: var(--pg-sp-4); }
+.pg-dialog { width: min(440px, 100%); background: var(--pg-surface); border-radius: var(--pg-r-lg); box-shadow: var(--pg-z-modal); padding: var(--pg-sp-6); display: grid; gap: var(--pg-sp-4); }
+.pg-dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--pg-sp-2); }
+.pg-toast { display: flex; gap: var(--pg-sp-3); align-items: center; padding: var(--pg-sp-3) var(--pg-sp-4); border-radius: var(--pg-r-md); background: var(--pg-forest); color: var(--pg-forest-fg); font-size: var(--pg-fs-14); box-shadow: var(--pg-z-modal); }
+
+/* states: empty (says why, offers the nearest real option) · error (what happened + what the guest can do) · skeleton (the real shape) */
+.pg-state { display: grid; gap: var(--pg-sp-2); justify-items: start; padding: var(--pg-sp-6); border: 1px dashed var(--pg-line-strong); border-radius: var(--pg-r-lg); background: var(--pg-surface); }
+.pg-state__title { font: 600 var(--pg-fs-18)/1.3 var(--pg-serif); }
+.pg-state--error { border-style: solid; border-color: var(--pg-full); background: var(--pg-full-soft); }
+.pg-state--error .pg-state__title { color: var(--pg-full-ink); }
+.pg-skel { border-radius: var(--pg-r-sm); background: var(--pg-sunk); min-height: 14px; }
+@media (prefers-reduced-motion: no-preference) { .pg-skel { animation: pg-pulse 1.4s var(--pg-ease) 3; } }
+@keyframes pg-pulse { 50% { opacity: .5; } }
+
+/* phones and tablets: every tap area 44 (selectors repeated so the block outranks the ones it overrides) */
+@media (pointer: coarse), (max-width: 819px) {
+  .pg-btn, .pg-input, .pg-btn--secondary, .pg-btn--ghost, .pg-btn--danger { min-height: var(--pg-h-touch); }
+  .pg-seg > button { min-height: var(--pg-h-touch); }
+  .pg-night { width: 20px; height: 20px; }
+}

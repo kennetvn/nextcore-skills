@@ -62,6 +62,8 @@ giờ kéo ảnh theo. Tên: [TRADEMARKS.md](TRADEMARKS.md).
 |---|---|---|
 | **NextCore Browser · MoonSilver** | trạm điều khiển tối cho một người chạy nhiều việc | [hướng dẫn](plugins/nextcore-design/systems/moonsilver/GUIDE.vi.md) · [demo](showcase/moonsilver/demo/index.html) |
 | **HABI · EmberGlow** | quán ấm: trang thực đơn công khai + quản trị dày, một bảng màu hai nhịp | [hướng dẫn](plugins/nextcore-design/systems/emberglow/GUIDE.vi.md) · [demo](showcase/emberglow/demo/index.html) |
+| **PineGrid** | trang đặt homestay: xanh rừng thông, dải đêm đọc như tờ lịch, sáng + tối | [hướng dẫn](plugins/nextcore-design/systems/pinegrid/GUIDE.vi.md) · [demo](showcase/pinegrid/demo/index.html) |
+| **NextCore Ops** | bảng điều khiển vận hành: gọn, bảng là nhân vật chính, tám bộ màu + khung công khai ấm | [hướng dẫn](plugins/nextcore-design/systems/ops/GUIDE.vi.md) · [demo](showcase/ops/demo/index.html) |
 
 ![Khung app MoonSilver ở 1440 px](showcase/moonsilver/screenshots/app-frame-1440.png)
 ![Màn điều hành EmberGlow ở 1440 px](showcase/emberglow/screenshots/back-office-1440.png)

@@ -61,6 +61,8 @@ components, patterns and a guide the agent follows). Their HTML demos and 1440 /
 |---|---|---|
 | **NextCore Browser · MoonSilver** | a dark control room for one person running many jobs | [guide](plugins/nextcore-design/systems/moonsilver/GUIDE.md) · [demo](showcase/moonsilver/demo/index.html) |
 | **HABI · EmberGlow** | a warm shop: public menu site + dense back office, one palette, two rhythms | [guide](plugins/nextcore-design/systems/emberglow/GUIDE.md) · [demo](showcase/emberglow/demo/index.html) |
+| **PineGrid** | a homestay booking site: pine green, a strip of nights you read like a calendar, light + dark | [guide](plugins/nextcore-design/systems/pinegrid/GUIDE.md) · [demo](showcase/pinegrid/demo/index.html) |
+| **NextCore Ops** | an operations console: compact, a table as the main character, eight themes + a warm public frame | [guide](plugins/nextcore-design/systems/ops/GUIDE.md) · [demo](showcase/ops/demo/index.html) |
 
 ![MoonSilver app frame at 1440 px](showcase/moonsilver/screenshots/app-frame-1440.png)
 ![EmberGlow back office at 1440 px](showcase/emberglow/screenshots/back-office-1440.png)

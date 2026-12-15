@@ -222,6 +222,8 @@ Dùng kết hợp: để một skill về gu đề xuất hướng đi cho sản
 |---|---|
 | **NextCore Browser · MoonSilver** | `systems/moonsilver/`: [token](systems/moonsilver/tokens/tokens.css) · [thành phần](systems/moonsilver/components/components.css) đủ trạng thái · [mẫu màn](systems/moonsilver/patterns/app-frame.html) · [GUIDE.vi.md](systems/moonsilver/GUIDE.vi.md) (làm style một màn, từng bước) · [CASES.md](systems/moonsilver/CASES.md). Demo và ảnh: [showcase/moonsilver](../../showcase/moonsilver/demo/index.html). Tên được bảo hộ theo [TRADEMARKS.md](../../TRADEMARKS.md). |
 | **HABI · EmberGlow** | `systems/emberglow/`: [token](systems/emberglow/tokens/tokens.css) · [thành phần](systems/emberglow/components/components.css) đủ trạng thái · [mẫu màn](systems/emberglow/patterns/landing.html) (trang chủ, điều hành, lãi lỗ tháng, đăng nhập, trạng thái) · [GUIDE.vi.md](systems/emberglow/GUIDE.vi.md) · [CASES.md](systems/emberglow/CASES.md). Một bảng màu, hai nhịp: công khai 44 px / quản trị `.eg-dense`. Demo dùng thực đơn và giá thật của quán: [showcase/emberglow](../../showcase/emberglow/demo/index.html). Tên: [TRADEMARKS.md](../../TRADEMARKS.md). |
+| **PineGrid** | `systems/pinegrid/`: [token](systems/pinegrid/tokens/tokens.css) · [thành phần](systems/pinegrid/components/components.css) · [mẫu màn](systems/pinegrid/patterns/search.html) · [GUIDE.vi.md](systems/pinegrid/GUIDE.vi.md) · [CASES.md](systems/pinegrid/CASES.md). Sáng + tối, phông tiếng Việt tự host. |
+| **NextCore Ops** | `systems/ops/`: [token](systems/ops/tokens/tokens.css) (tám bộ màu) · [thành phần](systems/ops/components/components.css) · [mẫu màn](systems/ops/patterns/overview.html) · [GUIDE.vi.md](systems/ops/GUIDE.vi.md) · [CASES.md](systems/ops/CASES.md). |
 
 ## Câu hỏi thường gặp
 

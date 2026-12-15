@@ -1,6 +1,6 @@
 # Trademarks
 
-"NextCore", "NextCore Browser", "NextCore Design", "MoonSilver", "EmberGlow", the NextCore logo
+"NextCore", "NextCore Browser", "NextCore Design", "MoonSilver", "EmberGlow", "PineGrid", the NextCore logo
 and the names of the NextCore design systems are names of NextCore. "HABI" and the HABI logo belong to the
 HABI rice-porridge shops and appear in the EmberGlow demo with their permission. The license in
 [LICENSE](LICENSE) covers the code and documents; it does **not** grant any right

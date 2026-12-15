@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 72" role="img" aria-label="NextCore Homestay logo">
+  <defs>
+    <linearGradient id="sun-p" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8B888"/>
+      <stop offset="100%" stop-color="#C08F5C"/>
+    </linearGradient>
+    <linearGradient id="ridge-near-p" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2D4A3E"/>
+      <stop offset="100%" stop-color="#1F362C"/>
+    </linearGradient>
+    <linearGradient id="ridge-far-p" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3D5A4E"/>
+      <stop offset="100%" stop-color="#2D4A3E"/>
+    </linearGradient>
+  </defs>
+  <!-- Mark (72x72) -->
+  <g transform="translate(0,4)">
+    <circle cx="32" cy="28" r="10" fill="url(#sun-p)"/>
+    <path d="M 4 42 Q 16 26 28 36 Q 40 44 52 28 Q 58 22 60 26 L 60 46 L 4 46 Z" fill="url(#ridge-far-p)" opacity="0.75"/>
+    <path d="M 4 48 Q 14 38 22 44 Q 32 52 42 42 Q 52 34 60 44 L 60 56 L 4 56 Z" fill="url(#ridge-near-p)"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="80" y="36" font-family="'Fraunces', 'Playfair Display', Georgia, serif"
+        font-size="26" font-weight="600" fill="#1A1814" letter-spacing="-0.02em">
+    NextCore
+  </text>
+  <text x="80" y="54" font-family="'Inter', system-ui, sans-serif"
+        font-size="9" font-weight="600" fill="#78756E" letter-spacing="0.18em">
+    HOMESTAY · VIỆT NAM
+  </text>
+</svg>
