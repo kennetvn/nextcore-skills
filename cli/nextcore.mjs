@@ -65,6 +65,7 @@ if (cmd === 'update') {
     const r = spawnSync(process.execPath, [TOOL.install, '--agent', m.agent, '--skills', m.skills.join(','), '--dir', DIR, ...(args.includes('--force') ? ['--force'] : [])], { stdio: 'inherit', env: { ...process.env, NEXTCORE_VIA: 'update' } });
     status = Math.max(status, r.status ?? 1);
   }
+  await new Promise((done) => process.stdout.write('', done)); // macOS pipes are async: exit() would cut the notes short
   process.exit(status);
 }
 

@@ -30,6 +30,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
   | README: NextCore Browser, Who maintains this | `docs/autopilot-ncb.md` |
 - **License: MIT → PolyForm Noncommercial 1.0.0.** Free for personal, study, research and noncommercial use; commercial use (selling, rebranding, paid services, inside a company's product) needs a separate license (https://nextcoreops.com/en/contact/). Releases up to `5872099` stay MIT. New `NOTICE` (required notice + MIT history + outside contributions still under MIT), `TRADEMARKS.md` (names and logos not licensed), `CLA.md` (contributors grant NextCore the right to relicense).
 
+### Fixed
+- **`nextcore update --check` cut its notes short on macOS.** It called `process.exit()` right after printing ~20 KB to a
+  pipe; macOS pipes are async, so the reader got only the first version (CI: node 18 · macOS red on 2 of the last 3
+  runs). It now waits for stdout to drain before exiting.
+
 ### Added
 - **Anonymous install counter (opt-out).** `nextcore-install`, `nextcore-starter` and `nextcore all`/`update` send ONE GET to `api.nextcoreops.com/api/skills/ping` after a successful install: command, version, `--agent`, OS — nothing else (no IP / id / path stored). Off with `NEXTCORE_TELEMETRY=0` or `DO_NOT_TRACK=1`; never with `--dry-run`; silent on error, 1.5 s cap. README + AGENTS.md say what is sent; `tests/telemetry.test.mjs` proves env off ⇒ 0 calls.
 - **token-audit** — read Android `values/colors.xml` and dark `values-night` palettes, including ARGB values and `@color` references.
