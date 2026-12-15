@@ -233,7 +233,7 @@ buộc phải kích hoạt và một fixture tốt buộc phải im lặng. Xem 
 
 ### Người đóng góp
 
-Mỗi luật, bẫy đo hay bản sửa được nhận đều ghi công trong CHANGELOG và ngay cạnh luật đó (xem [CONTRIBUTING.md](../../CONTRIBUTING.md#how-contributions-are-credited)).
+Mỗi luật, bẫy đo hay bản sửa được nhận đều ghi công trong CHANGELOG và ngay cạnh luật đó (xem [CONTRIBUTING.md](../../CONTRIBUTING.md#6-how-contributions-are-credited)).
 
 [![Contributors](https://contrib.rocks/image?repo=kennetvn/nextcore-skills)](https://github.com/kennetvn/nextcore-skills/graphs/contributors)
 

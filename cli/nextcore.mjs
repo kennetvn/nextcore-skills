@@ -38,7 +38,7 @@ const TOOL = {
   slop: join(ROOT, 'plugins/nextcore-design/skills/nextcore-design/scripts/slop-check.mjs'),
   token: join(ROOT, 'plugins/nextcore-design/skills/nextcore-design/scripts/token-audit.mjs'),
   spec: join(ROOT, 'plugins/nextcore-design/skills/nextcore-design/scripts/spec-check.mjs'),
-  install: join(ROOT, 'tools/nextcore-install.mjs'),
+  install: join(ROOT, 'cli/nextcore-install.mjs'),
 };
 const node = (script, a, cwd = DIR) => spawnSync(process.execPath, [script, ...a], { cwd, encoding: 'utf8', maxBuffer: 1 << 26 });
 

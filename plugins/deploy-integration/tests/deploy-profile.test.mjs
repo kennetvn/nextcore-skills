@@ -7,9 +7,9 @@ import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const CHECK = join(root, 'plugins/deploy-integration/skills/deploy-integration/scripts/deploy-profile-check.mjs');
-const FIX = join(root, 'tests/fixtures/deploy/repo');
+const FIX = join(root, 'plugins/deploy-integration/tests/fixtures/deploy/repo');
 const run = (dir, ...a) => spawnSync(process.execPath, [CHECK, join(dir, 'deploy-profile.json'), ...a], { encoding: 'utf8' });
 
 function withProfile(mutate) {
@@ -97,11 +97,11 @@ test('deploy-integration: the template parses and holds no secret values', () =>
 
 test('nextcore-install: --skills deploy puts deploy-integration where the agent reads it', () => {
   const d = mkdtempSync(join(tmpdir(), 'dpi-'));
-  const r = spawnSync(process.execPath, [join(root, 'tools/nextcore-install.mjs'), '--agent', 'claude', '--skills', 'deploy', '--dir', d], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [join(root, 'cli/nextcore-install.mjs'), '--agent', 'claude', '--skills', 'deploy', '--dir', d], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
   assert.ok(existsSync(join(d, '.claude/skills/deploy-integration/SKILL.md')));
   assert.ok(existsSync(join(d, '.claude/skills/deploy-integration/scripts/deploy-profile-check.mjs')));
-  const g = spawnSync(process.execPath, [join(root, 'tools/nextcore-install.mjs'), '--agent', 'generic', '--skills', 'deploy-integration', '--dir', d], { encoding: 'utf8' });
+  const g = spawnSync(process.execPath, [join(root, 'cli/nextcore-install.mjs'), '--agent', 'generic', '--skills', 'deploy-integration', '--dir', d], { encoding: 'utf8' });
   assert.equal(g.status, 0, g.stderr);
   assert.ok(existsSync(join(d, '.nextcore/deploy-integration/SKILL.md')));
 });

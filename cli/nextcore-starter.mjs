@@ -122,5 +122,5 @@ for (const c of conflicts) console.error(`conflict: ${c} exists and differs — 
 console.log(`nextcore-starter ${VERSION} → ${AGENTS.join(', ')} — ${dry ? 'would write' : 'wrote'} ${wrote}, unchanged ${same}${conflicts.length ? `, ${conflicts.length} conflict(s)` : ''}`);
 for (const n of [hooksNote, ghNote]) if (n) console.log(`  ${n}`);
 if (!dry) console.log('next: commit these files (the first commit already goes through the new hooks); read .nextcore/starter/rules-core.md');
-if (!dry && !conflicts.length) await pingInstall({ cmd: 'starter', version: VERSION, agent: AGENTS.join(',') }); // anonymous count — see tools/telemetry.mjs; off: NEXTCORE_TELEMETRY=0 | DO_NOT_TRACK=1
+if (!dry && !conflicts.length) await pingInstall({ cmd: 'starter', version: VERSION, agent: AGENTS.join(',') }); // anonymous count — see cli/telemetry.mjs; off: NEXTCORE_TELEMETRY=0 | DO_NOT_TRACK=1
 process.exit(conflicts.length ? 1 : 0);

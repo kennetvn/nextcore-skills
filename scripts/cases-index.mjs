@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // cases-index — validate every case in cases/ and rebuild the index in cases/README.md.
 //
-//   node tools/cases-index.mjs           # rewrite the index
-//   node tools/cases-index.mjs --check   # exit 1 if a case is invalid or the index is stale (used by the tests)
+//   node scripts/cases-index.mjs           # rewrite the index
+//   node scripts/cases-index.mjs --check   # exit 1 if a case is invalid or the index is stale (used by the tests)
 //
 // A case is cases/<category>/<slug>.md — <category> one of taxonomy.category — with frontmatter (title, date, layer,
 // area, stack, kind, skill) whose values come from cases/taxonomy.json (stack is free), and the sections listed in

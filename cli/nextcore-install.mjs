@@ -144,5 +144,5 @@ if (!dry && wrote + same) {
   const where = agent === 'claude' ? '.claude/skills/' : '.nextcore/';
   console.log(`next: open ${where}nextcore-design/SKILL.md (or the skill your task needs); verify with \`node ${where}nextcore-design/scripts/spec-check.mjs --help\``);
 }
-if (!dry && !conflicts.length && wrote + same) await pingInstall({ cmd: 'install', version: VERSION, agent }); // anonymous count — see tools/telemetry.mjs; off: NEXTCORE_TELEMETRY=0 | DO_NOT_TRACK=1
+if (!dry && !conflicts.length && wrote + same) await pingInstall({ cmd: 'install', version: VERSION, agent }); // anonymous count — see cli/telemetry.mjs; off: NEXTCORE_TELEMETRY=0 | DO_NOT_TRACK=1
 process.exit(conflicts.length ? 1 : 0);

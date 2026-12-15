@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const tool = join(root, 'plugins/nextcore-workflow/skills/nextcore-workflow/scripts/commit-trail.mjs');
 const run = (a, cwd = tmpdir()) => spawnSync(process.execPath, [tool, ...a], { cwd, encoding: 'utf8' });
 const msg = (text) => { const f = join(mkdtempSync(join(tmpdir(), 'ct-')), 'COMMIT_EDITMSG'); writeFileSync(f, text); return f; };

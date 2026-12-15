@@ -1,0 +1,34 @@
+# The four skills
+
+[← README](../README.md) · [Tiếng Việt](skills.vi.md)
+
+## The four skills
+
+![How the skills fit together: size → discover → spec + draw → critique → contract → build 1:1 → audit → validate; incidents become cases, rules and checks.](pipeline.svg)
+
+**[nextcore-design](../plugins/nextcore-design/README.md)** — for anyone shipping UI. Size the task and discover first
+(the problem, the job to be done, every branch of the flow), then a spec and a drawing in 5 states × 3 widths, a
+review by a separate *critic* agent, a 1:1 build, and validation that a user can actually finish the job. Changing a
+screen that already exists starts from a **baseline** cloned from the live app, and only the delta is drawn. Two words you'll meet: a **design card** is a short checklist attached to each design
+(which feature, which page, why, built yet, plus measured devices, states, colours and fonts); a **squint test** shows
+each design small, in grayscale and without shadows to check the important things still stand out.
+It never picks colours or fonts for you — it keeps the design system you have.
+
+**[nextcore-dev](../plugins/nextcore-dev/skills/nextcore-dev/SKILL.md)** — for backend and full-stack work. Turns the
+design's list of fields into an API contract (one response shape, error codes the UI maps to states), auth on every
+route proved by a counting check, money as decimals, hand-written migrations, safe production data fixes, one system
+for background jobs, 14 backend traps, and notes for Next.js, Laravel, Django, Rails, Express/Nest, plain PHP and
+WordPress.
+
+**[nextcore-workflow](../plugins/nextcore-workflow/skills/nextcore-workflow/SKILL.md)** — for whoever runs the agents.
+Rules a machine can check become git hooks you install, each proved by making it fail once on purpose; a diagnosis before the
+third fix; evidence before "done"; several agents on one repo without overwriting each other's work; decisions written
+on issues — an issue card, Received / Progress / Handoff comments, commits that state the root cause and what was
+measured, a six-point definition of done; numbers in docs that get re-measured; cleaning up the machine after long
+agent sessions.
+
+**[deploy-integration](../plugins/deploy-integration/skills/deploy-integration/SKILL.md)** — for any agent asked to
+deploy. It learns the project's own path before acting: one `deploy-profile.json` per repo (channel, trigger, target,
+steps, verify, rollback, what not to touch), three roads — an existing pipeline read without rewriting it, a server the
+agent can already reach, a new server from an address + root + password with the lock-out-safe order — and
+`deploy-profile-check`, which fails when the profile and the workflow drift apart or when a secret value sneaks in.

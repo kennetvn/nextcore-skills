@@ -23,14 +23,14 @@
     "github-bootstrap": "plugins/nextcore-workflow/skills/nextcore-workflow/scripts/github-bootstrap.mjs",
     "commit-trail": "plugins/nextcore-workflow/skills/nextcore-workflow/scripts/commit-trail.mjs",
     "spec-check": "plugins/nextcore-design/skills/nextcore-design/scripts/spec-check.mjs",
-    "nextcore-install": "tools/nextcore-install.mjs",
-    "nextcore": "tools/nextcore.mjs",
+    "nextcore-install": "cli/nextcore-install.mjs",
+    "nextcore": "cli/nextcore.mjs",
     "deploy-profile-check": "plugins/deploy-integration/skills/deploy-integration/scripts/deploy-profile-check.mjs",
-    "nextcore-starter": "tools/nextcore-starter.mjs"
+    "nextcore-starter": "cli/nextcore-starter.mjs"
   },
   "scripts": {
-    "test": "node --test tests/hub.test.mjs tests/telemetry.test.mjs tests/starter.test.mjs tests/workflow-github.test.mjs tests/workflow-commit-trail.test.mjs tests/deploy-profile.test.mjs plugins/nextcore-design/tests/tools.test.mjs",
-    "cases": "node tools/cases-index.mjs"
+    "test": "node --test cli/tests/hub.test.mjs cli/tests/telemetry.test.mjs plugins/nextcore-design/tests/tools.test.mjs plugins/nextcore-workflow/tests/workflow-tools.test.mjs plugins/nextcore-workflow/tests/workflow-github.test.mjs plugins/nextcore-workflow/tests/workflow-commit-trail.test.mjs plugins/nextcore-starter/tests/starter.test.mjs plugins/deploy-integration/tests/deploy-profile.test.mjs",
+    "cases": "node scripts/cases-index.mjs"
   },
   "keywords": [
     "agent-skills",

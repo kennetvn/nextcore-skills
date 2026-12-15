@@ -234,7 +234,7 @@ fixture that must fire and a good fixture that must stay silent. See [CONTRIBUTI
 
 ### Contributors
 
-Every accepted rule, trap or fix is credited in the CHANGELOG and next to the rule itself (see [CONTRIBUTING.md](../../CONTRIBUTING.md#how-contributions-are-credited)).
+Every accepted rule, trap or fix is credited in the CHANGELOG and next to the rule itself (see [CONTRIBUTING.md](../../CONTRIBUTING.md#6-how-contributions-are-credited)).
 
 [![Contributors](https://contrib.rocks/image?repo=kennetvn/nextcore-skills)](https://github.com/kennetvn/nextcore-skills/graphs/contributors)
 

@@ -10,7 +10,7 @@ agent harness) and "use it on this task" (size the task, open one file).
 - [AGENTS.md](AGENTS.md): evaluate → install → use, for any AI coding agent
 - Measure + recommend: `npx -y -p github:kennetvn/nextcore-skills nextcore measure` · measure + install what fits: `… nextcore all --agent <claude|cursor|codex|gemini|copilot|windsurf|generic>`
 - Found an improvement while using them? AGENTS.md §6 — ask the person, post from their account, anonymised
-- [README](README.md): overview for people
+- [README](README.md): overview for people · long form in [docs/](docs/install.md): install, skills, tools, telemetry, faq, autopilot-ncb
 
 ## Cases
 - [cases/](cases/README.md): production incidents and measurement traps, one file each (Symptom · Cause · Fix · How to catch it · Rule), indexed by layer and stack; [taxonomy](cases/taxonomy.json)

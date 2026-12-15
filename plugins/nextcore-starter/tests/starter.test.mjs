@@ -8,8 +8,8 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 process.env.NEXTCORE_TELEMETRY ??= '0'; // the tool tests must never ping the real counter
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const tool = join(root, 'tools/nextcore-starter.mjs');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const tool = join(root, 'cli/nextcore-starter.mjs');
 const ID = { GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@example.invalid', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@example.invalid' };
 const sh = (cmd, a, cwd) => spawnSync(cmd, a, { cwd, encoding: 'utf8', env: { ...process.env, ...ID } });
 const install = (dir, extra = []) => sh(process.execPath, [tool, '--dir', dir, ...extra], dir);

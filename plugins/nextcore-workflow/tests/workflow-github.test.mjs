@@ -1,4 +1,4 @@
-// issue-claim + github-bootstrap against a stand-in gh (tests/fixtures/fake-gh.mjs). No network, no GitHub account.
+// issue-claim + github-bootstrap against a stand-in gh (fixtures/fake-gh.mjs). No network, no GitHub account.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, mkdtempSync, existsSync, mkdirSync } from 'node:fs';
@@ -7,9 +7,9 @@ import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const scripts = join(root, 'plugins/nextcore-workflow/skills/nextcore-workflow/scripts');
-const fakeGh = join(root, 'tests/fixtures/fake-gh.mjs');
+const fakeGh = join(root, 'plugins/nextcore-workflow/tests/fixtures/fake-gh.mjs');
 
 function world(issues = {}, extra = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'gh-'));

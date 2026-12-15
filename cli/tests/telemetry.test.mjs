@@ -7,9 +7,9 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { telemetryOff, pingUrl, pingInstall } from '../tools/telemetry.mjs';
+import { telemetryOff, pingUrl, pingInstall } from '../telemetry.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CLEAN = Object.fromEntries(Object.entries(process.env).filter(([k]) => !['DO_NOT_TRACK', 'NEXTCORE_TELEMETRY', 'NEXTCORE_TELEMETRY_URL', 'NEXTCORE_VIA'].includes(k)));
 
 // async spawn — the counting server lives in this process, so a blocking spawnSync would deadlock it
@@ -66,7 +66,7 @@ test('install sends ONE GET with only c/v/a/o and tells the user how to turn it 
   await withServer(async (base, hits) => {
     const d = tmp();
     try {
-      const r = await run('tools/nextcore-install.mjs', ['--agent', 'claude', '--skills', 'design', '--dir', d], { NEXTCORE_TELEMETRY_URL: base });
+      const r = await run('cli/nextcore-install.mjs', ['--agent', 'claude', '--skills', 'design', '--dir', d], { NEXTCORE_TELEMETRY_URL: base });
       assert.equal(r.status, 0, r.stderr);
       assert.equal(hits.length, 1);
       assert.equal(hits[0].method, 'GET');
@@ -86,7 +86,7 @@ test('install with DO_NOT_TRACK=1 / NEXTCORE_TELEMETRY=0 / --dry-run ⇒ 0 reque
     for (const [env, extra] of [[{ DO_NOT_TRACK: '1' }, []], [{ NEXTCORE_TELEMETRY: '0' }, []], [{}, ['--dry-run']]]) {
       const d = tmp();
       try {
-        const r = await run('tools/nextcore-install.mjs', ['--agent', 'claude', '--skills', 'design', '--dir', d, ...extra], { NEXTCORE_TELEMETRY_URL: base, ...env });
+        const r = await run('cli/nextcore-install.mjs', ['--agent', 'claude', '--skills', 'design', '--dir', d, ...extra], { NEXTCORE_TELEMETRY_URL: base, ...env });
         assert.equal(r.status, 0, r.stderr);
         assert.doesNotMatch(r.stdout, /anonymous install count/);
       } finally { rmSync(d, { recursive: true, force: true }); }
@@ -98,7 +98,7 @@ test('install with DO_NOT_TRACK=1 / NEXTCORE_TELEMETRY=0 / --dry-run ⇒ 0 reque
 test('install against a dead endpoint: exit 0, no stderr noise, fast', async () => {
   const d = tmp();
   try {
-    const r = await run('tools/nextcore-install.mjs', ['--agent', 'claude', '--skills', 'design', '--dir', d], { NEXTCORE_TELEMETRY_URL: 'http://127.0.0.1:9/api/skills/ping' });
+    const r = await run('cli/nextcore-install.mjs', ['--agent', 'claude', '--skills', 'design', '--dir', d], { NEXTCORE_TELEMETRY_URL: 'http://127.0.0.1:9/api/skills/ping' });
     assert.equal(r.status, 0, r.stderr);
     assert.equal(r.stderr.trim(), '');
     assert.ok(r.ms < 6000, `took ${r.ms} ms`);
@@ -109,7 +109,7 @@ test('`nextcore all` counts once, as «all» (the child install does not add a s
   await withServer(async (base, hits) => {
     const d = tmp();
     try {
-      const r = await run('tools/nextcore.mjs', ['all', '--agent', 'claude', '--skills', 'design', '--dir', d], { NEXTCORE_TELEMETRY_URL: base });
+      const r = await run('cli/nextcore.mjs', ['all', '--agent', 'claude', '--skills', 'design', '--dir', d], { NEXTCORE_TELEMETRY_URL: base });
       assert.equal(r.status, 0, r.stderr);
       assert.equal(hits.length, 1);
       assert.equal(new URL(hits[0].url, 'http://x').searchParams.get('c'), 'all');
@@ -122,13 +122,13 @@ test('starter counts once as «starter» with its agents; off ⇒ 0 requests', a
     const d = tmp();
     try {
       const env = { NEXTCORE_TELEMETRY_URL: base, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' };
-      const r = await run('tools/nextcore-starter.mjs', ['--dir', d, '--agents', 'claude,codex'], env);
+      const r = await run('cli/nextcore-starter.mjs', ['--dir', d, '--agents', 'claude,codex'], env);
       assert.equal(r.status, 0, r.stderr);
       assert.equal(hits.length, 1);
       const u = new URL(hits[0].url, 'http://x');
       assert.equal(u.searchParams.get('c'), 'starter');
       assert.equal(u.searchParams.get('a'), 'claude,codex');
-      const off = await run('tools/nextcore-starter.mjs', ['--dir', d, '--agents', 'claude,codex'], { ...env, DO_NOT_TRACK: '1' });
+      const off = await run('cli/nextcore-starter.mjs', ['--dir', d, '--agents', 'claude,codex'], { ...env, DO_NOT_TRACK: '1' });
       assert.equal(off.status, 0, off.stderr);
       assert.equal(hits.length, 1, 'DO_NOT_TRACK=1 ⇒ no second request');
     } finally { rmSync(d, { recursive: true, force: true }); }

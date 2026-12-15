@@ -5,6 +5,29 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 ## [Unreleased]
 
 ### Changed
+- **Repository layout.** Every tool keeps its command name — `npx -y -p github:kennetvn/nextcore-skills <tool>` and the
+  `/plugin install …@nextcore` names work as before; only the files moved (`git mv`, history kept). A plugin holds what
+  gets installed plus its own `tests/`; release CLIs live in `cli/`, repo maintenance in `scripts/`, design-system demos
+  and screenshots in `showcase/<system>/` (never installed), long-form docs in `docs/`. README and README.vi are down to
+  ≤ 120 lines; nothing was dropped, it moved to `docs/*.md`. The link test now checks `#anchors` too (it found 4 dead
+  ones), and a layout test fails when a `*.test.mjs` is missing from `npm test` or sits outside `cli/tests/` /
+  `plugins/<plugin>/tests/`. Design systems go in `plugins/nextcore-design/systems/<name>/`.
+
+  | Old path | New path |
+  |---|---|
+  | `tools/nextcore.mjs` · `nextcore-install.mjs` · `nextcore-starter.mjs` · `telemetry.mjs` | `cli/…` (same names) |
+  | `tools/cases-index.mjs` · `gen-demo-svg.mjs` | `scripts/…` |
+  | `tests/hub.test.mjs` · `telemetry.test.mjs` | `cli/tests/…` |
+  | `tests/hub.test.mjs` doc-drift + third-patch tests | `plugins/nextcore-workflow/tests/workflow-tools.test.mjs` |
+  | `tests/workflow-github.test.mjs` · `workflow-commit-trail.test.mjs` · `fixtures/fake-gh.mjs` · `fixtures/drift/` | `plugins/nextcore-workflow/tests/…` |
+  | `tests/starter.test.mjs` | `plugins/nextcore-starter/tests/starter.test.mjs` |
+  | `tests/deploy-profile.test.mjs` · `fixtures/deploy/` | `plugins/deploy-integration/tests/…` |
+  | README: Quick start (long), Install the skills | `docs/install.md` (+ `.vi.md`) |
+  | README: The four skills | `docs/skills.md` |
+  | README: The tools, Try it in one minute, Works with your stack | `docs/tools.md` |
+  | README: What the install sends | `docs/telemetry.md` |
+  | README: What changes, Why these rules exist, Built with, FAQ | `docs/faq.md` |
+  | README: NextCore Browser, Who maintains this | `docs/autopilot-ncb.md` |
 - **License: MIT → PolyForm Noncommercial 1.0.0.** Free for personal, study, research and noncommercial use; commercial use (selling, rebranding, paid services, inside a company's product) needs a separate license (https://nextcoreops.com/en/contact/). Releases up to `5872099` stay MIT. New `NOTICE` (required notice + MIT history + outside contributions still under MIT), `TRADEMARKS.md` (names and logos not licensed), `CLA.md` (contributors grant NextCore the right to relicense).
 
 ### Added

@@ -14,9 +14,9 @@ Issues and discussions in Vietnamese are welcome; files in the repo are in Engli
 |---|---|---|
 | a production incident or measurement trap, with numbers | a PR adding `cases/<category>/<slug>.md`, or a [lesson issue](https://github.com/kennetvn/nextcore-skills/issues/new?template=lesson.yml) | [`cases/`](cases/README.md) |
 | a rule an agent should follow (design, API contract, running agents) | a [rule issue](https://github.com/kennetvn/nextcore-skills/issues/new?template=rule.yml) first | `plugins/<skill>/skills/<skill>/SKILL.md` or its `references/` |
-| a checker that flags something correct, misses something wrong, or crashes | a [bug issue](https://github.com/kennetvn/nextcore-skills/issues/new?template=bug.yml) or a PR with a fixture | the tool + `tests/fixtures/` |
+| a checker that flags something correct, misses something wrong, or crashes | a [bug issue](https://github.com/kennetvn/nextcore-skills/issues/new?template=bug.yml) or a PR with a fixture | the tool + its plugin's `tests/fixtures/` |
 | how the backend principles map to your framework | a PR to the stack notes | [`stacks.md`](plugins/nextcore-dev/skills/nextcore-dev/references/stacks.md) |
-| a product built with the skills | a [showcase issue](https://github.com/kennetvn/nextcore-skills/issues/new?template=showcase.yml) | [Built with these skills](README.md#built-with-these-skills) |
+| a product built with the skills | a [showcase issue](https://github.com/kennetvn/nextcore-skills/issues/new?template=showcase.yml) | [Built with these skills](docs/faq.md#built-with-these-skills) |
 | a question or a loose idea | a [discussion](https://github.com/kennetvn/nextcore-skills/discussions) | — |
 | a security problem in a tool | a private report, see [SECURITY.md](.github/SECURITY.md) | — |
 
@@ -32,9 +32,13 @@ plugins/<skill>/
   skills/<skill>/SKILL.md     what the agent reads first — short, ≤ ~200 lines
   skills/<skill>/references/  detail the SKILL links to (one topic per file)
   skills/<skill>/scripts/     zero-dependency Node tools (each listed in package.json "bin")
-  tests/ (design) · tests/fixtures/   bad + good inputs for every check
-tools/                      nextcore-install (puts the skills where each agent reads them) · cases-index
-tests/hub.test.mjs          repo-wide checks: marketplace, links, privacy, cases, tools
+  systems/<name>/             design systems, nextcore-design only (tokens, components, patterns, GUIDE.md)
+  tests/ · tests/fixtures/    the plugin's own tests: bad + good inputs for every check
+cli/                        nextcore · nextcore-install (puts the skills where each agent reads them) · nextcore-starter · telemetry
+cli/tests/hub.test.mjs      repo-wide checks: marketplace, links, privacy, cases, layout, CLI
+scripts/                    repo maintenance, never installed: cases-index · gen-demo-svg
+showcase/<system>/          demo/ (HTML) + screenshots/ (PNG 1440 / 390) — outside the plugin, never installed
+docs/                       long-form docs split from the README (install, skills, tools, telemetry, faq, autopilot-ncb; + .vi)
 ```
 
 Three skills, three scopes — put a rule in the one an agent would be reading when it matters:
