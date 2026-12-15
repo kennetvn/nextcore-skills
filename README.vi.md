@@ -56,7 +56,10 @@ lượt đếm ẩn danh (lệnh, phiên bản, agent, hệ điều hành); `NEX
 
 Các hệ thiết kế dựng sẵn đi kèm nextcore-design, ở `plugins/nextcore-design/systems/<tên>/` (token, component, pattern
 và hướng dẫn cho agent). Bản demo HTML và ảnh 1440 / 390 px nằm ở `showcase/<tên>/`, ngoài plugin, nên cài đặt không bao
-giờ kéo ảnh theo. Hệ đầu tiên: **MoonSilver**.
+giờ kéo ảnh theo. Hệ đầu tiên: **NextCore Browser · MoonSilver**
+([hướng dẫn từng bước](plugins/nextcore-design/systems/moonsilver/GUIDE.vi.md) · [demo](showcase/moonsilver/demo/index.html) · tên: [TRADEMARKS.md](TRADEMARKS.md)).
+
+![Khung app MoonSilver ở 1440 px](showcase/moonsilver/screenshots/app-frame-1440.png)
 
 ## Đi tiếp đâu
 

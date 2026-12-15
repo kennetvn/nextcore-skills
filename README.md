@@ -55,7 +55,10 @@ send one anonymous count (command, version, agent, OS); `NEXTCORE_TELEMETRY=0` t
 
 Ready-made design systems ship inside nextcore-design, under `plugins/nextcore-design/systems/<name>/` (tokens,
 components, patterns and a guide the agent follows). Their HTML demos and 1440 / 390 px screenshots live in
-`showcase/<name>/`, outside the plugin, so an install never pulls images. First system: **MoonSilver**.
+`showcase/<name>/`, outside the plugin, so an install never pulls images. First system: **NextCore Browser · MoonSilver**
+([step-by-step guide](plugins/nextcore-design/systems/moonsilver/GUIDE.md) · [demo](showcase/moonsilver/demo/index.html) · name: [TRADEMARKS.md](TRADEMARKS.md)).
+
+![MoonSilver app frame at 1440 px](showcase/moonsilver/screenshots/app-frame-1440.png)
 
 ## Where to go next
 

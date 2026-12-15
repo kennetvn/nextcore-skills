@@ -217,6 +217,12 @@ Big legacy codebase? Start with `--warn-only` and ratchet down.
 
 Use them together: let a taste skill propose a direction for a brand-new product, then lock it with this one.
 
+## Design systems
+
+| System | What you get |
+|---|---|
+| **NextCore Browser · MoonSilver** | `systems/moonsilver/`: [tokens](systems/moonsilver/tokens/tokens.css) · [components](systems/moonsilver/components/components.css) with every state · [patterns](systems/moonsilver/patterns/app-frame.html) · [GUIDE.md](systems/moonsilver/GUIDE.md) (styling a screen, step by step) · [CASES.md](systems/moonsilver/CASES.md). Demo and screenshots: [showcase/moonsilver](../../showcase/moonsilver/demo/index.html). The name is covered by [TRADEMARKS.md](../../TRADEMARKS.md). |
+
 ## FAQ
 
 **Do I need Claude Design?** No. Any canvas or HTML prototype works; the skill and `design-card` read plain

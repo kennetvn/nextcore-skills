@@ -1,0 +1,91 @@
+/* NextCore Browser · MoonSilver — foundation tokens (layer 1).
+   One file, custom properties only. Components read these; screens never hard-code a value. */
+:root {
+  /* colour: surfaces (night sky, ~70 / 20 / 10 %) */
+  --ms-void: #05060a;
+  --ms-deep: #0a0c14;
+  --ms-s1: rgba(18, 21, 32, .72);
+  --ms-s2: #141826;
+  --ms-s3: #1d2233;
+  --ms-line: rgba(160, 180, 255, .09);
+  --ms-line2: rgba(160, 180, 255, .18);
+
+  /* colour: ink (all ≥ 4.5:1 on --ms-void) */
+  --ms-ink: #f1f4fb;
+  --ms-ink2: #b3bbd0;
+  --ms-ink3: #7d869e;
+
+  /* colour: silver accent (≤ 5 % of a screen) and the one primary button (≤ 3 %) */
+  --ms-acc: #dfe5f2;
+  --ms-acc-lo: #b9c3e6;
+  --ms-acc-hi: #ffffff;
+  --ms-acc-ink: #0a0c14;
+  --ms-acc-rgb: 190, 200, 228;
+  --ms-acc-hi-rgb: 226, 232, 250;
+  --ms-btn: linear-gradient(180deg, #ffffff, #d5dbe9);
+  --ms-btn-ink: #0a0c14;
+  --ms-aurora: linear-gradient(100deg, #ffffff 0%, #dfe5f2 40%, #b9c3e6 100%);
+
+  /* colour: status — state only, never decoration */
+  --ms-ok: #34d399;
+  --ms-bad: #fb7185;
+  --ms-wait: #a78bfa;
+  --ms-skip: #64748b;
+
+  /* type */
+  --ms-font: "Lexend", system-ui, sans-serif;
+  --ms-mono: "JetBrains Mono", ui-monospace, monospace;
+  --ms-fs-h1: 32px;   /* page title, one line */
+  --ms-fs-h2: 24px;   /* section title */
+  --ms-fs-h3: 17px;   /* card title */
+  --ms-fs-body: 15px;
+  --ms-fs-small: 13.5px;
+  --ms-fs-label: 12.5px;
+  --ms-fs-kpi: 26px;  /* mono */
+
+  /* space: 4-px scale. Nothing outside it. */
+  --ms-sp-1: 4px;
+  --ms-sp-2: 8px;
+  --ms-sp-3: 12px;
+  --ms-sp-4: 16px;
+  --ms-sp-5: 24px;
+  --ms-sp-6: 32px;
+  --ms-sp-7: 48px;
+
+  /* radius: four steps */
+  --ms-r-sm: 6px;     /* chip, kbd, small control */
+  --ms-r-md: 10px;    /* button, input, menu item */
+  --ms-r-lg: 14px;    /* card, lane, dialog */
+  --ms-r-pill: 999px; /* status pill, tab group */
+
+  /* control height: pointer ≥ 32, touch ≥ 44 */
+  --ms-h-sm: 32px;    /* dense toolbars */
+  --ms-h-md: 36px;
+  --ms-h-lg: 44px;    /* primary action, and every control at ≤ 720 px */
+
+  /* depth: three levels. Blur only on bars and floating layers. */
+  --ms-z-flat: none;
+  --ms-z-raise: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 8px 24px -12px rgba(0, 0, 0, .6);
+  --ms-z-float: 0 24px 60px -20px rgba(0, 0, 0, .85), 0 0 0 1px var(--ms-line2);
+  --ms-blur: blur(16px) saturate(140%);
+
+  /* motion */
+  --ms-ease: cubic-bezier(.16, 1, .3, 1);
+  --ms-t-fast: .15s;
+  --ms-t-base: .25s;
+  --ms-t-enter: .7s;  /* one-off page entrance only */
+
+  /* icon: 16 / 20 px box, 1.75 stroke, currentColor, no fill, no emoji */
+  --ms-icon-sm: 16px;
+  --ms-icon-md: 20px;
+  --ms-icon-stroke: 1.75;
+
+  /* density */
+  --ms-row: 44px;
+  --ms-row-dense: 32px;
+  --ms-wrap: 1360px;
+  --ms-gutter: 36px;
+}
+@media (max-width: 720px) {
+  :root { --ms-gutter: 18px; --ms-h-md: var(--ms-h-lg); --ms-h-sm: var(--ms-h-lg); }
+}

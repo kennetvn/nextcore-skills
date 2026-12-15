@@ -216,6 +216,12 @@ Codebase cũ và lớn? Bắt đầu với `--warn-only` rồi siết dần.
 
 Dùng kết hợp: để một skill về gu đề xuất hướng đi cho sản phẩm hoàn toàn mới, rồi khoá nó lại bằng skill này.
 
+## Hệ thiết kế
+
+| Hệ | Có gì |
+|---|---|
+| **NextCore Browser · MoonSilver** | `systems/moonsilver/`: [token](systems/moonsilver/tokens/tokens.css) · [thành phần](systems/moonsilver/components/components.css) đủ trạng thái · [mẫu màn](systems/moonsilver/patterns/app-frame.html) · [GUIDE.vi.md](systems/moonsilver/GUIDE.vi.md) (làm style một màn, từng bước) · [CASES.md](systems/moonsilver/CASES.md). Demo và ảnh: [showcase/moonsilver](../../showcase/moonsilver/demo/index.html). Tên được bảo hộ theo [TRADEMARKS.md](../../TRADEMARKS.md). |
+
 ## Câu hỏi thường gặp
 
 **Có cần Claude Design không?** Không. Canvas nào hay prototype HTML nào cũng được; skill và `design-card` đọc artboard
