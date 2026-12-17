@@ -31,7 +31,7 @@ quoting them (every check here has fixtures for false positives, but every codeb
 
 | Level | Adopt | When the numbers say |
 |---|---|---|
-| **L0 — reference** | read `references/interface-integrity.md` (always), `references/measurement-traps.md`, `slop-tells.md`, `design-thinking.md` | project is a prototype / one-off; findings are few |
+| **L0 — reference** | read `references/interface-integrity.md` + `references/ui-definition-of-done.md` (always), `references/measurement-traps.md`, `slop-tells.md`, `design-thinking.md` | project is a prototype / one-off; findings are few |
 | **L1 — checks in CI** | `slop-check` + `token-audit` in CI with `--warn-only`, ratchet down | many hex literals / contrast failures, no design process to change |
 | **L2 — design-first for new screens** | install the skill; new screens get a spec + drawing (5 states × 3 widths) + `design-card --strict` | UI keeps being re-patched, screens look like different products, no tablet/empty/error states |
 | **L3 — full pipeline** | add the `design-critic` and `design-auditor` agents; Designer → Critic → Implementer → Audit → Visual review | several agents or people ship UI in parallel; the product has paying users |

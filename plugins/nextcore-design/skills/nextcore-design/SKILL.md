@@ -23,6 +23,14 @@ units or providers; (3) personal identifiers masked by default, revealed on hove
 (6) labels say what is true about the data; (7) contrast, targets, keyboard, reduced motion. Rules, reasons and measurements:
 `references/interface-integrity.md` (vi: `interface-integrity.vi.md`). Integrity beats taste when they collide.
 
+## §01 Definition of done — every role, never a step back, checked before handing over
+
+«Make the UI» always means UX + UI + motion + performance + accessibility + QA, whether or not the request names them.
+An upgrade starts with an inventory of the current screen (blocks, layout, bugs, numbers) and a list of what it will
+improve; after building, the same metrics under the same conditions go side by side; **any metric worse ⇒ not done**.
+Run the whole check loop on the real build yourself before reporting; the report carries the before/after table,
+screenshots and remaining risks. Full text: `references/ui-definition-of-done.md` (vi: `ui-definition-of-done.vi.md`).
+
 ## §0 The drawing is a runnable HTML prototype — design tools store and review it
 
 Why (measured, 2026-11): drawings made in a canvas tool looked worse than plain HTML prototypes, and the drawing checker scored compliance, not quality. Evidence and the replacement flow: `references/prototype-first.md`.
@@ -151,6 +159,7 @@ Same-condition before/after screenshots (any metric worse rejects the change); c
 
 ## §9 Kill-list
 
+- ❌ Handing over UI that was not checked on the real build, or an «upgrade» with any metric worse than before (§01)
 - ❌ Breaking interface integrity (§00): placeholder or redrawn brand marks, invented or summed numbers, unmasked personal data, asking the user to do the machine's job
 - ❌ Writing TSX/CSS before there is a drawing (except §1 right column)
 - ❌ Drawing an existing screen from a blank artboard; cloning a baseline nobody checked for drift
