@@ -26,7 +26,7 @@ units or providers; (3) personal identifiers masked by default, revealed on hove
 ## §01 Definition of done — every role, never a step back, checked before handing over
 
 «Make the UI» always means UX + UI + motion + performance + accessibility + QA, whether or not the request names them.
-An upgrade starts with an inventory of the current screen (blocks, layout, bugs, numbers) and a list of what it will
+Name the kind first: **new** (set numeric targets and today's way before drawing), **upgrade**, or **rebuild** (structure may go, but a parity list of everything the old screen does is marked keep/move/drop and the reason is proven by a number). An upgrade starts with an inventory of the current screen (blocks, layout, bugs, numbers) and a list of what it will
 improve; after building, the same metrics under the same conditions go side by side; **any metric worse ⇒ not done**.
 Run the whole check loop on the real build yourself before reporting; the report carries the before/after table,
 screenshots and remaining risks. Full text: `references/ui-definition-of-done.md` (vi: `ui-definition-of-done.vi.md`).

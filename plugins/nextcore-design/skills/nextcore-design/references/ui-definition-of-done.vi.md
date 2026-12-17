@@ -18,7 +18,61 @@ từng vai, cũng không phải quay lại test hộ. Bàn giao rồi mà họ t
 
 Không vai nào được bỏ chỉ vì người giao việc không nhắc tới.
 
-## 2. Nâng cấp phải đo so với cái đang có, và phải hơn
+## 2. Gọi tên loại việc trước, mỗi loại có mốc so riêng
+
+| Loại | Điểm xuất phát | So với | Xong khi |
+|---|---|---|---|
+| **Làm mới** | dữ liệu + ý tưởng, chưa có màn | chỉ tiêu ghi TRƯỚC khi vẽ, và cách người ta đang làm việc đó khi chưa có màn | đạt mọi chỉ tiêu, làm việc nhanh hơn cách hiện tại |
+| **Nâng cấp** | màn đang chạy, giữ cấu trúc | màn hiện tại, cùng bản dựng, cùng dữ liệu (§3) | không chỉ số nào tệ hơn, mỗi dòng «cải thiện» có số chứng minh |
+| **Làm lại (refactor hẳn)** | bỏ cấu trúc cũ | màn hiện tại **và** danh sách mọi thứ màn cũ đang làm (§2b) | đủ danh sách tương đương, thắng màn cũ ở mọi chỉ số người dùng |
+
+Dòng đầu brief ghi loại việc. Phân vân giữa nâng cấp và làm lại: bố cục, điều hướng hoặc mô hình dữ liệu có đổi không? Có ⇒ làm lại.
+
+### 2a. Làm mới: chưa có màn cũ, nên đặt mốc trước khi vẽ
+
+Không có ảnh «trước», nên mốc phải được viết ra trước:
+
+1. **Việc cần làm và cách làm hiện tại.** Một câu nói việc cần làm. Rồi người ta đang làm việc đó thế nào khi chưa có màn này
+   (màn khác, bảng tính, nhắn tin, làm tay): bao nhiêu bước, bao nhiêu phút, sai ở đâu. Đó là cột «trước».
+2. **Dữ liệu thật.** Mỗi trường nối tới nguồn (API, bảng, cột), kèm số lượng thật:
+   - bao nhiêu dòng;
+   - tên dài nhất;
+   - ca rỗng và ca null;
+   - độ mới của dữ liệu.
+
+   Màn thiết kế trên dữ liệu bịa sẽ vỡ ở tài khoản thật đầu tiên.
+3. **Chỉ tiêu bằng số:**
+   - số bước tới hành động chính;
+   - thời gian tới nội dung dùng được;
+   - ngân sách tải (LCP/TBT, dung lượng);
+   - bề rộng nhỏ nhất và lớn nhất;
+   - các trạng thái phải có.
+
+   Ghi TRƯỚC bản mẫu, không đặt sau cho khớp.
+4. **Nhiều hướng, không đoán một.** Ý tưởng còn mở ⇒ dựng 2–3 hướng khác nhau về **cấu trúc** (không phải đổi màu) rồi chọn
+   kèm lý do; ý tưởng rõ ⇒ một hướng.
+5. **Xong** = đạt mọi chỉ tiêu trên bản dựng thật, bảng trước/sau cho thấy làm việc nhanh hơn cách hiện tại.
+
+### 2b. Làm lại: được bỏ hẳn cấu trúc cũ, không được làm rơi thứ đang có
+
+Làm lại được phép thay bố cục, điều hướng, thành phần, kể cả luồng dữ liệu, khi chính cấu trúc cũ là lý do màn không thể tốt
+hơn. Ghi lý do đó bằng số; «trông cũ» không phải lý do.
+
+1. **Kiểm kê màn cũ** như §3, thêm **danh sách tương đương**, gồm mọi thứ màn cũ đang xử lý:
+   - hành động, trường, bộ lọc, phím tắt;
+   - link dẫn vào, thông báo;
+   - luật quyền, ca biên.
+
+   Đọc mã và số liệu sử dụng, không chỉ nhìn ảnh.
+2. Mỗi mục gắn **giữ · chuyển (sang đâu) · bỏ (vì sao, ai đồng ý)**. Không thứ gì biến mất âm thầm.
+3. **Cấu trúc mới làm được gì** mà cấu trúc cũ không làm được. Đó là lý do làm lại, ghi thành dòng đo được.
+4. **Đường chuyển:**
+   - link cũ và trạng thái đã lưu vẫn tới chỗ hợp lý;
+   - người dùng có thói quen (vị trí, phím tắt) thì nói rõ cái gì thay thế;
+   - đổi lớn thì phát hành sau công tắc, giữ màn cũ tới khi màn mới thắng.
+5. **Xong** = mọi mục giữ/chuyển chạy đúng, bảng trước/sau không chỉ số người dùng nào tệ hơn, lý do làm lại được chứng minh bằng số.
+
+## 3. Nâng cấp phải đo so với cái đang có, và phải hơn
 
 Trước khi vẽ bất cứ thứ gì, **kiểm kê màn hiện tại** (cùng bản dựng, cùng dữ liệu, cùng cửa sổ):
 
@@ -55,7 +109,7 @@ Dựng xong, **đo đúng những thứ đó trong đúng điều kiện đó** 
 gọi là xong. «Mới» không phải lý do; «trông hiện đại hơn» không phải lý do. Làm lại được phép bỏ hẳn cấu trúc cũ, nhưng phải
 thắng màn cũ ở mọi dòng có ý nghĩa với người dùng.
 
-## 3. Tự kiểm trước khi người khác kiểm
+## 4. Tự kiểm trước khi người khác kiểm
 
 Trước khi báo, chạy trọn vòng trên bản dựng thật, không chỉ trên bản mẫu:
 

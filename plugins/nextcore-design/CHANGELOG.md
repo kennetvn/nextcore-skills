@@ -8,7 +8,7 @@ versioning: [SemVer](https://semver.org/).
 ### Added
 
 - `references/interface-integrity.md` (+ `.vi.md`): seven integrity rules that outrank style in every design system — brand marks, true numbers, private by default, ask people only what people decide, text never cut or overflowing at any width, truthful labels, accessibility. Linked from SKILL.md §00, AGENTS.md and every system GUIDE.
-- `references/ui-definition-of-done.md` (+ `.vi.md`): a UI request always includes UX, UI, motion, performance, accessibility and QA; an upgrade inventories the current screen, lists what it improves and is not done while any metric is worse; check on the real build before reporting. SKILL.md §01.
+- `references/ui-definition-of-done.md` (+ `.vi.md`): a UI request always includes UX, UI, motion, performance, accessibility and QA; an upgrade inventories the current screen, lists what it improves and is not done while any metric is worse; check on the real build before reporting. Three kinds of work with their own baseline: new (targets + today's way), upgrade, rebuild (parity list keep/move/drop, way across). SKILL.md §01.
 - MoonSilver `CASES.md` 7–19; GUIDE step 6 measures by sweeping widths.
 
 ## [1.8.0] — 2026-11-26
