@@ -73,11 +73,13 @@ hai hàng. (3) ở 390 viên trạng thái kéo dài hết thẻ; sửa `justify
 Đo trên trang, không đo trong đầu (mỗi con số từng bắt lỗi gì: [CASES.md](CASES.md)):
 
 ```js
-// dán vào console của trang, ở 390 và ở 1440
+// dán vào console của trang; chạy khi quét bề rộng 320 → 2560 bước 8 px, không chỉ ở 390 và 1440
 const bad = [...document.querySelectorAll('button,a,input,select,textarea')].filter(e => e.getBoundingClientRect().height < 32)
 const radii = [...new Set([...document.querySelectorAll('*')].map(e => getComputedStyle(e).borderTopLeftRadius))]
 console.log({ overflowX: document.documentElement.scrollWidth > innerWidth, smallTargets: bad.length, radii })
 ```
+
+Nhìn ở 1440 và 390 là để mắt thấy. Đo thì phải quét: thiết bị có đủ mọi bề rộng, đo ở 2 hay 4 khổ cố định sẽ lọt chỗ gãy nằm giữa các khổ. Quét bề rộng 320 → 2560 px bước 8 px, rồi mỗi mốc `@media`/`@container` −1 / 0 / +1 px, rồi thu phóng 125 % và 150 %, cỡ chữ hệ điều hành 200 %, cửa sổ thấp (cao 600 px). Báo lỗi theo dải («vỡ 1088–1136 px»), không theo điểm. So độ giống ảnh với bản mẫu chỉ áp ở khổ có bản mẫu.
 
 Đạt khi: không hộp chữ nào tràn khỏi hộp cha trên cả trang (mọi phần tử scrollWidth ≤ clientWidth) · không tràn ngang · 0 vùng bấm dưới 32 px (0 dưới 44 ở ≤ 720) · bo góc ⊆ {0, 6, 10, 14, 999} · chữ ≥ 4,5:1 ·
 `prefers-reduced-motion` tắt hết hoạt ảnh · mỗi trạng thái ở bước 1 đã dựng một lần.

@@ -74,11 +74,13 @@ None of the three is visible in a token table. All three are visible in one minu
 Measure in the page, not in your head (see [CASES.md](CASES.md) for what each number once caught):
 
 ```js
-// paste in the console of the page, at 390 and at 1440
+// paste in the console of the page; run it while sweeping the width 320 → 2560 in 8 px steps, not only at 390 and 1440
 const bad = [...document.querySelectorAll('button,a,input,select,textarea')].filter(e => e.getBoundingClientRect().height < 32)
 const radii = [...new Set([...document.querySelectorAll('*')].map(e => getComputedStyle(e).borderTopLeftRadius))]
 console.log({ overflowX: document.documentElement.scrollWidth > innerWidth, smallTargets: bad.length, radii })
 ```
+
+Looking at 1440 and 390 is for the eye. Measuring is a sweep: devices come in every width, so a check at two or four fixed widths misses the break between them. Sweep the width 320 → 2560 px in 8 px steps, then each `@media`/`@container` breakpoint −1 / 0 / +1 px, then zoom 125 % and 150 %, OS text size 200 %, and a short window (600 px tall). Report failures as ranges («breaks 1088–1136 px»), not points. Image similarity against the prototype only applies at widths that have a prototype.
 
 Pass when: no text box overflows its parent anywhere on the page (scrollWidth ≤ clientWidth for every element) · no horizontal overflow · 0 targets under 32 px (0 under 44 at ≤ 720) · radii ⊆ {0, 6, 10, 14, 999} · text ≥ 4.5:1 ·
 `prefers-reduced-motion` turns every animation off · each state in step 1 rendered once.
