@@ -79,7 +79,7 @@ const radii = [...new Set([...document.querySelectorAll('*')].map(e => getComput
 console.log({ overflowX: document.documentElement.scrollWidth > innerWidth, smallTargets: bad.length, radii })
 ```
 
-Đạt khi: không tràn ngang · 0 vùng bấm dưới 32 px (0 dưới 44 ở ≤ 720) · bo góc ⊆ {0, 6, 10, 14, 999} · chữ ≥ 4,5:1 ·
+Đạt khi: không hộp chữ nào tràn khỏi hộp cha trên cả trang (mọi phần tử scrollWidth ≤ clientWidth) · không tràn ngang · 0 vùng bấm dưới 32 px (0 dưới 44 ở ≤ 720) · bo góc ⊆ {0, 6, 10, 14, 999} · chữ ≥ 4,5:1 ·
 `prefers-reduced-motion` tắt hết hoạt ảnh · mỗi trạng thái ở bước 1 đã dựng một lần.
 
 ## 7. Lời văn

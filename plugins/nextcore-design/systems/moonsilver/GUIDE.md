@@ -80,7 +80,7 @@ const radii = [...new Set([...document.querySelectorAll('*')].map(e => getComput
 console.log({ overflowX: document.documentElement.scrollWidth > innerWidth, smallTargets: bad.length, radii })
 ```
 
-Pass when: no horizontal overflow · 0 targets under 32 px (0 under 44 at ≤ 720) · radii ⊆ {0, 6, 10, 14, 999} · text ≥ 4.5:1 ·
+Pass when: no text box overflows its parent anywhere on the page (scrollWidth ≤ clientWidth for every element) · no horizontal overflow · 0 targets under 32 px (0 under 44 at ≤ 720) · radii ⊆ {0, 6, 10, 14, 999} · text ≥ 4.5:1 ·
 `prefers-reduced-motion` turns every animation off · each state in step 1 rendered once.
 
 ## 7. Wording
