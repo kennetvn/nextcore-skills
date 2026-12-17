@@ -8,6 +8,8 @@ one set of components: the **dashboard** (admin, devices, tables; eight colour t
 
 Five layers: **1 foundation** (tokens) · **2 components** · **3 screen patterns** · **4 wording** · **5 fixed cases**.
 
+> Before any layer: [interface integrity](../../skills/nextcore-design/references/interface-integrity.md) — brand marks, true numbers, privacy, honest prompts. It outranks every style rule below.
+
 ## 0. What the screen is for
 
 One sentence: *who* opens it, *what* they decide. "An operator sees which devices need a person and why." Then the frame:

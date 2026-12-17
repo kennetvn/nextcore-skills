@@ -14,6 +14,15 @@ description: "Design-first discipline and UI measurement for AI agents. Use when
 > goal be measured?) → iterate only on measured gaps.
 > Build the right screen before building the screen right. You are a designer who can code, not a coder who decorates.
 
+## §00 Interface integrity — non-negotiable, before style
+
+Every screen, in every design system: (1) a third-party name in a logo slot shows that owner's official mark from the shared
+logo library, never initials, a generic icon or your own logo; (2) numbers are true or absent, never summed across pools,
+units or providers; (3) personal identifiers masked by default, revealed on hover/focus; secrets show a short tail only;
+(4) ask people only what only people can decide; (5) no text cut or outside its box at any width (sweep, not fixed widths);
+(6) labels say what is true about the data; (7) contrast, targets, keyboard, reduced motion. Rules, reasons and measurements:
+`references/interface-integrity.md` (vi: `interface-integrity.vi.md`). Integrity beats taste when they collide.
+
 ## §0 The drawing is a runnable HTML prototype — design tools store and review it
 
 Why (measured, 2026-11): drawings made in a canvas tool looked worse than plain HTML prototypes, and the drawing checker scored compliance, not quality. Evidence and the replacement flow: `references/prototype-first.md`.
@@ -142,6 +151,7 @@ Same-condition before/after screenshots (any metric worse rejects the change); c
 
 ## §9 Kill-list
 
+- ❌ Breaking interface integrity (§00): placeholder or redrawn brand marks, invented or summed numbers, unmasked personal data, asking the user to do the machine's job
 - ❌ Writing TSX/CSS before there is a drawing (except §1 right column)
 - ❌ Drawing an existing screen from a blank artboard; cloning a baseline nobody checked for drift
 - ❌ Scoring a migration through a renderer nicer than the one users open; skipping the dark render

@@ -5,6 +5,8 @@
 MoonSilver là ngôn ngữ thiết kế của **NextCore Browser**: một trạm điều khiển bình tĩnh cho một người làm nhiều việc cùng lúc.
 Tối, sâu, vài điểm sáng có nghĩa. Tài liệu này là thứ tự làm việc; bỏ một bước thì màn bị trôi.
 
+Trước mọi lớp: [liêm chính giao diện](../../skills/nextcore-design/references/interface-integrity.vi.md), gồm logo hãng, số thật, riêng tư, lời nhắc trung thực. Nó đứng trên mọi luật phong cách bên dưới.
+
 Năm lớp: **1 nền tảng** (token) · **2 thành phần** · **3 mẫu màn** · **4 lời văn** · **5 ca đã sửa**.
 Dựng từ dưới lên; không chỉnh ở lớp trên thứ mà lớp dưới đã quyết.
 

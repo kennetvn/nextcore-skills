@@ -9,6 +9,8 @@ fire since 4 a.m. The public site speaks in dishes and opening hours; the back o
 Five layers: **1 foundation** (tokens) · **2 components** · **3 screen patterns** · **4 wording** · **5 fixed cases**.
 Build bottom-up; never style at a higher layer what a lower layer already decides.
 
+> Before any layer: [interface integrity](../../skills/nextcore-design/references/interface-integrity.md) — brand marks, true numbers, privacy, honest prompts. It outranks every style rule below.
+
 ## 0. What the screen is for, and which rhythm
 
 Write one sentence: *who* opens it, *what* they decide. "A guest on a phone picks a dish and orders for pickup." "The owner sees which

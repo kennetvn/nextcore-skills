@@ -8,6 +8,8 @@ nói bằng món và giờ mở; quản trị nói bằng số, gọn và dày. 
 Năm lớp: **1 nền tảng** (token) · **2 thành phần** · **3 mẫu màn** · **4 lời văn** · **5 ca đã sửa**.
 Dựng từ dưới lên; không chỉnh ở lớp trên thứ mà lớp dưới đã quyết.
 
+> Trước mọi lớp: [liêm chính giao diện](../../skills/nextcore-design/references/interface-integrity.vi.md), gồm logo hãng, số thật, riêng tư, lời nhắc trung thực. Nó đứng trên mọi luật phong cách bên dưới.
+
 ## 0. Màn này để làm gì, nhịp nào
 
 Viết một câu: *ai* mở, *quyết gì*. «Khách trên điện thoại chọn món rồi đặt mang đi.» «Chủ chuỗi xem tiệm nào lỗ tháng này và vì sao.» Rồi chọn nhịp:

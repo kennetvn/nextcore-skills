@@ -5,6 +5,8 @@
 MoonSilver is the design language of **NextCore Browser**: a calm control room for one person running many jobs at once.
 Dark, deep, a few meaningful lights. This guide is the order of work. Skip a step and the screen drifts.
 
+Before any layer: [interface integrity](../../skills/nextcore-design/references/interface-integrity.md) — brand marks, true numbers, privacy, honest prompts. It outranks every style rule below.
+
 Five layers: **1 foundation** (tokens) · **2 components** · **3 screen patterns** · **4 wording** · **5 fixed cases**.
 Build bottom-up; never style at a higher layer what a lower layer already decides.
 

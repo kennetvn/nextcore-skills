@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning: [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `references/interface-integrity.md` (+ `.vi.md`): seven integrity rules that outrank style in every design system — brand marks, true numbers, private by default, ask people only what people decide, text never cut or overflowing at any width, truthful labels, accessibility. Linked from SKILL.md §00, AGENTS.md and every system GUIDE.
+- MoonSilver `CASES.md` 7–19; GUIDE step 6 measures by sweeping widths.
+
 ## [1.8.0] — 2026-11-26
 
 ### Changed

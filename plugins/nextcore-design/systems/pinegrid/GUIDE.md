@@ -9,6 +9,8 @@ someone has to confirm.** Public pages are airy; the host's pages are denser. Li
 Five layers: **1 foundation** (tokens) · **2 components** · **3 screen patterns** · **4 wording** · **5 fixed cases**.
 Build bottom-up; never restyle at a higher layer what a lower layer already decides.
 
+> Before any layer: [interface integrity](../../skills/nextcore-design/references/interface-integrity.md) — brand marks, true numbers, privacy, honest prompts. It outranks every style rule below.
+
 ## 0. What the screen is for
 
 Write one sentence: *who* opens it, *what* they decide. "A guest picks two nights and learns which places still have a room."

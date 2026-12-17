@@ -8,6 +8,8 @@ trang chủ nhà dày hơn. Sáng và tối đều là chế độ chính thức
 
 Năm lớp: **1 nền tảng** (token) · **2 thành phần** · **3 mẫu màn** · **4 lời văn** · **5 ca đã sửa**. Dựng từ dưới lên; không vẽ lại ở lớp trên điều lớp dưới đã quyết.
 
+> Trước mọi lớp: [liêm chính giao diện](../../skills/nextcore-design/references/interface-integrity.vi.md), gồm logo hãng, số thật, riêng tư, lời nhắc trung thực. Nó đứng trên mọi luật phong cách bên dưới.
+
 ## 0. Màn này để làm gì
 
 Viết một câu: *ai* mở, *quyết định gì*. «Khách chọn hai đêm và biết chỗ nào còn phòng.» «Chủ nhà thấy ô sheet nào đang trống và nó nghĩa là gì với việc đặt phòng.»

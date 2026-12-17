@@ -8,6 +8,8 @@ Chọn khung trước; không trộn hai khung trên một màn.
 
 Năm lớp: **1 nền tảng** · **2 thành phần** · **3 mẫu màn** · **4 lời văn** · **5 ca đã sửa**.
 
+> Trước mọi lớp: [liêm chính giao diện](../../skills/nextcore-design/references/interface-integrity.vi.md), gồm logo hãng, số thật, riêng tư, lời nhắc trung thực. Nó đứng trên mọi luật phong cách bên dưới.
+
 ## 0. Màn này để làm gì
 
 Một câu: *ai* mở, *quyết định gì*. «Người vận hành thấy thiết bị nào cần người và vì sao.» Rồi chọn khung:
