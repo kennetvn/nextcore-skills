@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 ## [Unreleased]
 
 ### Added
+- **nextcore-workflow: read your gates' signals.** New section in `references/enforcement-tiers.md` and one line in SKILL.md §1: a gate bypassed more often than obeyed is a wrong rule; log refusals and bypasses; block on the real conflict, not a label; a CI check red 77% of the time carries no signal. New case `cases/process/a-gate-bypassed-more-than-obeyed-is-a-wrong-rule.md` (201 of 217 bypasses on one lock gate, 14 days).
 - **App screenshot for directory listings.** `docs/screenshots/nextcore-browser-mcp-library.png` (NextCore Browser, MCP library screen, no account details) so MCP and plugin directories can link one real image.
 - **Load map, routing test and byte budget.** `node scripts/load-map.mjs` measures what an agent opens for each kind of
   task (16 routes, in order, bytes and ≈ tokens, before → after); the table is in AGENTS.md §4 and `docs/load-map.json`

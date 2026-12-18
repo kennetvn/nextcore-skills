@@ -41,7 +41,7 @@ Agents forget rules. A rule that a hook can check should be a hook, not a paragr
 **A new gate must be tested in both directions** before you trust its green:
 forward (current code → no false alarm) and reverse (plant a known violation → it fails, naming it).
 Our "third patch" gate passed forward three times while being blind; only the reverse test showed it
-saw 1 commit where there were 166. Details: `references/enforcement-tiers.md`.
+saw 1 commit where there were 166. A gate bypassed more often than obeyed is a wrong rule: log its refusals and bypasses, block on the real conflict, fix the rule — `references/enforcement-tiers.md`.
 
 ## 2. Diagnose before you patch
 

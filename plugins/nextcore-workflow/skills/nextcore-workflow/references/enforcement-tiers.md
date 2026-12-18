@@ -101,3 +101,18 @@ about code shape). They fail in two specific ways:
    comments before matching.
 
 Both were found only by the reverse test.
+
+## Read your gates' signals: bypasses, refusals and false reds
+
+A 14-day audit of an agent-run repo (2,000 commits) found that the gate bypassed most was one lock gate: **201 of 217 bypasses (93%)**,
+every written reason "the files do not overlap". It blocked on labels (issue number, slice name, a lock with no file list), not
+on the real conflict, and it kept no log of its own refusals. Case: `cases/process/a-gate-bypassed-more-than-obeyed-is-a-wrong-rule.md`.
+
+- **A gate bypassed more often than obeyed is a wrong rule.** Fix the rule; do not punish the bypass. Read the written reasons: a sentence that repeats is the missing exception.
+- **Log refusals as well as bypasses** (gate, issue, reason, machine) to a place every machine can read, such as one git ref per machine. Without refusals you cannot tell a right block from a false one.
+- **Block on the thing you protect, not a proxy.** For a file lock: the staged files intersect the declared paths. Same issue number, same slice name, a whole directory, or a lock with no paths are labels, not conflicts.
+- **Locks expire by facts, not only by time:** a posted hand-off or a closed issue releases the lock.
+- **Measure before you tighten.** A new gate states the real defect it catches and its cost; if it catches nothing in 30 days, remove it.
+- **Many "red" signals are the process, not the code.** In one memory sweep, 30 of 67 "false red / false green" notes came from the working tree itself: a sparse worktree missing a script a gate calls, CRLF-only phantom diffs blocking a rebase, a session id that changed after `/clear` so a lock looked foreign. Before blaming the change, run the gate in a clean full checkout; a gate that goes red only in sparse or secondary worktrees needs a "missing file" message that names the file, not a generic failure.
+- **A CI check that is red 77% of the time (23 of 30) carries no signal.** Here the cause was a 20 s per-test cap under 16 parallel workers, not code; raising the cap to 60 s is a measurement fix, not a weaker test.
+

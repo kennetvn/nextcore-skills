@@ -23,7 +23,7 @@ the index, nothing private). Cases from other teams are welcome — open a
 ## Index
 
 <!-- cases:start -->
-29 cases in 12 folders. Newest first in each folder.
+30 cases in 12 folders. Newest first in each folder.
 
 ### [zalo](zalo/) — Zalo — official OA API and unofficial personal-account libraries (zca-js)
 
@@ -116,6 +116,7 @@ the index, nothing private). Cases from other teams are welcome — open a
 
 | Case | Layer | Stack | Kind |
 |---|---|---|---|
+| [A claim-lock gate was bypassed 201 times in 14 days, and every written reason was "the files do not overlap"](process/a-gate-bypassed-more-than-obeyed-is-a-wrong-rule.md) | process, ai-agents | git, github | measurement-trap |
 | [A paused code area kept receiving agent work because the filter read only the issue label](process/paused-area-leaked-through-label-only-filter.md) | ai-agents, process | github, nodejs | incident |
 
 ### By stack
@@ -132,8 +133,8 @@ the index, nothing private). Cases from other teams are welcome — open a
 - **electron** — [Renaming internal builds from a timestamp to a counter would have stopped every machine from auto-updating](devops/prerelease-counter-sorts-below-timestamp-builds.md) · [Two machines on the same network never saw each other's internal build — the update channel only asked direct LAN peers](infra/update-channel-saw-only-direct-lan-peers.md) · [Two end-to-end batches on one machine turned 37% of suites red, and a third of the red was not the code](testing/parallel-e2e-batches-one-machine-37-percent-red.md)
 - **facebook-graph-api** — [The avatar endpoint without a token returned "default silhouette" for 98 of 100 known-live profiles](facebook/avatar-endpoint-without-token-says-everyone-is-dead.md)
 - **ffmpeg** — [A scene index that is clamped instead of rejected shows the right picture on the wrong sentence](ai-agents/video-cue-index-silently-clamped.md)
-- **git** — [An off-the-shelf command blocker for coding agents was wrong 12 times out of 12 on our real history](ai-agents/backtest-command-guard-on-transcripts.md) · [Our pre-commit secret check had never run, because it sat after an early exit](testing/secret-gate-after-early-exit-never-ran.md)
-- **github** — [A paused code area kept receiving agent work because the filter read only the issue label](process/paused-area-leaked-through-label-only-filter.md)
+- **git** — [An off-the-shelf command blocker for coding agents was wrong 12 times out of 12 on our real history](ai-agents/backtest-command-guard-on-transcripts.md) · [A claim-lock gate was bypassed 201 times in 14 days, and every written reason was "the files do not overlap"](process/a-gate-bypassed-more-than-obeyed-is-a-wrong-rule.md) · [Our pre-commit secret check had never run, because it sat after an early exit](testing/secret-gate-after-early-exit-never-ran.md)
+- **github** — [A claim-lock gate was bypassed 201 times in 14 days, and every written reason was "the files do not overlap"](process/a-gate-bypassed-more-than-obeyed-is-a-wrong-rule.md) · [A paused code area kept receiving agent work because the filter read only the issue label](process/paused-area-leaked-through-label-only-filter.md)
 - **github-actions** — [A self-hosted CI runner's Turbopack cache grew to 8.1 GB and crashed the CSS loader](devops/ci-turbopack-cache-crashed-postcss.md) · [A lockfile written by npm 11 on a laptop failed `npm ci` on the CI runner's npm 10 — twice in eight days](devops/newer-npm-lockfile-rejected-by-ci-npm-ci.md)
 - **html** — [A scene index that is clamped instead of rejected shows the right picture on the wrong sentence](ai-agents/video-cue-index-silently-clamped.md) · [Approved canvas drawings looked worse than the agents' plain HTML pages](design/canvas-drawings-lost-to-html-prototypes.md)
 - **llm** — [Two test accounts on the same workspace made the AI assistant answer itself, about every 4 seconds](zalo/two-test-accounts-bots-answered-each-other.md)
