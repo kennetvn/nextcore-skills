@@ -11,6 +11,7 @@ uma plataforma de reservas em produção que agentes de IA construíram e contin
 [![test](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml/badge.svg)](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml)
 [![Node ≥18](https://img.shields.io/badge/node-%E2%89%A518-16181D.svg)](package.json)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-0293DA.svg)](package.json)
+[![Discord](https://img.shields.io/badge/Discord-NextCore%20Community-5865F2?logo=discord&logoColor=white)](https://discord.gg/44kwwBSSae)
 [English](README.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [中文](README.zh.md) · [日本語](README.ja.md)
 
 ![slop-check em uma view Laravel: 9 achados, 4 erros (hex fora dos tokens, gradiente roxo padrão, transition all, ícones emoji, dados de exemplo, break-all); token-audit: dois pares texto/fundo abaixo do contraste 4.5:1. Zero dependências, nada é enviado.](docs/demo.svg)

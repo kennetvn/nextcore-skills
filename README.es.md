@@ -11,6 +11,7 @@ proyecto en un minuto: Next.js, Laravel, PHP plano, Django, Rails, Vue, cualquie
 [![test](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml/badge.svg)](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml)
 [![Node ≥18](https://img.shields.io/badge/node-%E2%89%A518-16181D.svg)](package.json)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-0293DA.svg)](package.json)
+[![Discord](https://img.shields.io/badge/Discord-NextCore%20Community-5865F2?logo=discord&logoColor=white)](https://discord.gg/44kwwBSSae)
 [English](README.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [Português](README.pt.md)
 
 ![slop-check sobre una vista de Laravel: 9 hallazgos, 4 errores (hex fuera de los tokens, degradado morado por defecto, transition all, iconos emoji, datos de relleno, break-all); token-audit: dos pares texto/fondo por debajo del contraste 4.5:1. Sin dependencias, no se envía nada.](docs/demo.svg)

@@ -10,6 +10,7 @@ AI コーディングエージェントが従う 4 つの skill — **design**�
 [![test](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml/badge.svg)](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml)
 [![Node ≥18](https://img.shields.io/badge/node-%E2%89%A518-16181D.svg)](package.json)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-0293DA.svg)](package.json)
+[![Discord](https://img.shields.io/badge/Discord-NextCore%20Community-5865F2?logo=discord&logoColor=white)](https://discord.gg/44kwwBSSae)
 [English](README.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [中文](README.zh.md) · [Português](README.pt.md)
 
 ![Laravel のビューに slop-check を実行：指摘 9 件、エラー 4 件（トークン外の 16 進カラー、デフォルトの紫グラデーション、transition all、絵文字アイコン、ダミーデータ、break-all）。token-audit：テキストと背景の 2 組がコントラスト 4.5:1 未満。依存ゼロ、どこにも送信しません。](docs/demo.svg)

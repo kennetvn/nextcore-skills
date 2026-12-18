@@ -10,6 +10,7 @@ AI 编程智能体可以遵循的四个 skill —— **design**、**dev**、**wo
 [![test](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml/badge.svg)](https://github.com/kennetvn/nextcore-skills/actions/workflows/test.yml)
 [![Node ≥18](https://img.shields.io/badge/node-%E2%89%A518-16181D.svg)](package.json)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-0293DA.svg)](package.json)
+[![Discord](https://img.shields.io/badge/Discord-NextCore%20Community-5865F2?logo=discord&logoColor=white)](https://discord.gg/44kwwBSSae)
 [English](README.md) · [Tiếng Việt](README.vi.md) · [Español](README.es.md) · [日本語](README.ja.md) · [Português](README.pt.md)
 
 ![在 Laravel 视图上运行 slop-check：9 项发现，4 个错误（令牌之外的十六进制色、默认紫色渐变、transition all、emoji 图标、占位数据、break-all）；token-audit：两组文字/背景的对比度低于 4.5:1。零依赖，不向任何地方发送数据。](docs/demo.svg)
