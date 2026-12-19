@@ -1,0 +1,45 @@
+/* tokens.example.css — copy to your project as tokens.css, rename the palette, keep the shape.
+   The ONLY file where a colour is written as hex. Pass it to the gate: design-contract-lint src --tokens src/styles/tokens.css
+   Put the measured contrast next to each text/background pair; the lint does not measure it. */
+:root {
+  color-scheme: light;
+
+  /* surfaces and text — contrast measured with token-audit / your tool, write the ratio here */
+  --ds-bg: #FFF8EC;            /* page */
+  --ds-bg-2: #FFEFD3;          /* recessed block */
+  --ds-surface: #FFFFFF;       /* cards, inputs */
+  --ds-ink: #2B2340;           /* body text on bg: 14.0:1 */
+  --ds-ink-soft: #5B5273;      /* secondary text on bg: 6.9:1 */
+  --ds-on-ink: #FFF8EC;        /* text on an ink background */
+
+  /* accents — one job each; write which text colour goes on top */
+  --ds-accent: #FFC83D;        /* primary action; text on it: ink */
+  --ds-accent-deep: #E0A21A;   /* underside of the primary button */
+  --ds-link: #5B3FD6;          /* links and selected state; white text on it: 6.7:1 */
+  --ds-ok: #7BC67E;            /* good state; text on it: ink */
+
+  /* shape */
+  --ds-r-card: 24px; --ds-r-photo: 14px; --ds-r-pill: 999px;
+  --ds-space-1: 4px; --ds-space-2: 8px; --ds-space-3: 12px; --ds-space-4: 16px; --ds-space-5: 24px; --ds-space-6: 32px;
+
+  /* depth: two kinds are plenty */
+  --ds-shadow-flat: 0 6px 0 color-mix(in srgb, var(--ds-ink) 6%, transparent);
+  --ds-shadow-lift: 0 10px 0 color-mix(in srgb, var(--ds-ink) 6%, transparent), 0 18px 30px color-mix(in srgb, var(--ds-ink) 14%, transparent);
+
+  /* motion: the budget lives here, components only reference it */
+  --ds-ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ds-ease-out: ease-out;
+  --ds-dur-hover: 220ms; --ds-dur-spring: 380ms; --ds-dur-enter: 480ms;
+
+  /* type */
+  --ds-font-display: system-ui, sans-serif;
+  --ds-font-body: system-ui, sans-serif;
+}
+
+/* a dark theme is a second set of VALUES for the same names, never new names */
+[data-theme="dark"] {
+  --ds-bg: #1B1530;
+  --ds-surface: #2A2342;
+  --ds-ink: #FFF8EC;
+  --ds-ink-soft: #CFC6E8;
+}

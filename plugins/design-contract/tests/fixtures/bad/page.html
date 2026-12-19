@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bad page — one of every violation</title>
+<link rel="stylesheet" href="../good/tokens.css">
+<style>
+:root { --ds-sun: #00FF00; }                                              /* token-redeclared */
+.acme-card { background: #FF8A3D; color: var(--ds-ink); }                  /* hex-outside-token */
+.acme-card { padding: 12px; }                                              /* class-redeclared */
+.acme-card__title { color: var(--ds-missing); }                            /* undefined-var */
+.acme-btn { background: var(--ds-sun) !important; }                        /* important */
+.acme-menu a { transition: all 300ms ease; }                               /* transition-all */
+.acme-panel { transition: width 300ms ease; }                              /* motion-layout */
+.acme-chip { transition: background-color 200ms ease; }                    /* motion-paint (warn) */
+.acme-shadow { box-shadow: 0 2px 8px rgba(0, 0, 0, .3); }                  /* raw-color-fn (warn) */
+.acme-spinner { animation: acme-spin 1s linear infinite; }                 /* loop-infinite */
+.BadName { color: var(--ds-ink); }                                         /* class-name (warn in html) */
+@keyframes acme-spin { to { transform: rotate(360deg); } }
+@keyframes acme-grow { from { height: 0; } to { height: 100px; } }         /* motion-layout in a keyframe */
+</style>
+</head>
+<body>
+<svg width="24" height="24"><circle cx="12" cy="12" r="10" fill="#7C5CFF"/></svg>
+<script>const COLORS = ['#FFC83D', '#9AD7F5'];</script>
+</body>
+</html>

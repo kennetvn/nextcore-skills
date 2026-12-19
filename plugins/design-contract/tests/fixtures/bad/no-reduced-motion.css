@@ -1,0 +1,2 @@
+.acme-fade { transition: opacity 200ms ease; }
+.acme-fade--on { opacity: 1; }

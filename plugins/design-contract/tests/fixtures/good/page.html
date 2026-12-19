@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Good page — passes the contract</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* a hex inside a comment is not a colour: #FF0000 */
+.acme-page { margin: 0; background: var(--ds-bg); color: var(--ds-ink); }
+.acme-card { background: var(--ds-surface); border-radius: var(--ds-r-card); padding: var(--ds-space-4);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--ds-ink) 8%, transparent);
+  transition: transform var(--ds-dur-spring) var(--ds-ease-spring), opacity var(--ds-dur-hover) ease-out; }
+.acme-card:hover { transform: translateY(-4px) rotate(-1deg); }
+.acme-card__title { font: 800 20px/1.1 system-ui; margin: 0 0 var(--ds-space-2); }
+.acme-card__title--big { font-size: 26px; }
+.acme-card__mark { fill: url(#bed); }   /* #bed is a url fragment, not a colour */
+.acme-btn { --c: var(--ds-sun); --ct: var(--ds-ink); background: var(--c); color: var(--ct); border: 0; min-height: 44px; border-radius: var(--ds-r-pill); }
+.acme-btn--berry { --c: var(--ds-berry-deep); --ct: var(--ds-surface); }
+.acme-enter { animation: acme-enter var(--ds-dur-enter) var(--ds-ease-spring) both; }
+.acme-flower { display: inline-block; }
+.acme-flower:hover { animation: acme-spin 700ms linear infinite; }   /* a loop is fine on :hover */
+.acme-pulse { animation: acme-pulse 1600ms ease-in-out infinite; }  /* paused off-screen by the script below */
+.is-open .acme-card { opacity: 1; }
+@keyframes acme-enter { from { opacity: 0; transform: translateY(24px) scale(.94); } }
+@keyframes acme-spin { to { transform: rotate(360deg); } }
+@keyframes acme-pulse { 50% { transform: scale(1.06); opacity: .8; } }
+@media (max-width: 700px) { .acme-card { padding: var(--ds-space-2); } }   /* a responsive override is not a second address */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body class="acme-page">
+<svg width="0" height="0" aria-hidden="true"><defs><linearGradient id="bed"><stop offset="0" stop-color="var(--ds-sun)"/><stop offset="1" stop-color="currentColor"/></linearGradient></defs></svg>
+<article class="acme-card acme-enter is-open" style="--tilt: -1deg; margin-inline: auto">
+  <h1 class="acme-card__title acme-card__title--big">Good</h1>
+  <svg class="acme-card__mark" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="var(--ds-sun)" stroke="currentColor"/></svg>
+  <span class="acme-flower">*</span> <span class="acme-pulse">live</span>
+  <button class="acme-btn acme-btn--berry">Book</button>
+</article>
+<script>
+  // pause the loop while off-screen
+  const pulse = document.querySelector('.acme-pulse');
+  new IntersectionObserver(([e]) => { pulse.style.animationPlayState = e.isIntersecting ? 'running' : 'paused'; }).observe(pulse);
+  document.documentElement.style.setProperty('--ds-tilt', 'var(--tilt)');
+</script>
+</body>
+</html>

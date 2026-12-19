@@ -1,0 +1,21 @@
+{
+  "name": "design-contract",
+  "displayName": "Design Contract",
+  "version": "1.0.0",
+  "description": "A design contract an agent can be held to: token-only colour, {scope}-{block}__{element}--{modifier} names, one class one address, no hex / !important / transition: all, and a motion budget (transform and opacity, stop when idle, reduced motion) — with design-contract-lint, a zero-dependency gate for HTML and CSS.",
+  "author": {
+    "name": "kennetvn",
+    "url": "https://github.com/kennetvn"
+  },
+  "homepage": "https://github.com/kennetvn/nextcore-skills#readme",
+  "repository": "https://github.com/kennetvn/nextcore-skills",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "keywords": [
+    "design-tokens",
+    "css",
+    "bem",
+    "motion",
+    "lint",
+    "prefers-reduced-motion"
+  ]
+}

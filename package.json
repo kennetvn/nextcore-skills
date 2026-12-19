@@ -2,7 +2,7 @@
   "name": "nextcore-skills",
   "version": "1.18.2",
   "private": true,
-  "description": "Skills from a real product: nextcore-design (UI), nextcore-dev (frontend <-> backend contract), nextcore-workflow (running AI agents), deploy-integration (follow any project's deploy path). nextcore-starter: one command that sets a repo up for AI agents on GitHub (core rules, workflows, commands, git hooks). Zero-dependency tools: slop-check, token-audit, design-card, design-review, doc-drift, github-bootstrap, issue-claim, commit-trail, deploy-profile-check.",
+  "description": "Skills from a real product: nextcore-design (UI), nextcore-dev (frontend <-> backend contract), nextcore-workflow (running AI agents), deploy-integration (follow any project's deploy path). nextcore-starter: one command that sets a repo up for AI agents on GitHub (core rules, workflows, commands, git hooks). Zero-dependency tools: slop-check, token-audit, design-card, design-review, doc-drift, github-bootstrap, issue-claim, commit-trail, deploy-profile-check, design-contract-lint.",
   "type": "module",
   "license": "PolyForm-Noncommercial-1.0.0",
   "repository": {
@@ -26,10 +26,11 @@
     "nextcore-install": "cli/nextcore-install.mjs",
     "nextcore": "cli/nextcore.mjs",
     "deploy-profile-check": "plugins/deploy-integration/skills/deploy-integration/scripts/deploy-profile-check.mjs",
-    "nextcore-starter": "cli/nextcore-starter.mjs"
+    "nextcore-starter": "cli/nextcore-starter.mjs",
+    "design-contract-lint": "plugins/design-contract/skills/design-contract/scripts/design-contract-lint.mjs"
   },
   "scripts": {
-    "test": "node --test cli/tests/hub.test.mjs cli/tests/telemetry.test.mjs cli/tests/routing.test.mjs plugins/nextcore-design/tests/tools.test.mjs plugins/nextcore-design/tests/systems.test.mjs plugins/nextcore-workflow/tests/workflow-tools.test.mjs plugins/nextcore-workflow/tests/workflow-github.test.mjs plugins/nextcore-workflow/tests/workflow-hosts.test.mjs plugins/nextcore-workflow/tests/workflow-commit-trail.test.mjs plugins/nextcore-starter/tests/starter.test.mjs plugins/deploy-integration/tests/deploy-profile.test.mjs",
+    "test": "node --test cli/tests/hub.test.mjs cli/tests/telemetry.test.mjs cli/tests/routing.test.mjs plugins/nextcore-design/tests/tools.test.mjs plugins/nextcore-design/tests/systems.test.mjs plugins/nextcore-workflow/tests/workflow-tools.test.mjs plugins/nextcore-workflow/tests/workflow-github.test.mjs plugins/nextcore-workflow/tests/workflow-hosts.test.mjs plugins/nextcore-workflow/tests/workflow-commit-trail.test.mjs plugins/nextcore-starter/tests/starter.test.mjs plugins/deploy-integration/tests/deploy-profile.test.mjs plugins/design-contract/tests/lint.test.mjs",
     "cases": "node scripts/cases-index.mjs"
   },
   "keywords": [

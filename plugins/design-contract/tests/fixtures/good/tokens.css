@@ -1,0 +1,19 @@
+/* Token file: the only place a colour is written as hex. Everything else says var(--ds-*). */
+:root {
+  color-scheme: light;
+  --ds-bg: #FFF8EC;
+  --ds-surface: #FFFFFF;
+  --ds-ink: #2B2340;
+  --ds-ink-soft: #5B5273;
+  --ds-sun: #FFC83D;
+  --ds-sun-deep: #E0A21A;
+  --ds-berry-deep: #5B3FD6;
+  --ds-r-card: 24px; --ds-r-pill: 999px;
+  --ds-space-2: 8px; --ds-space-4: 16px; --ds-space-5: 24px;
+  --ds-ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ds-dur-hover: 220ms; --ds-dur-spring: 380ms; --ds-dur-enter: 480ms;
+}
+[data-theme="dark"] {
+  --ds-bg: #1B1530;
+  --ds-ink: #FFF8EC;
+}

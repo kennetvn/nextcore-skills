@@ -4,10 +4,11 @@
     "plugins/nextcore-design/skills/nextcore-design/SKILL.md",
     "plugins/nextcore-dev/skills/nextcore-dev/SKILL.md",
     "plugins/nextcore-workflow/skills/nextcore-workflow/SKILL.md",
-    "plugins/deploy-integration/skills/deploy-integration/SKILL.md"
+    "plugins/deploy-integration/skills/deploy-integration/SKILL.md",
+    "plugins/design-contract/skills/design-contract/SKILL.md"
   ],
   "descriptionsBefore": 2357,
-  "descriptionsBudget": 2400,
+  "descriptionsBudget": 2768,
   "routes": [
     {
       "id": "new-screen",
@@ -161,6 +162,16 @@
       ],
       "budget": 9200,
       "before": 8738
+    },
+    {
+      "id": "design-contract",
+      "task": "gate a UI against the design contract (tokens, names, motion)",
+      "files": [
+        "plugins/design-contract/skills/design-contract/SKILL.md",
+        "plugins/design-contract/skills/design-contract/references/rules.md"
+      ],
+      "budget": 13656,
+      "before": 0
     }
   ]
 }

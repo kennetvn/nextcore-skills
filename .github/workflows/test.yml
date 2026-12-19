@@ -31,6 +31,7 @@ jobs:
       - run: node ${{ env.S }}/token-audit.mjs ${{ env.F }}/tokens/good.css --src ${{ env.F }}/tokens/good-src
       - run: node ${{ env.S }}/design-card.mjs ${{ env.F }}/drawings/good --tokens ${{ env.F }}/tokens/good.css --fonts "Inter,Fraunces" --app ${{ env.F }}/app --strict
       - run: node ${{ env.S }}/design-review.mjs ${{ env.F }}/drawings --out review.html
+      - run: node plugins/design-contract/skills/design-contract/scripts/design-contract-lint.mjs plugins/design-contract/tests/fixtures/good --tokens plugins/design-contract/tests/fixtures/good/tokens.css --scope acme --strict
       - name: design-review screenshot (Chrome is preinstalled on Linux runners)
         if: runner.os == 'Linux' && matrix.node == 20
         run: node ${{ env.S }}/design-review.mjs ${{ env.F }}/drawings --out review.html --shot review.png && test -s review.png

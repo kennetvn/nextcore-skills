@@ -44,7 +44,7 @@ const short = (f) => f.replace(/^plugins\/([^/]+)\/skills\/\1\//, '$1/').replace
 const rows = [];
 const dTotal = SKILLS.reduce((s, f) => s + descBytes(f), 0);
 if (dTotal > map.descriptionsBudget) problems.push(`descriptions: ${dTotal} bytes always loaded, budget ${map.descriptionsBudget} — shorten a description, or raise descriptionsBudget in docs/load-map.json and say why in the PR`);
-rows.push({ task: 'always loaded: the 4 skill descriptions', files: SKILLS.map(short).map((f) => f.replace(/\/SKILL\.md$/, '')), bytes: dTotal, before: map.descriptionsBefore });
+rows.push({ task: `always loaded: the ${SKILLS.length} skill descriptions`, files: SKILLS.map(short).map((f) => f.replace(/\/SKILL\.md$/, '')), bytes: dTotal, before: map.descriptionsBefore });
 for (const r of map.routes) {
   const bytes = r.files.reduce((s, f) => s + size(f), 0);
   if (bytes > r.budget) problems.push(`route "${r.id}": ${bytes} bytes, budget ${r.budget} (${r.files.map((f) => `${short(f)} ${size(f)}`).join(' + ')}) — move detail behind a "read when" line in references/, or raise the budget in docs/load-map.json and say why in the PR`);

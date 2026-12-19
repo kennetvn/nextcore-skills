@@ -25,6 +25,11 @@
       "name": "deploy-integration",
       "source": "./plugins/deploy-integration",
       "description": "Learn and follow any project's deploy path instead of inventing one: a deploy profile per repo, three roads (existing pipeline, a reachable server, a new server from address + root + password), and deploy-profile-check that keeps the profile true to the workflow."
+    },
+    {
+      "name": "design-contract",
+      "source": "./plugins/design-contract",
+      "description": "A design contract an agent can be held to: token-only colour, {scope}-{block}__{element}--{modifier} names, one class one address, no hex / !important / transition: all, a motion budget — and design-contract-lint, a zero-dependency gate for HTML and CSS."
     }
   ]
 }

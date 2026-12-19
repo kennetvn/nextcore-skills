@@ -23,6 +23,7 @@ vận hành.
 | **[nextcore-dev](plugins/nextcore-dev/skills/nextcore-dev/SKILL.md)** | backend, full-stack | danh sách trường của bản vẽ thành hợp đồng API; auth trên mọi route, có đếm; tiền dùng số thập phân; sửa dữ liệu an toàn; một hệ job |
 | **[nextcore-workflow](plugins/nextcore-workflow/skills/nextcore-workflow/SKILL.md)** | người vận hành agent | chẩn đoán trước lần vá thứ ba, bằng chứng trước khi báo "xong", nhiều agent không giẫm nhau, dấu vết issue và commit trên GitHub |
 | **[deploy-integration](plugins/deploy-integration/skills/deploy-integration/SKILL.md)** | agent được bảo deploy | học đường deploy của chính dự án vào một `deploy-profile.json` và kiểm nó không bao giờ lệch workflow |
+| **[design-contract](plugins/design-contract/skills/design-contract/SKILL.md)** | ai muốn giữ một diện mạo nhất quán qua các màn | diện mạo thành luật script kiểm được: màu chỉ qua token, tên class `{scope}-{block}__{element}--{modifier}`, một class một địa chỉ, cấm hex / `!important` / `transition: all`, ngân sách chuyển động; `design-contract-lint` chặn HTML và CSS |
 | **`nextcore-starter`** | repo mới trên GitHub | quy tắc lõi, lệnh slash và git hook chặn commit thiếu nguyên nhân và số đo |
 | **11 cổng kiểm** | CI, pre-commit, thử một phút | `slop-check` · `token-audit` · `design-card` · `design-review` · `spec-check` · `doc-drift` · `third-patch` · `github-bootstrap` · `issue-claim` · `commit-trail` · `deploy-profile-check` |
 
@@ -33,7 +34,7 @@ Chi tiết từng skill: [docs/skills.vi.md](docs/skills.vi.md). Mọi cổng ki
 ```bash
 # Claude Code — thêm chợ plugin, rồi skill bạn muốn
 /plugin marketplace add kennetvn/nextcore-skills
-/plugin install nextcore-design@nextcore      # thêm: nextcore-dev, nextcore-workflow, deploy-integration
+/plugin install nextcore-design@nextcore      # thêm: nextcore-dev, nextcore-workflow, deploy-integration, design-contract
 
 # Agent bất kỳ: đo dự án (chỉ đọc), rồi chỉ cài thứ hợp
 npx -y -p github:kennetvn/nextcore-skills nextcore measure

@@ -1,8 +1,8 @@
-# The four skills
+# The five skills
 
 [← README](../README.md) · [Tiếng Việt](skills.vi.md)
 
-## The four skills
+## The five skills
 
 ![How the skills fit together: size → discover → spec + draw → critique → contract → build 1:1 → audit → validate; incidents become cases, rules and checks.](pipeline.svg)
 
@@ -32,3 +32,10 @@ deploy. It learns the project's own path before acting: one `deploy-profile.json
 steps, verify, rollback, what not to touch), three roads — an existing pipeline read without rewriting it, a server the
 agent can already reach, a new server from an address + root + password with the lock-out-safe order — and
 `deploy-profile-check`, which fails when the profile and the workflow drift apart or when a secret value sneaks in.
+
+**[design-contract](../plugins/design-contract/skills/design-contract/SKILL.md)** — for any project that has (or needs)
+a written look. The look becomes five rules a script can check: colour only through tokens (hex lives in one file), class names
+`{scope}-{block}__{element}--{modifier}`, one class one address, no `!important` / `transition: all`, and a motion budget
+(transform and opacity only, loops stop when idle, a `prefers-reduced-motion` block). `design-contract-lint` reads HTML and
+CSS, prints `file:line  rule  message`, exits 1 on an error; prototypes may keep warnings, app code runs it with `--strict`.
+It does not pick colours or measure contrast — that stays with `nextcore-design`.
