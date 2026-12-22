@@ -170,6 +170,7 @@ verify, continue; never "please check your browser". Drop-in scripts: `reference
 | `git add -A` on a shared tree | Explicit paths; read the diff of shared files |
 | New branch per agent | One trunk, worktrees on the same branch |
 | Deploy from a laptop | CI from trunk, serialized |
+| Ask for a login / OTP on a web whose database or server you administer | Create a marked test account, sign the session yourself, lock it after measuring (`references/autonomy-and-issues.md`) |
 | Ask the human to choose between options | Execute plan A, record the assumption on the issue |
 | Questions in random comments | One inbox issue |
 | Decisions in a local plan file | Issue comment, same session |

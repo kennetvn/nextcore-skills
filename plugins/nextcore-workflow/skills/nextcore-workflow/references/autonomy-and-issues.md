@@ -16,14 +16,31 @@ Record the assumption you made on the issue, in one line, so it can be overturne
 
 ## Stop only for the physical world
 
-1. **OTP / MFA / personal secrets** — a QR scan with a personal phone, a bank code, a cloud
-   console login.
+1. **OTP / MFA / personal secrets of an EXTERNAL service** — a QR scan with a personal phone, a bank code, a cloud
+   console login. Never for a web or app inside the repo you are debugging (see below).
 2. **Real money** — paying for a domain, topping up hosting, a real bank transfer.
 3. **Pure business decisions** — listed prices, commission rates.
 
 Not on the list, so not a reason to stop: "should this feature be on by default?" Make it a setting,
 default it to the safe value, ship. "Wait for the human to make a test payment?" Verify each step
 with production data instead (webhook received, order matched, ledger row written), then close.
+
+## Never ask for a login on your own web
+
+If the web or app under test lives in the repo and you can administer its database or server, **do not ask for a
+username, password, OTP or "please sign in" — and do not park the task waiting for a person to sign in.** Make the
+test yourself:
+
+1. Create a test account directly in the database, with a visible marker (e.g. an `e2e-` prefix or a flag column).
+2. Sign the session or API key yourself, on the server; the signing key never leaves the server and never goes in a log.
+3. Grant the account the feature or role you need to measure.
+4. Measure. Then lock the test account (an admin test account especially).
+
+Guard rails: only accounts you created and marked; never touch a customer's account; no fake PAID invoices or other
+records that could be mistaken for real money; no password or OTP written to an issue or commit.
+Only a third-party service (social network, bank, external OAuth, captcha, a real person's phone) needs a human.
+Measured: a "needs a person" parking lot kept filling with "login required" tasks on products whose database the agent
+administered; each one was a task that could have been closed in minutes with a marked test account.
 
 ## One inbox
 
