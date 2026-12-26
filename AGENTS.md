@@ -135,10 +135,10 @@ before the SKILL.md split (#48). A route that grows past its budget fails the te
 | Task | Opens, in order | Bytes now | Before | ≈ tokens now |
 |---|---|---|---|---|
 | always loaded: the 6 skill descriptions | `nextcore-design` → `nextcore-dev` → `nextcore-workflow` → `deploy-integration` → `design-contract` → `product-film` | 2.8 KB | 2.3 KB (+23%) | ~700 |
-| new screen or redesign (MEDIUM+) | `nextcore-design/SKILL.md` → `nextcore-design/references/product-discovery.md` → `nextcore-design/templates/spec.md` → `nextcore-design/references/states-and-devices.md` | 24.2 KB | 26.0 KB (−7%) | ~6200 |
-| change to a screen that already exists | `nextcore-design/SKILL.md` → `nextcore-design/references/baseline-and-delta.md` | 23.0 KB | 24.6 KB (−7%) | ~5900 |
-| small UI change | `nextcore-design/SKILL.md` | 15.6 KB | 18.7 KB (−16%) | ~4000 |
-| audit or measure UI (blurry images, flash, contrast) | `nextcore-design/SKILL.md` → `nextcore-design/references/measurement-traps.md` | 23.7 KB | 26.7 KB (−11%) | ~6100 |
+| new screen or redesign (MEDIUM+) | `nextcore-design/SKILL.md` → `nextcore-design/references/product-discovery.md` → `nextcore-design/templates/spec.md` → `nextcore-design/references/states-and-devices.md` | 22.8 KB | 26.0 KB (−13%) | ~5800 |
+| change to a screen that already exists | `nextcore-design/SKILL.md` → `nextcore-design/references/baseline-and-delta.md` | 21.5 KB | 24.6 KB (−12%) | ~5500 |
+| small UI change | `nextcore-design/SKILL.md` | 14.2 KB | 18.7 KB (−24%) | ~3600 |
+| audit or measure UI (blurry images, flash, contrast) | `nextcore-design/SKILL.md` → `nextcore-design/references/measurement-traps.md` | 22.2 KB | 26.7 KB (−17%) | ~5700 |
 | API route, form, mutation | `nextcore-dev/SKILL.md` → `nextcore-dev/references/api-contract.md` | 15.5 KB | 15.4 KB (same) | ~4000 |
 | schema, migration, SQL, cache | `nextcore-dev/SKILL.md` → `nextcore-dev/references/data.md` | 15.5 KB | 15.5 KB (same) | ~4000 |
 | auth and security | `nextcore-dev/SKILL.md` → `nextcore-dev/references/security.md` | 14.5 KB | 14.5 KB (same) | ~3700 |
@@ -151,7 +151,7 @@ before the SKILL.md split (#48). A route that grows past its budget fails the te
 | set up a new server from address + root + password | `deploy-integration/SKILL.md` → `deploy-integration/references/new-vps-bootstrap.md` → `deploy-integration/references/profile-schema.md` | 19.3 KB | 19.2 KB (same) | ~4900 |
 | third-party platform (Zalo) | `cases/zalo/README.md` | 8.5 KB | 8.5 KB (same) | ~2200 |
 | gate a UI against the design contract (tokens, names, motion) | `design-contract/SKILL.md` → `design-contract/references/rules.md` | 12.7 KB | — | ~3300 |
-| product intro film cut to a song | `product-film/SKILL.md` → `product-film/references/storyboard.md` → `product-film/references/motion.md` | 13.7 KB | — | ~3500 |
+| product intro film cut to a song | `product-film/SKILL.md` → `product-film/references/storyboard.md` → `product-film/references/motion.md` | 13.8 KB | — | ~3500 |
 <!-- load-map:end -->
 
 3. Write unknowns as UNKNOWN / ASSUMPTION and keep going. Ask the person once, and only when the answer changes the
