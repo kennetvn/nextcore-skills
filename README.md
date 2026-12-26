@@ -24,6 +24,8 @@ a live booking platform that AI agents built and still run.
 | **[deploy-integration](plugins/deploy-integration/skills/deploy-integration/SKILL.md)** | any agent asked to deploy | learns the project's own deploy path into one `deploy-profile.json` and checks it never drifts from the workflow |
 | **[design-contract](plugins/design-contract/skills/design-contract/SKILL.md)** | anyone who wants a look held steady across screens | the look as rules a script checks: token-only colour, `{scope}-{block}__{element}--{modifier}` names, one class one address, no hex / `!important` / `transition: all`, a motion budget; `design-contract-lint` gates HTML and CSS |
 | **[product-film](plugins/product-film/skills/product-film/SKILL.md)** | anyone launching a product | an intro film cut to any song, made from the real interface: map the beat, extract real components with demo data, compose, render at 60 fps, measure cuts, freezes and loudness |
+
+<p align="center"><a href="https://github.com/kennetvn/nextcore-skills/releases/download/film-demo/nextcore-browser-intro.mp4"><img src="docs/product-film-demo.jpg" width="100%" alt="Made with product-film: the NextCore Browser intro, 72 s. Click to watch."></a><br><sub>Made with product-film: the NextCore Browser intro, 72 s. Click to watch.</sub></p>
 | **`nextcore-starter`** | a new repo on GitHub | core rules, slash commands and git hooks that block a commit without its cause and measurement |
 | **16 tools** | CI, pre-commit, a one-minute try | `slop-check` · `token-audit` · `design-card` · `design-review` · `spec-check` · `doc-drift` · `third-patch` · `github-bootstrap` · `issue-claim` · `commit-trail` · `deploy-profile-check` · `design-contract-lint` · `beat-map` · `ui-extract` · `film-render` · `film-check` |
 

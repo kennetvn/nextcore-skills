@@ -27,6 +27,8 @@ uma plataforma de reservas em produção que agentes de IA construíram e contin
 | **`nextcore-starter`** | um repo novo no GitHub | regras básicas, comandos slash e git hooks que bloqueiam um commit sem causa e sem medição |
 | **11 verificações** | CI, pre-commit, teste de um minuto | `slop-check` · `token-audit` · `design-card` · `design-review` · `spec-check` · `doc-drift` · `third-patch` · `github-bootstrap` · `issue-claim` · `commit-trail` · `deploy-profile-check` |
 
+<p align="center"><a href="https://github.com/kennetvn/nextcore-skills/releases/download/film-demo/nextcore-browser-intro.mp4"><img src="docs/product-film-demo.jpg" width="100%" alt="Feito com product-film: intro do NextCore Browser, 72 s. Clique para assistir."></a><br><sub>Feito com product-film: intro do NextCore Browser, 72 s. Clique para assistir.</sub></p>
+
 Mais sobre cada skill: [docs/skills.md](docs/skills.md). Cada verificação, suas opções e uma saída de exemplo: [docs/tools.md](docs/tools.md).
 
 ## Instale com um comando

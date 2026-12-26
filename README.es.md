@@ -27,6 +27,8 @@ proyecto en un minuto: Next.js, Laravel, PHP plano, Django, Rails, Vue, cualquie
 | **`nextcore-starter`** | un repo nuevo en GitHub | reglas base, comandos slash y git hooks que bloquean un commit sin su causa y su medición |
 | **11 comprobaciones** | CI, pre-commit, prueba de un minuto | `slop-check` · `token-audit` · `design-card` · `design-review` · `spec-check` · `doc-drift` · `third-patch` · `github-bootstrap` · `issue-claim` · `commit-trail` · `deploy-profile-check` |
 
+<p align="center"><a href="https://github.com/kennetvn/nextcore-skills/releases/download/film-demo/nextcore-browser-intro.mp4"><img src="docs/product-film-demo.jpg" width="100%" alt="Hecho con product-film: intro de NextCore Browser, 72 s. Haz clic para verlo."></a><br><sub>Hecho con product-film: intro de NextCore Browser, 72 s. Haz clic para verlo.</sub></p>
+
 Más sobre cada skill: [docs/skills.md](docs/skills.md). Cada comprobación, sus opciones y una salida de ejemplo: [docs/tools.md](docs/tools.md).
 
 ## Instalar con un comando

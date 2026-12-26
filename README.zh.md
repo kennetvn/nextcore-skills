@@ -26,6 +26,8 @@ AI 编程智能体可以遵循的四个 skill —— **design**、**dev**、**wo
 | **`nextcore-starter`** | GitHub 上的新仓库 | 核心规则、斜杠命令和 git hook，没有原因和度量的 commit 会被拦下 |
 | **11 个检查** | CI、pre-commit、一分钟试用 | `slop-check` · `token-audit` · `design-card` · `design-review` · `spec-check` · `doc-drift` · `third-patch` · `github-bootstrap` · `issue-claim` · `commit-trail` · `deploy-profile-check` |
 
+<p align="center"><a href="https://github.com/kennetvn/nextcore-skills/releases/download/film-demo/nextcore-browser-intro.mp4"><img src="docs/product-film-demo.jpg" width="100%" alt="用 product-film 制作：NextCore Browser 介绍片，72 秒。点击观看。"></a><br><sub>用 product-film 制作：NextCore Browser 介绍片，72 秒。点击观看。</sub></p>
+
 每个 skill 的详情：[docs/skills.md](docs/skills.md)。每个检查、选项和示例输出：[docs/tools.md](docs/tools.md)。
 
 ## 一条命令安装

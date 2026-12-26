@@ -26,6 +26,8 @@ AI コーディングエージェントが従う 4 つの skill — **design**�
 | **`nextcore-starter`** | GitHub の新規リポジトリ | 基本ルール、スラッシュコマンド、原因と計測のない commit を止める git hook |
 | **11 個のチェック** | CI、pre-commit、1 分のお試し | `slop-check` · `token-audit` · `design-card` · `design-review` · `spec-check` · `doc-drift` · `third-patch` · `github-bootstrap` · `issue-claim` · `commit-trail` · `deploy-profile-check` |
 
+<p align="center"><a href="https://github.com/kennetvn/nextcore-skills/releases/download/film-demo/nextcore-browser-intro.mp4"><img src="docs/product-film-demo.jpg" width="100%" alt="product-film で制作：NextCore Browser 紹介映像（72 秒）。クリックで再生。"></a><br><sub>product-film で制作：NextCore Browser 紹介映像（72 秒）。クリックで再生。</sub></p>
+
 各 skill の詳細：[docs/skills.md](docs/skills.md)。全チェックのオプションと出力例：[docs/tools.md](docs/tools.md)。
 
 ## 1 コマンドでインストール
