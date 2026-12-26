@@ -11,7 +11,7 @@
 //           copilot   a marked block in .github/copilot-instructions.md + .nextcore/<skill>/
 //           windsurf  .windsurf/rules/<skill>.md             + .nextcore/<skill>/
 //           generic   .nextcore/<skill>/ only — point your agent's rules file at .nextcore/<skill>/SKILL.md
-// --skills  comma list of design · dev · workflow · deploy · contract · film (default: design,dev,workflow; `nextcore-design`,
+// --skills  comma list of design · dev · workflow · deploy · contract · film · filing (default: design,dev,workflow; `nextcore-design`,
 //           `deploy-integration`, `design-contract`, `product-film`, `vn-ecommerce-filing` etc. also accepted)
 // --dir     project root (default: current directory)
 // --dry-run print what would be written, write nothing
