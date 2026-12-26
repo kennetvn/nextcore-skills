@@ -24,7 +24,7 @@ Needs Node ≥ 18, Chrome (or `CHROME_PATH`) and ffmpeg. No packages. `S` below 
 
 Nobody to ask (an unattended run)? Build the whole film, open the hand-over with "style approved by nobody", publish nothing.
 
-Do step 4 before step 5 every time. A style nobody has approved, finished to the last frame, is the most expensive mistake here.
+Always do step 4 before step 5: a style nobody approved, finished to the last frame, is the costliest mistake here.
 
 ```bash
 cp -r <skill>/template my-film && cp song.mp3 my-film/ && cd my-film
@@ -37,7 +37,7 @@ node S/film-render.mjs film . film.mp4            # 60 fps with motion blur
 node S/film-check.mjs film.mp4          # judges the cuts listed in film.mp4.cuts.json
 ```
 
-Live preview with sound: serve the folder and open `film.html?play`, then click. One frozen moment: `film.html?t=23.5`.
+Live preview with sound: serve the folder, open `film.html?play`, click. One still: `film.html?t=23.5`.
 
 ## The rules, with their numbers
 
@@ -83,8 +83,7 @@ Live preview with sound: serve the folder and open `film.html?play`, then click.
 
 ## Render less, not faster
 
-A captured frame costs about 50 ms on a GPU and the JPEG quality does not change that; the time goes into how many frames
-are captured. Cut that number:
+A frame costs about 50 ms to capture on a GPU, whatever the JPEG quality. Capture fewer:
 
 1. `still` / `sheet` to check a scene, `film --draft --from --to` to check its motion.
 2. The final `film` keeps 2 s parts in `<out.mp4>.parts`; after an edit only the parts that look different are rendered.

@@ -151,7 +151,7 @@ before the SKILL.md split (#48). A route that grows past its budget fails the te
 | set up a new server from address + root + password | `deploy-integration/SKILL.md` → `deploy-integration/references/new-vps-bootstrap.md` → `deploy-integration/references/profile-schema.md` | 19.3 KB | 19.2 KB (same) | ~4900 |
 | third-party platform (Zalo) | `cases/zalo/README.md` | 8.5 KB | 8.5 KB (same) | ~2200 |
 | gate a UI against the design contract (tokens, names, motion) | `design-contract/SKILL.md` → `design-contract/references/rules.md` | 12.7 KB | — | ~3300 |
-| product intro film cut to a song | `product-film/SKILL.md` → `product-film/references/storyboard.md` → `product-film/references/motion.md` | 13.8 KB | — | ~3500 |
+| product intro film cut to a song | `product-film/SKILL.md` → `product-film/references/storyboard.md` → `product-film/references/motion.md` | 14.3 KB | — | ~3600 |
 <!-- load-map:end -->
 
 3. Write unknowns as UNKNOWN / ASSUMPTION and keep going. Ask the person once, and only when the answer changes the
