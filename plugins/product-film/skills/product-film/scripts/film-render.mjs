@@ -11,10 +11,13 @@
 //                --draft       30 fps, no motion blur: about ten times faster, use it until the cut is right
 //                --allow-offbeat   render although the audit found problems
 //
+// Beside the film it writes <out.mp4>.cuts.json: where the scenes change, which film-check judges instead of guessing from
+// the picture (a cut between two dark scenes cannot be seen there, a fast exit looks like one).
+//
 // Needs Chrome (or CHROME_PATH) and ffmpeg. The music file is the one named in scenes.js, looked up in the film folder.
 
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { cpus, freemem, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { cli, launch, serve } from './lib/chrome.mjs';
@@ -41,13 +44,22 @@ async function frames(times, each) { // spread stills over up to 3 browsers
   await Promise.all(Array.from({ length: n }, async () => { const s = await stage(); while (next < times.length) { const i = next++; await each(i, await s.shot(times[i])); } await s.close(); }));
 }
 
+// a render that was killed cannot clean up after itself: the next one removes the work folders of processes that are gone
+function sweep(root) {
+  mkdirSync(root, { recursive: true });
+  for (const name of readdirSync(root)) {
+    const pid = Number(/^film-render-(\d+)-/.exec(name)?.[1]); if (!pid) continue;
+    try { process.kill(pid, 0); } catch (e) { if (e.code === 'ESRCH') rmSync(join(root, name), { recursive: true, force: true, maxRetries: 3 }); }
+  }
+}
+
 async function render() {
   const first = await stage(), F = first.film, problems = await audit(first); await first.close();
   if (problems && !has('--allow-offbeat') && !has('--draft')) throw new Error(`${problems} problem(s) above — fix them, or pass --allow-offbeat`);
   const draft = has('--draft'), fps = Number(opt('--fps', draft ? 30 : 60)), S = Number(opt('--samples', draft ? 1 : 8)), W = Number(opt('--workers', free)), A = Number(opt('--from', F.start)), Z = Number(opt('--to', F.end)), N = Math.round((Z - A) * fps);
   const music = opt('--music', F.music) && resolve(dir, opt('--music', F.music)); if (music && !existsSync(music)) throw new Error(`music not found: ${music} (copy it into the film folder, or pass --music)`);
   // motion blur: 8 distinct sub-frames where things move fast (around every cut, plus `fast` in scenes.js), 4 elsewhere
-  const fast = [...F.cuts.map((c) => [c - .45, c + .75]), ...F.fast], tmp = mkdtempSync(join(process.env.FILM_TMP || tmpdir(), 'film-')), size = Math.max(fps, Math.ceil(N / W / 5)), chunks = Math.ceil(N / size), t0 = Date.now(); let next = 0, done = 0, said = 0;
+  const fast = [...F.cuts.map((c) => [c - .45, c + .75]), ...F.fast], root = process.env.FILM_TMP || tmpdir(), tmp = (sweep(root), mkdtempSync(join(root, `film-render-${process.pid}-`))), size = Math.max(fps, Math.ceil(N / W / 5)), chunks = Math.ceil(N / size), t0 = Date.now(); let next = 0, done = 0, said = 0;
   try {
     await Promise.all(Array.from({ length: Math.min(W, chunks) }, async () => {
       const s = await stage();
@@ -76,6 +88,8 @@ async function render() {
       if (gain - flat > 3) console.log(`  the limiter works ${(gain - flat).toFixed(1)} dB hard to reach ${target} LUFS — listen for flattened kicks, or pass --lufs ${target - 2}`);
       r = ff(['-v', 'error', '-y', ...video, '-i', wav, '-af', chain(gain), ...enc, ...color, '-c:a', 'aac', '-b:a', '256k', '-shortest', out]); if (r.status) throw new Error(r.stderr);
     }
+    const cuts = F.cuts.filter((c) => c > A + .05 && c < Z - .05 && !F.offbeat?.includes(c)).map((c) => Math.round((c - A) * 1000) / 1000);
+    writeFileSync(`${out}.cuts.json`, JSON.stringify({ seconds: N / fps, cuts }));
     console.log(`${out}: ${(N / fps).toFixed(2)} s, ${N} frames at ${fps} fps, ${Math.round((Date.now() - t0) / 1000)} s to render. Now run film-check on it.`);
   } finally { rmSync(tmp, { recursive: true, force: true, maxRetries: 5 }); }
 }

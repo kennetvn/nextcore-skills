@@ -3,6 +3,8 @@
 ## The four passes
 
 1. **`audit`** — machine-readable faults: scene not on a beat, empty stage, text cut off, overlapping, gone too soon. Must be clean.
+   It only sees lines made with `text()`: a part that covers a title, a card half off the stage or a title inside a part
+   passes. Only the sheet and the stills show those.
 2. **`sheet --every .5`** — look at the whole film as one picture. Two neighbours the same ⇒ too slow. An empty cell ⇒ a
    scene that starts too late. Cannot tell what a cell is about ⇒ the scene says nothing.
 3. **`still`** at 2–3 moments per scene, full size: truncated text, wrong names, ghost edges, blurry text, clashing captions.
@@ -32,7 +34,9 @@ that, and show 20–30 s of the new style before building the rest.
 - Whether the song's mood fits, whether a splice cuts a vocal, whether the opening pulls you in. A person listens: name the
   exact seconds (start, splice, ending).
 - Whether a claim is true. Check it in the product on the day you render.
-- `film-check` counts only hard cuts it can see. A dive or a match cut is not a missed cut, and a fast zoom may be listed as one.
+- `film-check` judges the scene changes `film-render` listed in `<film>.cuts.json`: keep that file beside the film. Without
+  it, cuts are guessed from the picture: two dark scenes hide a cut, a fast exit looks like one.
+- A render that is killed leaves its work folder in `FILM_TMP`; the next render removes it.
 
 ## Hand-over
 

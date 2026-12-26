@@ -68,9 +68,9 @@ export const sweep = (v, radius = '16px') => { const q = el('<div class="sweep">
 export const floor = (parent) => parent.append(el('<div class="floor"></div>'))
 // drifting dust; push > 0 streaks it outward (use on arrivals and exits so two scenes share one motion)
 export const dust = (parent, seed = 1, n = 170) => {
-  const c = document.createElement('canvas'), W = STAGE.w, H = STAGE.h; c.width = W; c.height = H; parent.prepend(c); const g = c.getContext('2d')
+  const c = document.createElement('canvas'), W = STAGE.w, H = STAGE.h; c.width = W; c.height = H; parent.prepend(c); const g = c.getContext('2d'), tint = getComputedStyle(parent).getPropertyValue('--film-dust').trim() || '#dfe5f2'
   return (t, push = 0) => {
-    g.clearRect(0, 0, W, H); g.strokeStyle = g.fillStyle = '#dfe5f2'
+    g.clearRect(0, 0, W, H); g.strokeStyle = g.fillStyle = tint
     for (let i = 0; i < n; i++) {
       const z = .35 + rand(i + seed * 91) * 1.1, x = (rand(i * 3 + seed) - .5) * W * 1.2 + t * 9 * z, y = (rand(i * 7 + seed) - .5) * H * 1.3, k = 1 + push * z, j = 1 + Math.max(0, push - .06) * z, r = z * 1.15
       g.globalAlpha = (.16 + .5 * rand(i * 11)) * z; g.beginPath()
@@ -144,7 +144,7 @@ export async function film(cfg, compose) {
       const cuts = SCENES.length, len = end - start
       return { problems: [...bad], scenes: cuts, seconds: +len.toFixed(2), perScene: +(len / cuts).toFixed(2), lines: seen.size }
     }
-    window.FILM = { start, end, music: cfg.music, splice: cfg.splice, cuts: SCENES.map((s) => s.a), fast: cfg.fast || [], stage: STAGE }
+    window.FILM = { start, end, music: cfg.music, splice: cfg.splice, cuts: SCENES.map((s) => s.a), offbeat: SCENES.filter((s) => s.offbeat).map((s) => s.a), fast: cfg.fast || [], stage: STAGE }
     renderAt(Number(url.get('t') ?? start)); window.READY = true
     if (url.has('play')) { // preview with sound: film.html?play, then click
       const a = new Audio(cfg.music || BEATS.music); a.currentTime = start; let from = null

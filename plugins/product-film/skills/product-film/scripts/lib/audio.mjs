@@ -45,7 +45,7 @@ const quantile = (a, q) => { const s = Float32Array.from(a).sort(); return s[Mat
 const r3 = (v) => Math.round(v * 1000) / 1000;
 const db = (v) => 20 * Math.log10(v + 1e-9);
 
-export function analyze(x, { length, beatsPerBar = 4, leadBeats = 4 } = {}) {
+export function analyze(x, { length, drop: wantDrop, beatsPerBar = 4, leadBeats = 4 } = {}) {
   const FPS = SR / HOP, at = (i) => (i * HOP + 220) / SR;
   const low = envelope(lowpass(x, 130)), all = envelope(x), ref = (quantile(low, .95) || 1e-6);
   const on = new Float32Array(low.length);
@@ -97,7 +97,11 @@ export function analyze(x, { length, beatsPerBar = 4, leadBeats = 4 } = {}) {
   // arrivals: bars where the low end comes in at least 6 dB over the bar before and holds for the next one; the first is the drop
   const arrivals = [];
   for (let i = 1; i < bars.length - 1; i++) { if (bars[i].dl < -11 || bars[i + 1].dl < -11 || Math.max(bars[i].dl, bars[i + 1].dl) - bars[i - 1].dl < 6) continue; const k = kicks.find((q) => q[0] >= bars[i].a - .1 && q[0] < bars[i].b && q[1] >= .4); if (k && !(k[0] - arrivals.at(-1) < bar * 2)) arrivals.push(k[0]); }
-  const drop = arrivals[0] ?? kicks.find((k) => k[1] >= .35)?.[0] ?? r3(down);
+  let drop = arrivals[0] ?? kicks.find((k) => k[1] >= .35)?.[0] ?? r3(down);
+  if (wantDrop !== undefined) { // the person picked another entry than the first one
+    const hit = nearestHit({ kicks, beats }, wantDrop); if (!(Math.abs(hit - wantDrop) <= .5)) throw new Error(`no kick or beat near ${wantDrop} s — pick one of the arrivals: ${arrivals.join(', ') || 'none found'}`);
+    drop = hit;
+  }
 
   // breaths: kicks stop for more than 1.6 beats inside the music — the places a caption can stand alone
   const breaths = []; for (let i = 1; i < kicks.length; i++) { const g = kicks[i][0] - kicks[i - 1][0]; if (g > beat * 1.6) breaths.push({ from: kicks[i - 1][0], to: kicks[i][0], beats: Math.round((g / beat) * 10) / 10 }); }

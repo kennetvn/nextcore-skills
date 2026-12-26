@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // beat-map — read any music file and write the times a film can cut on. Needs ffmpeg on PATH to decode; nothing else.
 //
-//   beat-map <music.mp3> [--out beats.json] [--length 60] [--lead 4] [--bar 4] [--json]
+//   beat-map <music.mp3> [--out beats.json] [--length 60] [--lead 4] [--bar 4] [--drop seconds] [--json]
 //   beat-map demo.wav --demo 120        write a plain 30 s test track at 120 BPM, then map it (no music at hand yet)
 //
 // --out     where to write the map (default: beats.json next to where you run it)
 // --length  target film length in seconds; adds `splices`: where to jump to a real ending without breaking the pulse
 // --lead    beats kept before the drop (default 4) — `start` is drop minus this many beats
 // --bar     beats per bar (default 4)
+// --drop    the entry the film is built on, in seconds (default: the first arrival); it snaps to the kick or beat there
 // --json    print the whole map instead of the summary
 //
 // The map: bpm, beat, beats [every tracked beat], gridFit (share of strong kicks on them), downbeat, drop, arrivals, start, kicks [[seconds, strength 0-1]], sections (quiet / groove / full),
@@ -22,7 +23,7 @@ import { analyze, decode, demoTrack, toWav } from './lib/audio.mjs';
 const { opt, has, rest } = cli(import.meta.url, readFileSync);
 try {
   const file = rest[0], demo = opt('--demo') && demoTrack(Number(opt('--demo'))).samples; if (demo) writeFileSync(file, toWav(demo));
-  const m = { music: basename(file), ...analyze(demo || decode(file), { length: Number(opt('--length', 0)) || undefined, leadBeats: Number(opt('--lead', 4)), beatsPerBar: Number(opt('--bar', 4)) }) }, out = opt('--out', 'beats.json');
+  const m = { music: basename(file), ...analyze(demo || decode(file), { length: Number(opt('--length', 0)) || undefined, leadBeats: Number(opt('--lead', 4)), beatsPerBar: Number(opt('--bar', 4)), drop: opt('--drop') === undefined ? undefined : Number(opt('--drop')) }) }, out = opt('--out', 'beats.json');
   writeFileSync(out, JSON.stringify(m));
   if (has('--json')) console.log(JSON.stringify(m, null, 1));
   else {

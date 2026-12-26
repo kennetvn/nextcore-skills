@@ -4,6 +4,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 
 ## [Unreleased]
 
+### Fixed
+- **product-film, after the first film made by someone who did not write it.** `ui-extract`: pictures served by an image proxy
+  (`/_next/image?url=…webp&w=640`) became the server's error text; `border-style: solid` without its width drew 3px boxes;
+  `<br>` was lost and two-line titles were forced onto one; closed `<details>` content, every option of a `select` and every
+  hidden sprite symbol (in black) were drawn. `film-check`: a fade counted as flashing, cuts between dark scenes were not
+  seen and fast exits were counted as off-beat cuts; `film-render` now writes `<film>.cuts.json` and the check judges that.
+  New: `ui-extract --parts` / `--before-file`, `beat-map --drop`, the `--film-dust` token.
+
 ### Added
 - **product-film: a new skill and four tools.** A product intro film cut to any song, made from the product's real interface. `beat-map` (tempo, tracked beats, kicks, drop, breaths, endings, splices), `ui-extract` (real components with computed styles and demo data, a list of what looks private), `film-render` (audit, stills, contact sheet, 60 fps film with motion blur and music) and `film-check` (cuts against the beat, freezes, loudness, flashes), plus a working template and five references. Measured on a 72 s film: 26 of 26 visible cuts within 80 ms of the beat; on five songs from 80 to 149 BPM, 69–91 % of strong kicks sit on the tracked beats. Installed on request: `--skills film`.
 - **nextcore-workflow: never ask for a login on your own web.** New section in `references/autonomy-and-issues.md` and one anti-pattern row in SKILL.md: a web or app in the repo whose database or server you administer gets a marked test account, a self-signed session and a self-granted feature to measure — no username, password or OTP requests, no parking the task for a person. Only third-party services need a human. Guard rails: marked accounts only, no customer accounts, no fake paid records, signing keys stay on the server, lock the test account after measuring.

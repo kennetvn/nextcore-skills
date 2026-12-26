@@ -8,7 +8,11 @@ node S/ui-extract.mjs https://app.example/orders --select ".order-card" --out pa
 node S/ui-extract.mjs prototype.html --select ".row" --all --out parts/rows.html        # part('rows', { i: 2 })
 node S/ui-extract.mjs https://app.example --select ".sheet" --viewport 390x844 --before "document.querySelector('.menu').click()" --out parts/sheet.html
 node S/ui-extract.mjs https://app.example --shot shots/home.jpg --replace demo.json     # whole screen, 2x, as a texture
+node S/ui-extract.mjs https://app.example --parts parts.json --before-file setup.js      # many parts, one browser
 ```
+
+`parts.json`: `[{ "select": ".card", "out": "parts/card.html", "all": true, "url": "…" }]`; `url` and `all` are optional.
+Consent banners and lazy content go in `setup.js`: remove the banner, scroll the page down and back.
 
 ## Which source
 
@@ -21,6 +25,15 @@ node S/ui-extract.mjs https://app.example --shot shots/home.jpg --replace demo.j
 | only a drawing | ask for the real thing first. Filming a drawing promises a product that does not exist |
 
 Extract the smallest component that proves the fact. A whole page at 1920 px is unreadable for the two seconds it is shown.
+
+## What is redrawn, and what is lost
+
+Native controls draw themselves, so `select`, checkbox, radio and range become plain boxes with the same value: style them
+in the scene if they are the hero. Closed `<details>` content is left out. A picture the server refuses stays a link and is
+printed (`image kept as a link (HTTP 400)`): fix that before rendering, the film must not depend on the network.
+
+Known limits: hover and focus styles only exist if you open them with `--before`; CSS animations are frozen at the moment of
+extraction; a sprite in another file (`icons.svg#id`) is not followed.
 
 ## Demo data
 
@@ -42,6 +55,7 @@ widths are frozen at extraction, so a longer demo name gets cut: set `e.style.wi
 | no background | the colour belonged to an ancestor: set it on `v.root` |
 | an icon is missing | icon in an external sprite: inline the sprite in the page with `--before` |
 | hidden element, menu, hover state | open it with `--before` |
+| text clips by a letter | the fonts are not loaded in `film.html`, so a wider fallback is used |
 | two copies clash (gradients) | always clone with `part()`: it renames ids |
 | scrolled list | set the scroll position in `--before`; the clone starts at the top, so shift its inner element with a transform |
 

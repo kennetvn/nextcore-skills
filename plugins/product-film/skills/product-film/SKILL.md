@@ -22,6 +22,8 @@ Needs Node ≥ 18, Chrome (or `CHROME_PATH`) and ffmpeg. No packages. `S` below 
 | 5 | **Whole film.** The other scenes, then `audit` → `sheet` → `--draft` → full render | `film-check` prints ok |
 | 6 | **Hand over.** Say what you measured and what nobody has heard yet | the person approved this exact file; only then portrait cuts or publishing |
 
+Nobody to ask (an unattended run)? Build the whole film, open the hand-over with "style approved by nobody", publish nothing.
+
 Do step 4 before step 5 every time. A style nobody has approved, finished to the last frame, is the most expensive mistake here.
 
 ```bash
@@ -32,7 +34,7 @@ node S/film-render.mjs audit .                    # off-beat scenes, cut-off / o
 node S/film-render.mjs sheet . sheet.jpg          # the whole film on one picture: look at it
 node S/film-render.mjs film . draft.mp4 --draft   # seconds, not minutes
 node S/film-render.mjs film . film.mp4            # 60 fps with motion blur
-node S/film-check.mjs film.mp4
+node S/film-check.mjs film.mp4          # judges the cuts listed in film.mp4.cuts.json
 ```
 
 Live preview with sound: serve the folder and open `film.html?play`, then click. One frozen moment: `film.html?t=23.5`.

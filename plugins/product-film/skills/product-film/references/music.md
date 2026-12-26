@@ -7,7 +7,7 @@ first: an edited copy gives you two clocks.
 
 | Field | Use it for |
 |---|---|
-| `drop` | the name or the main claim |
+| `drop` | the name or the main claim. The first arrival; `--drop <seconds>` picks another |
 | `start` | film start: 4 beats before the drop. `--lead 8` for a slow build |
 | `arrivals` | every place the low end comes back: starts of a new chapter |
 | `beats` | scene times: `B(n)` in the template counts from the drop |
@@ -25,7 +25,7 @@ fixed grid and 89 % on tracked beats. That is why `beats` is a list, not `start 
 | You see | Do |
 |---|---|
 | tempo half or double what you tap | fine for cutting; use `B(2)` or `B(.5)` steps accordingly |
-| drop in the first two seconds | the song starts loud. Take a later `arrivals` value as your drop, or open on the name |
+| drop in the first two seconds, or the wrong entry | run again with `--drop <one of the arrivals>`: start, beats from the drop and splices follow it |
 | no `arrivals`, no drop | even music. Choose the start of the first `full` section |
 | waltz or other metre | `--bar 3` |
 | no `endings` | end on a strong kick, `fade: 1.5`, and let the renderer fade the sound |
@@ -44,6 +44,9 @@ later, so the pulse never stumbles. The renderer joins them with a 24 ms crossfa
 - Prefer `whole bars`, and `off by` under 15 ms.
 - Leave and land in sections with the same instruments. The numbers cannot hear a singer cut in half: **a person must listen**.
 - Put a visual cut on the splice: the eye forgives what the ear might notice.
+- The film ends `length` seconds after it starts, and the map knows that number. Inside the `film()` callback:
+  `const end = music().start + music().splices.find((s) => s.from === leave && s.to === land).length` (run `beat-map` with
+  `--length` so the map holds the splices).
 - In `scenes.js` the clock runs on after the splice: only the sound jumps. The engine moves the kicks of the ending onto that
   clock, so `on`, `kicksIn` and `beat` stay right on both sides.
 
