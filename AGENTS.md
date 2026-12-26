@@ -16,9 +16,10 @@ Everything here needs only Node ≥ 18. Nothing runs inside the user's app, and 
 
 Answer in their language, short, from what is in the repo — not from memory:
 
-1. **What it is:** five skills (`nextcore-design`, `nextcore-dev`, `nextcore-workflow`, `deploy-integration`, `design-contract`), the
-   `nextcore-starter` (core rules, slash commands, git hooks for a repo that works through GitHub) and twelve
-   zero-dependency checks; each rule comes from a measured incident in `cases/`.
+1. **What it is:** six skills (`nextcore-design`, `nextcore-dev`, `nextcore-workflow`, `deploy-integration`, `design-contract`,
+   `product-film`), the
+   `nextcore-starter` (core rules, slash commands, git hooks for a repo that works through GitHub) and sixteen
+   zero-dependency tools; each rule comes from a measured incident in `cases/`.
 2. **How it helps:** one line per skill, tied to the kind of work they do (UI, API/data, running agents, deploys).
 3. **The working rules:** read them from `plugins/nextcore-starter/starter/rules-core.md` and
    `plugins/nextcore-workflow/skills/nextcore-workflow/SKILL.md`, then list the few that change day-to-day work —
@@ -133,7 +134,7 @@ before the SKILL.md split (#48). A route that grows past its budget fails the te
 <!-- load-map:start -->
 | Task | Opens, in order | Bytes now | Before | ≈ tokens now |
 |---|---|---|---|---|
-| always loaded: the 5 skill descriptions | `nextcore-design` → `nextcore-dev` → `nextcore-workflow` → `deploy-integration` → `design-contract` | 2.6 KB | 2.3 KB (+12%) | ~700 |
+| always loaded: the 6 skill descriptions | `nextcore-design` → `nextcore-dev` → `nextcore-workflow` → `deploy-integration` → `design-contract` → `product-film` | 2.8 KB | 2.3 KB (+23%) | ~700 |
 | new screen or redesign (MEDIUM+) | `nextcore-design/SKILL.md` → `nextcore-design/references/product-discovery.md` → `nextcore-design/templates/spec.md` → `nextcore-design/references/states-and-devices.md` | 24.2 KB | 26.0 KB (−7%) | ~6200 |
 | change to a screen that already exists | `nextcore-design/SKILL.md` → `nextcore-design/references/baseline-and-delta.md` | 23.0 KB | 24.6 KB (−7%) | ~5900 |
 | small UI change | `nextcore-design/SKILL.md` | 15.6 KB | 18.7 KB (−16%) | ~4000 |
@@ -142,14 +143,15 @@ before the SKILL.md split (#48). A route that grows past its budget fails the te
 | schema, migration, SQL, cache | `nextcore-dev/SKILL.md` → `nextcore-dev/references/data.md` | 15.5 KB | 15.5 KB (same) | ~4000 |
 | auth and security | `nextcore-dev/SKILL.md` → `nextcore-dev/references/security.md` | 14.5 KB | 14.5 KB (same) | ~3700 |
 | background job, resources, operations | `nextcore-dev/SKILL.md` → `nextcore-dev/references/jobs-and-ops.md` | 16.5 KB | 16.4 KB (same) | ~4200 |
-| a bug fixed twice already | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/diagnose-before-patch.md` | 17.2 KB | 19.7 KB (−12%) | ~4400 |
-| several agents on one repo | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/parallel-agents.md` | 21.2 KB | 21.0 KB (+1%) | ~5400 |
-| working from a GitHub issue | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/issue-and-commit-trail.md` | 23.5 KB | 24.8 KB (−5%) | ~6000 |
+| a bug fixed twice already | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/diagnose-before-patch.md` | 17.4 KB | 19.7 KB (−11%) | ~4500 |
+| several agents on one repo | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/parallel-agents.md` | 21.4 KB | 21.0 KB (+2%) | ~5500 |
+| working from a GitHub issue | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/issue-and-commit-trail.md` | 23.7 KB | 24.8 KB (−4%) | ~6100 |
 | deploy through an existing pipeline | `deploy-integration/SKILL.md` → `deploy-integration/references/channel-detection.md` → `deploy-integration/references/profile-schema.md` | 18.1 KB | 18.1 KB (same) | ~4600 |
 | take over a server you can already reach | `deploy-integration/SKILL.md` → `deploy-integration/references/existing-vps-import.md` → `deploy-integration/references/profile-schema.md` | 18.3 KB | 18.3 KB (same) | ~4700 |
 | set up a new server from address + root + password | `deploy-integration/SKILL.md` → `deploy-integration/references/new-vps-bootstrap.md` → `deploy-integration/references/profile-schema.md` | 19.3 KB | 19.2 KB (same) | ~4900 |
 | third-party platform (Zalo) | `cases/zalo/README.md` | 8.5 KB | 8.5 KB (same) | ~2200 |
 | gate a UI against the design contract (tokens, names, motion) | `design-contract/SKILL.md` → `design-contract/references/rules.md` | 12.7 KB | — | ~3300 |
+| product intro film cut to a song | `product-film/SKILL.md` → `product-film/references/storyboard.md` → `product-film/references/motion.md` | 13.7 KB | — | ~3500 |
 <!-- load-map:end -->
 
 3. Write unknowns as UNKNOWN / ASSUMPTION and keep going. Ask the person once, and only when the answer changes the

@@ -5,10 +5,11 @@
     "plugins/nextcore-dev/skills/nextcore-dev/SKILL.md",
     "plugins/nextcore-workflow/skills/nextcore-workflow/SKILL.md",
     "plugins/deploy-integration/skills/deploy-integration/SKILL.md",
-    "plugins/design-contract/skills/design-contract/SKILL.md"
+    "plugins/design-contract/skills/design-contract/SKILL.md",
+    "plugins/product-film/skills/product-film/SKILL.md"
   ],
   "descriptionsBefore": 2357,
-  "descriptionsBudget": 2768,
+  "descriptionsBudget": 3034,
   "routes": [
     {
       "id": "new-screen",
@@ -172,6 +173,16 @@
       ],
       "budget": 13656,
       "before": 0
+    },
+    {
+      "id": "product-film",
+      "task": "product intro film cut to a song",
+      "files": [
+        "plugins/product-film/skills/product-film/SKILL.md",
+        "plugins/product-film/skills/product-film/references/storyboard.md",
+        "plugins/product-film/skills/product-film/references/motion.md"
+      ],
+      "budget": 14600
     }
   ]
 }

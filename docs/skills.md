@@ -39,3 +39,10 @@ a written look. The look becomes five rules a script can check: colour only thro
 (transform and opacity only, loops stop when idle, a `prefers-reduced-motion` block). `design-contract-lint` reads HTML and
 CSS, prints `file:line  rule  message`, exits 1 on an error; prototypes may keep warnings, app code runs it with `--strict`.
 It does not pick colours or measure contrast — that stays with `nextcore-design`.
+
+**[product-film](../plugins/product-film/skills/product-film/SKILL.md)** — for anyone launching a product. A 15–75 s intro
+film cut to any song and made from the real interface, not a drawing of it. `beat-map` finds the tempo, drop, kicks, breaths
+and a splice to a real ending; `ui-extract` lifts components out of the running app and lists what looks private; scenes are
+pure functions of music time; `film-render` audits, previews and renders at 60 fps with motion blur; `film-check` measures
+cuts against the beat, freezes, loudness and flashes. Needs Chrome and ffmpeg. The numbers come from a film whose first versions were rejected
+before one was approved. It does not judge the music by ear and does not publish.

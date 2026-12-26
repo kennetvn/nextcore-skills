@@ -31,3 +31,14 @@ Hiểu đường deploy của chính dự án trước khi làm: một `deploy-p
 minh, lùi, điều cấm), ba đường — pipeline sẵn có chỉ đọc không viết lại, máy chủ agent đã vào được, máy chủ mới chỉ có
 địa chỉ + root + mật khẩu theo thứ tự không tự khoá mình ngoài — và `deploy-profile-check` báo đỏ khi hồ sơ lệch
 workflow hoặc lọt giá trị bí mật.
+
+**[design-contract](../plugins/design-contract/skills/design-contract/SKILL.md)**: cho dự án cần giữ một diện mạo nhất quán.
+Diện mạo thành năm luật script kiểm được (màu chỉ qua token, tên class, một class một địa chỉ, không ép bằng `!important`,
+ngân sách chuyển động); `design-contract-lint` đọc HTML và CSS rồi báo `tệp:dòng`.
+
+**[product-film](../plugins/product-film/skills/product-film/SKILL.md)**: cho người sắp ra mắt sản phẩm. Phim giới thiệu
+15–75 giây cắt theo bài nhạc bất kỳ, dựng từ giao diện thật. `beat-map` dò tempo, chỗ vào nhịp, từng cú trống, khoảng nghỉ và
+cách nối tới đoạn kết; `ui-extract` lấy thành phần giao diện từ app đang chạy và liệt kê chữ có vẻ riêng tư; mỗi khung hình
+là hàm của thời gian nhạc; `film-render` rà lỗi, xem thử và xuất 60 fps có nhoè chuyển động; `film-check` đo cú cắt so với
+nhịp, chỗ đứng hình, âm lượng, chớp sáng. Cần Chrome và ffmpeg. Skill không nghe nhạc thay người và không tự đăng.
+

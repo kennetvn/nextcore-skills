@@ -30,6 +30,11 @@
       "name": "design-contract",
       "source": "./plugins/design-contract",
       "description": "A design contract an agent can be held to: token-only colour, {scope}-{block}__{element}--{modifier} names, one class one address, no hex / !important / transition: all, a motion budget — and design-contract-lint, a zero-dependency gate for HTML and CSS."
+    },
+    {
+      "name": "product-film",
+      "source": "./plugins/product-film",
+      "description": "A product intro film cut to any song, made from the product's real interface: map the beat, extract real components with demo data, compose scenes on a deterministic stage, render at 60 fps with motion blur, then measure cuts, freezes and loudness."
     }
   ]
 }

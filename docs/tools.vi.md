@@ -17,6 +17,11 @@
 | `issue-claim` | khoá nhận việc trên issue có hạn (comment + nhãn + người nhận), chạy trên GitHub (`gh`), GitLab (`glab`), Gitea / Forgejo (REST, `$GITEA_TOKEN`; nền tảng đọc từ `git remote origin` hoặc `--host`); giành chỉ bằng `--force-with-lease`; `release --close` từ chối khi còn ô chưa tick mà không ghi chuyển sang issue nào | trước khi làm / sau khi bàn giao issue |
 | `deploy-profile-check` | hồ sơ deploy còn khớp workflow (nhánh và paths kích hoạt, chạy tay, tên, mọi `secrets.*` / `vars.*` hai chiều, nhãn runner) và không chứa mật khẩu, khoá, token | trong CI cạnh workflow deploy |
 | `commit-trail` | commit phải nêu issue, commit sửa lỗi phải nêu nguyên nhân gốc, commit sửa lỗi / tính năng / hiệu năng phải ghi lệnh đã chạy và con số; "tested" bị từ chối; `--range` đo độ phủ trên lịch sử của bạn | hook `commit-msg`; chạy báo cáo trước khi bật |
+| `design-contract-lint` | HTML và CSS so với hợp đồng thiết kế: hex ngoài tệp token, `var()` không ai khai, `!important`, `transition: all`, vòng lặp chạy mãi, class khai hai lần, tên class sai khuôn | pre-commit và CI trên `src/` |
+| `beat-map` | tệp nhạc bất kỳ: tempo, từng phách (kể cả khi trôi nhịp), cú trống, chỗ vào nhịp, khoảng nghỉ, đoạn kết, chỗ nối cho độ dài mong muốn; cần ffmpeg | trước khi lên phim |
+| `ui-extract` | lấy một thành phần giao diện từ trang đang chạy kèm style thật, thay dữ liệu mẫu, liệt kê email, số điện thoại, IP, mã còn sót; cần Chrome | cho mọi giao diện xuất hiện trong phim |
+| `film-render` | thư mục phim: `audit` (cảnh lệch nhịp, sân khấu trống, chữ bị cắt / đè / quá nhanh), `still`, `sheet`, `film`; cần Chrome và ffmpeg | trong lúc dựng |
+| `film-check` | video đã xuất: cú cắt trong 80 ms quanh nhịp, đứng hình, âm lượng, chớp quá 3 lần mỗi giây; cần ffmpeg | trước khi đưa ai xem |
 
 Chạy bất kỳ công cụ nào bằng `npx -y -p github:kennetvn/nextcore-skills <tool> …`; `<tool> --help` in ra các tuỳ chọn.
 Tất cả là Node ≥18 thuần, không phụ thuộc thư viện, và mỗi công cụ được thử theo hai chiều: phải bắt được

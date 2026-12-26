@@ -23,8 +23,9 @@ a live booking platform that AI agents built and still run.
 | **[nextcore-workflow](plugins/nextcore-workflow/skills/nextcore-workflow/SKILL.md)** | whoever runs the agents | diagnosis before the third fix, evidence before "done", parallel agents without collisions, an issue and commit trail on GitHub |
 | **[deploy-integration](plugins/deploy-integration/skills/deploy-integration/SKILL.md)** | any agent asked to deploy | learns the project's own deploy path into one `deploy-profile.json` and checks it never drifts from the workflow |
 | **[design-contract](plugins/design-contract/skills/design-contract/SKILL.md)** | anyone who wants a look held steady across screens | the look as rules a script checks: token-only colour, `{scope}-{block}__{element}--{modifier}` names, one class one address, no hex / `!important` / `transition: all`, a motion budget; `design-contract-lint` gates HTML and CSS |
+| **[product-film](plugins/product-film/skills/product-film/SKILL.md)** | anyone launching a product | an intro film cut to any song, made from the real interface: map the beat, extract real components with demo data, compose, render at 60 fps, measure cuts, freezes and loudness |
 | **`nextcore-starter`** | a new repo on GitHub | core rules, slash commands and git hooks that block a commit without its cause and measurement |
-| **12 checks** | CI, pre-commit, a one-minute try | `slop-check` · `token-audit` · `design-card` · `design-review` · `spec-check` · `doc-drift` · `third-patch` · `github-bootstrap` · `issue-claim` · `commit-trail` · `deploy-profile-check` · `design-contract-lint` |
+| **16 tools** | CI, pre-commit, a one-minute try | `slop-check` · `token-audit` · `design-card` · `design-review` · `spec-check` · `doc-drift` · `third-patch` · `github-bootstrap` · `issue-claim` · `commit-trail` · `deploy-profile-check` · `design-contract-lint` · `beat-map` · `ui-extract` · `film-render` · `film-check` |
 
 More on each skill: [docs/skills.md](docs/skills.md). Every check, its options and sample output: [docs/tools.md](docs/tools.md).
 
@@ -33,7 +34,7 @@ More on each skill: [docs/skills.md](docs/skills.md). Every check, its options a
 ```bash
 # Claude Code — add the marketplace, then the skills you want
 /plugin marketplace add kennetvn/nextcore-skills
-/plugin install nextcore-design@nextcore      # also: nextcore-dev, nextcore-workflow, deploy-integration, design-contract
+/plugin install nextcore-design@nextcore      # also: nextcore-dev, nextcore-workflow, deploy-integration, design-contract, product-film
 
 # Any agent: measure the project (read-only), then install only what fits
 npx -y -p github:kennetvn/nextcore-skills nextcore measure

@@ -18,6 +18,10 @@
 | `deploy-profile-check` | a deploy profile still matches its workflow (push branch and paths, dispatch, name, every `secrets.*` / `vars.*` both ways, runner labels; GitLab CI `.gitlab-ci.yml`; Vercel / Netlify / Fly.io / Render / Railway config) and holds no password, key or token | in CI next to the deploy workflow |
 | `commit-trail` | commit messages name the issue, a fix states its root cause, a fix / feature / perf change shows the command it ran and the number — "tested" is refused; `--range` reports coverage of your history; pure git, so it works on any forge (`#12`, `group/sub/project#12`) | `commit-msg` hook; a report before turning it on |
 | `design-contract-lint` | HTML and CSS against the design contract: hex outside the token file, a page redeclaring a token, `var()` that nothing defines, `!important`, `transition: all`, layout animation, infinite loops that never stop, no `prefers-reduced-motion` block, a class declared twice, class names off `{scope}-{block}__{element}--{modifier}` | pre-commit and CI on `src/`; on a prototype before showing it |
+| `beat-map` | any music file: tempo, every beat (also when it drifts), kicks, drop, sections, breaths, endings, and splices for a target length; needs ffmpeg | before planning a film |
+| `ui-extract` | lifts a component out of a running page with its computed styles, swaps in demo data, lists emails, phones, IPs and ids left in the text; needs Chrome | for every UI a film shows |
+| `film-render` | a film folder: `audit` (off-beat scenes, empty stage, text cut off / overlapping / too short to read), `still`, `sheet`, `film`; needs Chrome and ffmpeg | while building a film |
+| `film-check` | a finished video: cuts within 80 ms of the beat, frozen picture, loudness and true peak, more than 3 flashes a second; needs ffmpeg | before showing it to anyone |
 
 Run any of them with `npx -y -p github:kennetvn/nextcore-skills <tool> …`; `<tool> --help` prints its options. All are plain Node ≥18 with no dependencies, and each is tested both ways: it must catch a bad example
 and stay silent on a good one.

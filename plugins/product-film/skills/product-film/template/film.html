@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Product film</title>
+<!-- Load the product's own fonts here, every weight you use. Then replace the tokens below with the product's tokens. -->
+<style>
+:root{--film-font:system-ui,"Segoe UI",sans-serif;--film-bg:#05060a;--film-ink:#f1f4fb;--film-ink2:#b3bbd0;--film-line:rgba(160,180,255,.18);--film-glow:rgba(190,200,228,.20);--film-shine:linear-gradient(100deg,#ffffff 0%,#dfe5f2 40%,#b9c3e6 100%);--film-light:#f3f5fb;--film-light-ink:#0a0c14;--film-light-ink2:#4b5468}
+*{box-sizing:border-box;text-rendering:geometricPrecision}
+html,body{margin:0;background:black;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--film-bg);font-family:var(--film-font);color:var(--film-ink)}
+#stage-move{position:absolute;inset:0;transform-origin:50% 50%}
+.scene{position:absolute;inset:0;overflow:hidden;display:none;perspective:1800px}
+.scene.light{background:var(--film-light);color:var(--film-light-ink)}
+.v{position:absolute;left:0;top:0;transform-origin:0 0;transform-style:preserve-3d}
+.txt{position:absolute;white-space:nowrap;letter-spacing:-.03em;line-height:1.16}
+.txt .w{display:inline-block;white-space:pre}
+.txt .shine{background:var(--film-shine);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em}
+.sub{color:var(--film-ink2);letter-spacing:-.015em}
+.light .sub{color:var(--film-light-ink2)}
+canvas{position:absolute;inset:0}
+.floor{position:absolute;left:-20%;right:-20%;bottom:-78%;height:120%;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,var(--film-glow),transparent 72%)}
+.sweep{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sweep i{position:absolute;top:-60%;bottom:-60%;width:26%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.20),transparent);transform:rotate(16deg)}
+.cover{position:absolute;inset:0;pointer-events:none;opacity:0}
+.caret{display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-.12em;background:currentColor}
+</style></head><body>
+<div id="stage"><div id="stage-move"></div><div class="cover" id="fade" style="background:black"></div><div class="cover" id="flash" style="background:white"></div></div>
+<script type="module" src="scenes.js"></script></body></html>
