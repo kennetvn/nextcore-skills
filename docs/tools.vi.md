@@ -22,6 +22,7 @@
 | `ui-extract` | lấy một thành phần giao diện từ trang đang chạy kèm style thật, thay dữ liệu mẫu, liệt kê email, số điện thoại, IP, mã còn sót; cần Chrome | cho mọi giao diện xuất hiện trong phim |
 | `film-render` | thư mục phim: `audit` (cảnh lệch nhịp, sân khấu trống, chữ bị cắt / đè / quá nhanh), `still`, `sheet`, `film`; cần Chrome và ffmpeg | trong lúc dựng |
 | `film-check` | video đã xuất: cú cắt trong 80 ms quanh nhịp, đứng hình, âm lượng, chớp quá 3 lần mỗi giây; cần ffmpeg | trước khi đưa ai xem |
+| `filing-check` | website, app bán hàng tại Việt Nam: `case` (thủ tục nào, nơi nào xác nhận, hạn), `site` (trang công khai có đủ nội dung bắt buộc không), `gate` (chỉ mở khi kiểm đủ và chủ website đã duyệt đúng hồ sơ đó) | trước khi thông báo, đăng ký hoặc sửa hồ sơ |
 
 Chạy bất kỳ công cụ nào bằng `npx -y -p github:kennetvn/nextcore-skills <tool> …`; `<tool> --help` in ra các tuỳ chọn.
 Tất cả là Node ≥18 thuần, không phụ thuộc thư viện, và mỗi công cụ được thử theo hai chiều: phải bắt được

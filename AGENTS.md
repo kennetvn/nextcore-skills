@@ -16,9 +16,9 @@ Everything here needs only Node ≥ 18. Nothing runs inside the user's app, and 
 
 Answer in their language, short, from what is in the repo — not from memory:
 
-1. **What it is:** six skills (`nextcore-design`, `nextcore-dev`, `nextcore-workflow`, `deploy-integration`, `design-contract`,
-   `product-film`), the
-   `nextcore-starter` (core rules, slash commands, git hooks for a repo that works through GitHub) and sixteen
+1. **What it is:** seven skills (`nextcore-design`, `nextcore-dev`, `nextcore-workflow`, `deploy-integration`, `design-contract`,
+   `product-film`, `vn-ecommerce-filing`), the
+   `nextcore-starter` (core rules, slash commands, git hooks for a repo that works through GitHub) and seventeen
    zero-dependency tools; each rule comes from a measured incident in `cases/`.
 2. **How it helps:** one line per skill, tied to the kind of work they do (UI, API/data, running agents, deploys).
 3. **The working rules:** read them from `plugins/nextcore-starter/starter/rules-core.md` and
@@ -42,12 +42,13 @@ Run it from the project root. It copies the skills where your harness reads them
 | Windsurf | `… nextcore-install --agent windsurf` | `.windsurf/rules/nextcore-*.md` + `.nextcore/` |
 | anything else | `… nextcore-install --agent generic` | `.nextcore/` only — point your rules file at `.nextcore/<skill>/SKILL.md` |
 
-- Only some skills: `--skills design`, `--skills dev,workflow` — valid values `design`, `dev`, `workflow`, `deploy`
+- Only some skills: `--skills design`, `--skills dev,workflow` — valid values `design`, `dev`, `workflow`, `deploy`, `contract`, `film`, `filing`
   (the `nextcore-` prefix is optional, `deploy-integration` also works; anything else exits 2 and names the bad value). Preview first: `--dry-run`.
 - Claude Code: `--skills design` also installs the `design-critic` and `design-auditor` subagents into
   `.claude/agents/` (one copy; that is the one to edit).
 - Which skills fit — decide from the project, not by default: UI code → `design`; API routes, a database, background
-  work → `dev`; agents that commit, deploy or work in parallel → `workflow`; an agent that deploys or takes over a deploy → `deploy`.
+  work → `dev`; agents that commit, deploy or work in parallel → `workflow`; an agent that deploys or takes over a deploy → `deploy`;
+  a site or app that sells in Vietnam → `filing`.
 - Verify twice: the files run (`node <install dir>/nextcore-design/scripts/spec-check.mjs --help` prints its usage),
   **and** your harness sees them — Claude Code lists project skills in a new session (`/skills`), Cursor shows the
   rules under Settings → Rules. If it doesn't, say so; a restart of the session is usually needed.
@@ -123,6 +124,7 @@ Say which level and why, quoting what you measured. "L0 — you already do this"
 | a bug fixed twice already | `nextcore-workflow/references/diagnose-before-patch.md` | a diagnosis note before the third fix |
 | several agents on one repo | `nextcore-workflow/references/parallel-agents.md` | commits scoped to your own files |
 | working from a GitHub issue | `nextcore-workflow/references/issue-and-commit-trail.md` | Handoff comment with evidence; `commit-trail` passes; the six-point definition of done |
+| notify or register a website or app with the Vietnamese authority (Bộ Công Thương), change or close that filing | `vn-ecommerce-filing/SKILL.md` → the step's `references/` file | `filing-check gate` exits 0 and the person approved that dossier id |
 | deploy, set up deploys, add a server | `deploy-integration/SKILL.md` → the road's `references/` file | `deploy-profile-check` passes; the run completed and verify measured the shipped commit |
 | working with a third-party platform (Zalo, Facebook, Discord…) | its playbook `cases/<platform>/README.md` in this repo — status table, then *Audit it yourself* | re-check the rows you relied on; report a row that is no longer true (§6) |
 
@@ -134,7 +136,7 @@ before the SKILL.md split (#48). A route that grows past its budget fails the te
 <!-- load-map:start -->
 | Task | Opens, in order | Bytes now | Before | ≈ tokens now |
 |---|---|---|---|---|
-| always loaded: the 6 skill descriptions | `nextcore-design` → `nextcore-dev` → `nextcore-workflow` → `deploy-integration` → `design-contract` → `product-film` | 2.8 KB | 2.3 KB (+23%) | ~700 |
+| always loaded: the 7 skill descriptions | `nextcore-design` → `nextcore-dev` → `nextcore-workflow` → `deploy-integration` → `design-contract` → `product-film` → `vn-ecommerce-filing` | 3.2 KB | 2.3 KB (+39%) | ~800 |
 | new screen or redesign (MEDIUM+) | `nextcore-design/SKILL.md` → `nextcore-design/references/product-discovery.md` → `nextcore-design/templates/spec.md` → `nextcore-design/references/states-and-devices.md` | 22.8 KB | 26.0 KB (−13%) | ~5800 |
 | change to a screen that already exists | `nextcore-design/SKILL.md` → `nextcore-design/references/baseline-and-delta.md` | 21.5 KB | 24.6 KB (−12%) | ~5500 |
 | small UI change | `nextcore-design/SKILL.md` | 14.2 KB | 18.7 KB (−24%) | ~3600 |
@@ -152,6 +154,7 @@ before the SKILL.md split (#48). A route that grows past its budget fails the te
 | third-party platform (Zalo) | `cases/zalo/README.md` | 8.5 KB | 8.5 KB (same) | ~2200 |
 | gate a UI against the design contract (tokens, names, motion) | `design-contract/SKILL.md` → `design-contract/references/rules.md` | 12.7 KB | — | ~3300 |
 | product intro film cut to a song | `product-film/SKILL.md` → `product-film/references/storyboard.md` → `product-film/references/motion.md` | 14.3 KB | — | ~3600 |
+| notify or register a website in Vietnam | `vn-ecommerce-filing/SKILL.md` → `vn-ecommerce-filing/references/law-status.md` → `vn-ecommerce-filing/references/cases.md` → `vn-ecommerce-filing/references/site-audit.md` → `vn-ecommerce-filing/references/dossier.md` | 36.9 KB | — | ~9500 |
 <!-- load-map:end -->
 
 3. Write unknowns as UNKNOWN / ASSUMPTION and keep going. Ask the person once, and only when the answer changes the

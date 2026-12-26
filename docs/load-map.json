@@ -6,10 +6,11 @@
     "plugins/nextcore-workflow/skills/nextcore-workflow/SKILL.md",
     "plugins/deploy-integration/skills/deploy-integration/SKILL.md",
     "plugins/design-contract/skills/design-contract/SKILL.md",
-    "plugins/product-film/skills/product-film/SKILL.md"
+    "plugins/product-film/skills/product-film/SKILL.md",
+    "plugins/vn-ecommerce-filing/skills/vn-ecommerce-filing/SKILL.md"
   ],
   "descriptionsBefore": 2357,
-  "descriptionsBudget": 3034,
+  "descriptionsBudget": 3440,
   "routes": [
     {
       "id": "new-screen",
@@ -183,6 +184,18 @@
         "plugins/product-film/skills/product-film/references/motion.md"
       ],
       "budget": 14600
+    },
+    {
+      "id": "vn-filing",
+      "task": "notify or register a website in Vietnam",
+      "files": [
+        "plugins/vn-ecommerce-filing/skills/vn-ecommerce-filing/SKILL.md",
+        "plugins/vn-ecommerce-filing/skills/vn-ecommerce-filing/references/law-status.md",
+        "plugins/vn-ecommerce-filing/skills/vn-ecommerce-filing/references/cases.md",
+        "plugins/vn-ecommerce-filing/skills/vn-ecommerce-filing/references/site-audit.md",
+        "plugins/vn-ecommerce-filing/skills/vn-ecommerce-filing/references/dossier.md"
+      ],
+      "budget": 39800
     }
   ]
 }

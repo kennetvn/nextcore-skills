@@ -35,6 +35,11 @@
       "name": "product-film",
       "source": "./plugins/product-film",
       "description": "A product intro film cut to any song, made from the product's real interface: map the beat, extract real components with demo data, compose scenes on a deterministic stage, render at 60 fps with motion blur, then measure cuts, freezes and loudness."
+    },
+    {
+      "name": "vn-ecommerce-filing",
+      "source": "./plugins/vn-ecommerce-filing",
+      "description": "Notify or register a website or app with the Vietnamese e-commerce authority (thông báo / đăng ký website Bộ Công Thương): current law re-checked, the right case from evidence, a full site audit, the dossier, the person's approval of that exact dossier, then the duties that stay. Ships filing-check."
     }
   ]
 }

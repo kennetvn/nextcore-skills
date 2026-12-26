@@ -2,7 +2,7 @@
   "name": "nextcore-skills",
   "version": "1.18.2",
   "private": true,
-  "description": "Skills from a real product: nextcore-design (UI), nextcore-dev (frontend <-> backend contract), nextcore-workflow (running AI agents), deploy-integration (follow any project's deploy path), product-film (an intro film cut to any song from the real UI). nextcore-starter: one command that sets a repo up for AI agents on GitHub (core rules, workflows, commands, git hooks). Zero-dependency tools: slop-check, token-audit, design-card, design-review, doc-drift, github-bootstrap, issue-claim, commit-trail, deploy-profile-check, design-contract-lint, beat-map, ui-extract, film-render, film-check.",
+  "description": "Skills from a real product: nextcore-design (UI), nextcore-dev (frontend <-> backend contract), nextcore-workflow (running AI agents), deploy-integration (follow any project's deploy path), product-film (an intro film cut to any song from the real UI), vn-ecommerce-filing (notify or register a website under Vietnamese e-commerce law). nextcore-starter: one command that sets a repo up for AI agents on GitHub (core rules, workflows, commands, git hooks). Zero-dependency tools: slop-check, token-audit, design-card, design-review, doc-drift, github-bootstrap, issue-claim, commit-trail, deploy-profile-check, design-contract-lint, beat-map, ui-extract, film-render, film-check, filing-check.",
   "type": "module",
   "license": "PolyForm-Noncommercial-1.0.0",
   "repository": {
@@ -31,10 +31,11 @@
     "beat-map": "plugins/product-film/skills/product-film/scripts/beat-map.mjs",
     "ui-extract": "plugins/product-film/skills/product-film/scripts/ui-extract.mjs",
     "film-render": "plugins/product-film/skills/product-film/scripts/film-render.mjs",
-    "film-check": "plugins/product-film/skills/product-film/scripts/film-check.mjs"
+    "film-check": "plugins/product-film/skills/product-film/scripts/film-check.mjs",
+    "filing-check": "plugins/vn-ecommerce-filing/skills/vn-ecommerce-filing/scripts/filing-check.mjs"
   },
   "scripts": {
-    "test": "node --test cli/tests/hub.test.mjs cli/tests/telemetry.test.mjs cli/tests/routing.test.mjs plugins/nextcore-design/tests/tools.test.mjs plugins/nextcore-design/tests/systems.test.mjs plugins/nextcore-workflow/tests/workflow-tools.test.mjs plugins/nextcore-workflow/tests/workflow-github.test.mjs plugins/nextcore-workflow/tests/workflow-hosts.test.mjs plugins/nextcore-workflow/tests/workflow-commit-trail.test.mjs plugins/nextcore-starter/tests/starter.test.mjs plugins/deploy-integration/tests/deploy-profile.test.mjs plugins/design-contract/tests/lint.test.mjs plugins/product-film/tests/film.test.mjs",
+    "test": "node --test cli/tests/hub.test.mjs cli/tests/telemetry.test.mjs cli/tests/routing.test.mjs plugins/nextcore-design/tests/tools.test.mjs plugins/nextcore-design/tests/systems.test.mjs plugins/nextcore-workflow/tests/workflow-tools.test.mjs plugins/nextcore-workflow/tests/workflow-github.test.mjs plugins/nextcore-workflow/tests/workflow-hosts.test.mjs plugins/nextcore-workflow/tests/workflow-commit-trail.test.mjs plugins/nextcore-starter/tests/starter.test.mjs plugins/deploy-integration/tests/deploy-profile.test.mjs plugins/design-contract/tests/lint.test.mjs plugins/product-film/tests/film.test.mjs plugins/vn-ecommerce-filing/tests/filing.test.mjs",
     "cases": "node scripts/cases-index.mjs"
   },
   "keywords": [

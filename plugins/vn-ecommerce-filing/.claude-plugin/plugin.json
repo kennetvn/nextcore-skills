@@ -1,0 +1,22 @@
+{
+  "name": "vn-ecommerce-filing",
+  "displayName": "Vietnamese e-commerce filing",
+  "version": "0.1.0",
+  "description": "Notify or register a website or app under Vietnamese e-commerce law: law re-check, case decision from evidence, full site audit, dossier, approval of the exact dossier before anything is sent, duties afterwards. Ships filing-check.",
+  "author": {
+    "name": "kennetvn",
+    "url": "https://github.com/kennetvn"
+  },
+  "homepage": "https://github.com/kennetvn/nextcore-skills#readme",
+  "repository": "https://github.com/kennetvn/nextcore-skills",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "keywords": [
+    "vietnam",
+    "e-commerce",
+    "compliance",
+    "bo-cong-thuong",
+    "thong-bao-website",
+    "dang-ky-website",
+    "online.gov.vn"
+  ]
+}

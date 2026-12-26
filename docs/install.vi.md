@@ -7,7 +7,7 @@
 ```bash
 # Claude Code — thêm skill
 /plugin marketplace add kennetvn/nextcore-skills
-/plugin install nextcore-design@nextcore      # thêm: nextcore-dev, nextcore-workflow, deploy-integration
+/plugin install nextcore-design@nextcore      # thêm: nextcore-dev, nextcore-workflow, deploy-integration, design-contract, product-film, vn-ecommerce-filing
 
 # Dự án bất kỳ, stack bất kỳ — đo, xem skill nào hợp (không cài, không gửi gì đi)
 npx -y -p github:kennetvn/nextcore-skills nextcore measure

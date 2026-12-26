@@ -46,3 +46,10 @@ and a splice to a real ending; `ui-extract` lifts components out of the running 
 pure functions of music time; `film-render` audits, previews and renders at 60 fps with motion blur; `film-check` measures
 cuts against the beat, freezes, loudness and flashes. Needs Chrome and ffmpeg. The numbers come from a film whose first versions were rejected
 before one was approved. It does not judge the music by ear and does not publish.
+
+**[vn-ecommerce-filing](../plugins/vn-ecommerce-filing/skills/vn-ecommerce-filing/SKILL.md)** — for anyone selling through a website or app in
+Vietnam. Most guides online still describe the decrees repealed on 2026-07-01, so the skill starts by re-checking the law. It then
+decides the case from evidence (who can write a product, where a contract is concluded, who the owner is), audits the whole site
+against each required content and flow, builds the dossier and fills the draft. The person signs in, reads one page and says yes to
+that dossier; only then is it sent. Afterwards: badge, annual report, the 20-working-day clock on changes. `filing-check` holds the
+rules: `case`, `site`, `gate`. It is a working method, not legal advice.

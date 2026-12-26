@@ -12,7 +12,7 @@
 //           windsurf  .windsurf/rules/<skill>.md             + .nextcore/<skill>/
 //           generic   .nextcore/<skill>/ only — point your agent's rules file at .nextcore/<skill>/SKILL.md
 // --skills  comma list of design · dev · workflow · deploy · contract · film (default: design,dev,workflow; `nextcore-design`,
-//           `deploy-integration`, `design-contract`, `product-film` etc. also accepted)
+//           `deploy-integration`, `design-contract`, `product-film`, `vn-ecommerce-filing` etc. also accepted)
 // --dir     project root (default: current directory)
 // --dry-run print what would be written, write nothing
 // --force   overwrite skill files that differ from this version (your own files outside these paths are never touched)
@@ -39,8 +39,8 @@ if (!AGENTS.includes(agent)) {
   console.error(`nextcore-install: --agent is required, one of: ${AGENTS.join(', ')}`);
   process.exit(2);
 }
-const SKILL_DIRS = { design: 'nextcore-design', dev: 'nextcore-dev', workflow: 'nextcore-workflow', deploy: 'deploy-integration', contract: 'design-contract', film: 'product-film' };
-const skills = opt('--skills', 'design,dev,workflow').split(',').map((s) => s.trim().replace(/^nextcore-/, '').replace(/^deploy-integration$/, 'deploy').replace(/^design-contract$/, 'contract').replace(/^product-film$/, 'film'));
+const SKILL_DIRS = { design: 'nextcore-design', dev: 'nextcore-dev', workflow: 'nextcore-workflow', deploy: 'deploy-integration', contract: 'design-contract', film: 'product-film', filing: 'vn-ecommerce-filing' };
+const skills = opt('--skills', 'design,dev,workflow').split(',').map((s) => s.trim().replace(/^nextcore-/, '').replace(/^deploy-integration$/, 'deploy').replace(/^design-contract$/, 'contract').replace(/^product-film$/, 'film').replace(/^vn-ecommerce-filing$/, 'filing'));
 const bad = skills.filter((s) => !SKILL_DIRS[s]);
 if (bad.length) { console.error(`nextcore-install: unknown skill(s): ${bad.join(', ')}`); process.exit(2); }
 const DIR = opt('--dir', process.cwd());
@@ -131,7 +131,7 @@ for (const p of plan) {
     if (cur.equals(buf)) { same++; continue; }
     // our own skill files may be updated; a file we did not create is a conflict unless --force
     const rel = relative(DIR, p.path).replace(/\\/g, '/');
-    const ours = p.block || /^(\.nextcore\/|\.claude\/skills\/(nextcore-|deploy-integration\/|design-contract\/|product-film\/)|\.cursor\/rules\/(nextcore-|deploy-integration|design-contract|product-film)|\.windsurf\/rules\/(nextcore-|deploy-integration|design-contract|product-film))/.test(rel);
+    const ours = p.block || /^(\.nextcore\/|\.claude\/skills\/(nextcore-|deploy-integration\/|design-contract\/|product-film\/|vn-ecommerce-filing\/)|\.cursor\/rules\/(nextcore-|deploy-integration|design-contract|product-film|vn-ecommerce-filing)|\.windsurf\/rules\/(nextcore-|deploy-integration|design-contract|product-film|vn-ecommerce-filing))/.test(rel);
     if (!ours && !force) { conflicts.push(p.path); continue; }
   }
   if (!dry) { mkdirSync(dirname(p.path), { recursive: true }); writeFileSync(p.path, buf); }
@@ -142,7 +142,7 @@ for (const c of conflicts) console.error(`conflict: ${relative(DIR, c)} exists a
 console.log(`nextcore-install ${VERSION} → ${agent}: ${infos.map((i) => i.name).join(', ')} — ${dry ? 'would write' : 'wrote'} ${wrote}, unchanged ${same}${conflicts.length ? `, ${conflicts.length} conflict(s)` : ''}`);
 if (!dry && wrote + same) {
   const where = agent === 'claude' ? '.claude/skills/' : '.nextcore/';
-  const FIRST_TOOL = { 'nextcore-design': 'spec-check', 'nextcore-workflow': 'doc-drift', 'deploy-integration': 'deploy-profile-check', 'design-contract': 'design-contract-lint', 'product-film': 'beat-map' }, tool = infos.map((i) => i.name).find((n) => FIRST_TOOL[n]);
+  const FIRST_TOOL = { 'nextcore-design': 'spec-check', 'nextcore-workflow': 'doc-drift', 'deploy-integration': 'deploy-profile-check', 'design-contract': 'design-contract-lint', 'product-film': 'beat-map', 'vn-ecommerce-filing': 'filing-check' }, tool = infos.map((i) => i.name).find((n) => FIRST_TOOL[n]);
   console.log(`next: open ${where}${infos[0].name}/SKILL.md${infos.length > 1 ? ' (or the skill your task needs)' : ''}${tool ? `; verify with \`node ${where}${tool}/scripts/${FIRST_TOOL[tool]}.mjs --help\`` : ''}`);
 }
 if (!dry && !conflicts.length && wrote + same) await pingInstall({ cmd: 'install', version: VERSION, agent }); // anonymous count — see cli/telemetry.mjs; off: NEXTCORE_TELEMETRY=0 | DO_NOT_TRACK=1

@@ -22,6 +22,7 @@
 | `ui-extract` | lifts a component out of a running page with its computed styles, swaps in demo data, lists emails, phones, IPs and ids left in the text; needs Chrome | for every UI a film shows |
 | `film-render` | a film folder: `audit` (off-beat scenes, empty stage, text cut off / overlapping / too short to read), `still`, `sheet`, `film`; needs Chrome and ffmpeg | while building a film |
 | `film-check` | a finished video: cuts within 80 ms of the beat, frozen picture, loudness and true peak, more than 3 flashes a second; needs ffmpeg | before showing it to anyone |
+| `filing-check` | a site or app that sells in Vietnam: `case` (which procedure, who confirms, deadline), `site` (which required contents the public pages have), `gate` (opens only for a complete audit and the dossier the person approved) | before notifying, registering or changing a filing |
 
 Run any of them with `npx -y -p github:kennetvn/nextcore-skills <tool> …`; `<tool> --help` prints its options. All are plain Node ≥18 with no dependencies, and each is tested both ways: it must catch a bad example
 and stay silent on a good one.

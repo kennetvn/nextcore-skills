@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const SKILLS = ['nextcore-design', 'nextcore-dev', 'nextcore-workflow', 'deploy-integration'];
+const SKILLS = ['nextcore-design', 'nextcore-dev', 'nextcore-workflow', 'deploy-integration', 'vn-ecommerce-filing'];
 const descOf = (s) => {
   const t = readFileSync(join(root, `plugins/${s}/skills/${s}/SKILL.md`), 'utf8').replace(/\r\n/g, '\n');
   return (/^description:\s*(.+)$/m.exec(t.split(/\n---/)[0]) || [])[1].replace(/^"|"$/g, '');
@@ -75,6 +75,13 @@ const CASES = {
     'The deploy profile no longer matches the workflow',
     'Check how the Vercel project is deployed',
     'The rollback failed on the VPS',
+  ],
+  'vn-ecommerce-filing': [
+    'Notify our online shop to the Ministry of Industry and Trade',
+    'Register the marketplace app with the ministry in Vietnam',
+    'The shop has the badge from online.gov.vn but the domain changed',
+    'Is this online shop legal under Vietnamese e-commerce law before it opens',
+    'Thông báo website bán hàng với Bộ Công Thương',
   ],
 };
 

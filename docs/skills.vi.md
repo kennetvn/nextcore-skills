@@ -42,3 +42,10 @@ cách nối tới đoạn kết; `ui-extract` lấy thành phần giao diện t�
 là hàm của thời gian nhạc; `film-render` rà lỗi, xem thử và xuất 60 fps có nhoè chuyển động; `film-check` đo cú cắt so với
 nhịp, chỗ đứng hình, âm lượng, chớp sáng. Cần Chrome và ffmpeg. Skill không nghe nhạc thay người và không tự đăng.
 
+**[vn-ecommerce-filing](../plugins/vn-ecommerce-filing/skills/vn-ecommerce-filing/SKILL.md)**: cho ai bán hàng, bán dịch vụ qua website hoặc app tại
+Việt Nam. Phần lớn bài hướng dẫn trên mạng còn theo các nghị định đã hết hiệu lực từ 01/07/2026, nên bước đầu là kiểm lại luật. Sau đó
+chọn thủ tục từ bằng chứng (ai sửa được sản phẩm, chỗ nào chốt được hợp đồng, chủ quản là ai), kiểm cả website theo từng nội dung và
+từng thao tác bắt buộc, lập hồ sơ và điền bản nháp. Chủ website tự đăng nhập, đọc một trang tóm tắt và đồng ý đúng hồ sơ đó thì mới gửi.
+Sau khi được xác nhận: gắn biểu tượng, báo cáo hằng năm, hạn 20 ngày làm việc khi có thay đổi. `filing-check` giữ các luật này:
+`case`, `site`, `gate`. Đây là cách làm việc, không phải tư vấn pháp lý.
+

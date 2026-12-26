@@ -1,0 +1,36 @@
+{
+  "note": "Facts about one platform and its filing. Never write ID-card numbers, passwords, OTP codes or signing keys here: the person types those on the portal.",
+  "law": { "checkedOn": "", "sources": [] },
+  "platform": { "url": "", "app": "", "liveSince": "", "domainOwner": "", "hosting": "", "languages": ["vi"], "sells": "" },
+  "owner": {
+    "kind": "",
+    "name": "",
+    "taxCode": "",
+    "certificate": "",
+    "address": "",
+    "legalRepresentative": "",
+    "responsiblePerson": ""
+  },
+  "facts": {
+    "onlyOnMarketplaces": false,
+    "othersCanSell": null,
+    "onlineOrdering": null,
+    "socialNetwork": null,
+    "integratesPlatforms": null,
+    "livestream": null,
+    "goods": null,
+    "services": null,
+    "accounts": null,
+    "holdsSellerMoney": null,
+    "prioritisesDisplay": null,
+    "autoContract": null,
+    "conditionalLines": null,
+    "vietnameseOption": null,
+    "vnDomain": null,
+    "vnTransactionsPerYear": null
+  },
+  "evidence": { "othersCanSell": "", "onlineOrdering": "", "owner": "" },
+  "past": { "confirmedOn": "", "as": "", "record": "", "taxCodeChanged": false, "ownerChanged": false, "changes": [] },
+  "audit": {},
+  "approval": { "by": "", "on": "", "dossier": "" }
+}
