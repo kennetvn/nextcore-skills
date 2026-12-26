@@ -4,6 +4,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 
 ## [Unreleased]
 
+## [1.19.1] - 2026-12-27
+
+### Added
+- `mobile-audit`: rule `touch`, two boxed controls in the same pane with less than 4 px between them.
+
+### Fixed
+- MoonSilver `mobile.css`: a button that follows other content inside a sheet body keeps a 16 px gap (it stood on the last option).
+
 ## [1.19.0] - 2026-12-27
 
 ### Added

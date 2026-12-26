@@ -13,6 +13,7 @@
 //   cut       text that is cut off, sideways or by a line clamp
 //   tight     text closer than 6 px to the edge of the box it is painted on
 //   stack     text painted on top of other text
+//   touch     two boxed controls with no gap between them
 //   contrast  text under 4.5:1 (3:1 when large)
 // Exit 0 = clean, 1 = findings, 2 = could not run. Zero dependencies; needs a local Chrome, Edge or Chromium (CHROME_PATH).
 import { createServer } from 'node:http'
@@ -90,7 +91,7 @@ async function sweep(cfg) {
       const bottom = Math.max(0, ...all.filter((e) => shown(e)).map((e) => e.getBoundingClientRect().bottom))
       if (bottom < H - 1) add('band', doc.body, `${Math.round(H - bottom)} px empty at the bottom`)
     }
-    const inks = []
+    const inks = [], boxes = []
     for (const e of live) {
       const r = e.getBoundingClientRect()
       if (!shown(e, r)) continue
@@ -100,6 +101,8 @@ async function sweep(cfg) {
         if (visual && !(() => { for (let p = e.parentElement; p; p = p.parentElement) if (win.getComputedStyle(p).overflowX === 'hidden' && p.getBoundingClientRect().right <= W + 1 && p.getBoundingClientRect().left >= -1) return !e.textContent.trim(); return false })()) add('side', e)
       }
       const control = e.matches('button, a[href], input:not([type="hidden"]), select, textarea, summary, [role="button"], [role="tab"], [role="switch"], [role="radio"], [role="checkbox"]')
+      const boxed = (rgba(cs.backgroundColor)[3] > 0.02 || cs.backgroundImage !== 'none' || (parseFloat(cs.borderTopWidth) > 0 && rgba(cs.borderTopColor)[3] > 0.02)) && parseFloat(cs.borderTopLeftRadius) >= 4
+      if (control && boxed && !clipped(e)) boxes.push({ e, r, pane: (() => { for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(win.getComputedStyle(p).overflowY)) return p; return null })() })
       if (control && !e.disabled && !clipped(e) && cs.pointerEvents !== 'none') {
         const wrap = e.closest('label') || e
         let box = wrap.getBoundingClientRect()
@@ -160,6 +163,13 @@ async function sweep(cfg) {
       const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), px = parseFloat(cs.fontSize)
       if (ratio < (px >= 24 || (px >= 18.6 && +cs.fontWeight >= 700) ? 3 : 4.5)) add('contrast', e, ratio.toFixed(2))
     }
+    boxes.forEach((a, i) => {
+      for (const b of boxes.slice(i + 1)) {
+        if (a.pane !== b.pane || a.e.contains(b.e) || b.e.contains(a.e)) continue // a card scrolling under a fixed foot is not a neighbour
+        const across = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), down = Math.max(a.r.top, b.r.top) - Math.min(a.r.bottom, b.r.bottom)
+        if (across > Math.min(a.r.width, b.r.width) / 2 && down > -4 && down < 4) add('touch', b.e, `${Math.round(down)} px under ${name(a.e)}`)
+      }
+    })
     inks.forEach((a, i) => {
       for (const b of inks.slice(i + 1)) {
         const w = Math.min(a.r, b.r) - Math.max(a.l, b.l), h = Math.min(a.b, b.b) - Math.max(a.t, b.t)

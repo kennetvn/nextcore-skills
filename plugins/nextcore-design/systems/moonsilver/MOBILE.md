@@ -78,7 +78,7 @@ npx -y -p github:kennetvn/nextcore-skills mobile-audit page.html --states "#home
 ```
 
 It opens the page with a notch and a home bar, sweeps the width from 320 to 480 px in 8 px steps, then 720, 768 and 932, and reports ten rules by width band: `side` · `band` ·
-`tap` · `under` · `small` · `cut` · `tight` · `stack` · `contrast` (and exits 1 on any finding). Give it every state: a sheet that is never opened is never measured.
+`tap` · `under` · `small` · `cut` · `tight` · `touch` · `stack` · `contrast` (and exits 1 on any finding). Give it every state: a sheet that is never opened is never measured.
 
 A clean run does not mean it looks good. Then look at the picture at 390 px, and at the real thing on a real phone: keyboard open, one bar of signal, text enlarged, reduced motion.
 

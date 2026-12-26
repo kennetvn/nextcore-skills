@@ -148,6 +148,7 @@
 .ms-m-sheet > .ms-m-sheet__b { flex: 1 1 auto; min-height: 0; }
 .ms-m-sheet__b { overflow: hidden auto; overscroll-behavior: contain; padding: 0 var(--ms-m-gutter) var(--ms-sp-4); }
 .ms-m-sheet__f { padding: var(--ms-sp-3) var(--ms-m-gutter) calc(var(--ms-sp-3) + var(--ms-dock)); border-top: 1px solid var(--ms-line); background: var(--ms-deep); }
+.ms-m-sheet__b > :is(.ms-m-btn, .ms-m-pair):not(:first-child) { margin-top: var(--ms-sp-4); }
 .ms-m-sheet > .ms-m-sheet__b:last-child { padding-bottom: calc(var(--ms-sp-4) + var(--ms-dock)); }
 
 /* field on a phone: label above, 16 px text, 48 high */

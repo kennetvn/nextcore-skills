@@ -29,6 +29,7 @@ is what catches it before anyone sees it.
 | 22 | Buttons in a phone card had no side padding. | `.app button { padding: 0 }` (a reset) is more specific than the component class. | Resets sit inside `:where()`, so any component class wins. | `mobile-audit` rule `tight`: text at least 6 px from the painted edge. |
 | 23 | The main button of a form sheet was below the fold. | The button was the last item of the scrolling body. | The main button lives in the sheet's footer and never scrolls. | At 320 × 568 with the keyboard open the footer button is fully visible. |
 | 24 | An "Allow" on stale numbers looked sent while the link was down. | Only the banner knew about the lost link; the buttons stayed live. | No link: every button that acts on the machine is disabled and the banner says why. | Offline state: 0 enabled action buttons. |
+| 25 | The Send button of an answer sheet stood on the last option, one block in two colours. | The gap belonged to the sheet foot; this button sat in the body, where nothing set one. The text rules saw no overlap: only the boxes touched. | A button after other content in a sheet body gets the gap from the sheet, not from the screen. | `mobile-audit` rule `touch`: 0 findings. |
 
 Cases 5 and 6 were found while building this system's own demo; cases 7–19 came from one review pass over the agent hub and its quota pop-up (see the before/after in [GUIDE.md](GUIDE.md#5-look-then-fix-the-step-people-skip)).
 Add a case: defect, cause, the rule, the number that catches it. No ticket numbers, product or customer names.

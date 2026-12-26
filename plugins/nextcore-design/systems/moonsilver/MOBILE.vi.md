@@ -48,7 +48,7 @@ npx -y -p github:kennetvn/nextcore-skills mobile-audit trang.html --states "#hom
 ```
 
 Công cụ mở trang có tai thỏ và vạch Home giả, quét bề rộng 320 tới 480 px mỗi bước 8 px rồi 720, 768, 932, báo theo dải bề rộng: `side` tràn ngang · `band` dải trống đáy · `tap` vùng chạm dưới 44 ·
-`under` nút nằm dưới thanh hệ thống · `small` chữ dưới 12 hoặc ô nhập dưới 16 · `cut` chữ bị cắt · `tight` chữ sát mép · `stack` chữ đè chữ · `contrast` tương phản. Có lỗi thì thoát mã 1. Phải đưa đủ trạng thái:
+`under` nút nằm dưới thanh hệ thống · `small` chữ dưới 12 hoặc ô nhập dưới 16 · `cut` chữ bị cắt · `tight` chữ sát mép · `touch` hai nút dính nhau · `stack` chữ đè chữ · `contrast` tương phản. Có lỗi thì thoát mã 1. Phải đưa đủ trạng thái:
 tờ đáy không mở ra thì không được đo.
 
 Đo sạch chưa phải đẹp. Sau đó nhìn ảnh ở 390 px, rồi cầm máy thật: mở bàn phím, mạng một vạch, phóng chữ, giảm chuyển động.
