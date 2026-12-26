@@ -1,0 +1,41 @@
+/* NextCore Browser · MoonSilver — mobile tokens. Load after tokens.css (and tokens-light.css).
+   Phones only add what a hand, a notch and a keyboard need; colour, spacing and the 6/10/14/pill radii stay the same. */
+:root {
+  /* type: five sizes, in rem so the system text size reaches them. Lexend is wide: 16 reads like 17 in the system face. */
+  --ms-m-fs-large: 1.75rem;  --ms-m-lh-large: 2.125rem;  /* screen title */
+  --ms-m-fs-title: 1.25rem;  --ms-m-lh-title: 1.625rem;  /* sheet title, empty-state title */
+  --ms-m-fs-body: 1rem;      --ms-m-lh-body: 1.5rem;     /* message, row title, every input (below 16 px iOS zooms the page) */
+  --ms-m-fs-sub: .875rem;    --ms-m-lh-sub: 1.25rem;     /* row detail, button in a card */
+  --ms-m-fs-cap: .75rem;     --ms-m-lh-cap: 1rem;        /* tab label, time, badge. Nothing is smaller. */
+
+  /* touch: 48 satisfies iOS (44) and Android (48) with one number */
+  --ms-m-tap: 48px;
+  --ms-m-tap-gap: var(--ms-sp-2);
+
+  /* frame */
+  --ms-m-gutter: 16px;
+  --ms-m-top: 56px;
+  --ms-m-tabbar: 60px;
+  --ms-r-xl: 24px;           /* sheet and composer only: concentric with the screen corner */
+
+  /* safe area: the shell may inject --safe-area-inset-* (Android WebView below 140 reports env() wrong); env() is the fallback */
+  --ms-safe-t: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --ms-safe-r: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --ms-safe-b: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --ms-safe-l: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+
+  /* keyboard height, written by mobile.js. The dock is the larger of the two, never the sum. */
+  --ms-kb: 0px;
+  --ms-dock: max(var(--ms-kb), var(--ms-safe-b));
+
+  /* motion */
+  --ms-m-t-press: .1s;
+  --ms-m-t-push: .28s;
+  --ms-m-t-sheet: .32s;
+  --ms-m-t-hold: .7s;        /* hold-to-confirm; mobile.js reads it */
+
+  /* layers */
+  --ms-m-z-bar: 10;
+  --ms-m-z-sheet: 30;
+  --ms-m-z-toast: 40;
+}

@@ -1,6 +1,6 @@
 # Styling a screen with MoonSilver, step by step
 
-[Tiếng Việt](GUIDE.vi.md) · [Cases](CASES.md) · [Tokens](tokens/tokens.css) · [Components](components/components.css) · [Demo](../../../../showcase/moonsilver/demo/index.html)
+[Tiếng Việt](GUIDE.vi.md) · [Cases](CASES.md) · [Tokens](tokens/tokens.css) · [Components](components/components.css) · [Demo](../../../../showcase/moonsilver/demo/index.html) · **[Phone](MOBILE.md)**
 
 MoonSilver is the design language of **NextCore Browser**: a calm control room for one person running many jobs at once.
 Dark, deep, a few meaningful lights. This guide is the order of work. Skip a step and the screen drifts.

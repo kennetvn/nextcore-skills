@@ -1,6 +1,6 @@
 # Làm style giao diện với MoonSilver, từng bước
 
-[English](GUIDE.md) · [Ca đã sửa](CASES.md) · [Token](tokens/tokens.css) · [Thành phần](components/components.css) · [Demo](../../../../showcase/moonsilver/demo/index.html)
+[English](GUIDE.md) · [Ca đã sửa](CASES.md) · [Token](tokens/tokens.css) · [Thành phần](components/components.css) · [Demo](../../../../showcase/moonsilver/demo/index.html) · **[Điện thoại](MOBILE.vi.md)**
 
 MoonSilver là ngôn ngữ thiết kế của **NextCore Browser**: một trạm điều khiển bình tĩnh cho một người làm nhiều việc cùng lúc.
 Tối, sâu, vài điểm sáng có nghĩa. Tài liệu này là thứ tự làm việc; bỏ một bước thì màn bị trôi.

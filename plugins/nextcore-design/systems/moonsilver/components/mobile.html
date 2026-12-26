@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
+<title>Mobile components · NextCore Browser · MoonSilver</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/mobile.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="../tokens/tokens-light.css">
+<link rel="stylesheet" href="mobile.css">
+<style>
+  html, body { margin: 0; height: 100%; background: var(--ms-void); }
+  .turn { margin: var(--ms-sp-4) 0; }
+  .mine { margin-left: 48px; padding: var(--ms-sp-3) var(--ms-sp-4); border-radius: var(--ms-r-lg); background: var(--ms-s3); }
+  .bar { display: flex; align-items: center; gap: var(--ms-sp-3); padding: var(--ms-sp-3); }
+</style>
+</head>
+<body>
+<!-- #home  a list, an ask card, a moon · #chat  a conversation with the composer · #sheet  one task in a sheet · add ~light for the light variant -->
+<div class="ms-m-app" id="app"></div>
+<script type="module">
+import { holdToConfirm, moon, openSheet, watchKeyboard } from './mobile.js'
+
+const I = {
+  bell: '<path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 19a2 2 0 0 0 4 0"/>', list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  chat: '<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>', box: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', warn: '<path d="M12 4 2.5 20h19zM12 10v4M12 17h.01"/>',
+}
+const icon = (n, c = '') => `<svg class="ms-m-icon ${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`
+const tabs = (on) => `<nav class="ms-m-tabs" aria-label="Places">${[['home', 'bell', 'Waiting', 2], ['jobs', 'list', 'Jobs'], ['chat', 'chat', 'Chat'], ['machines', 'box', 'Machines'], ['settings', 'gear', 'Settings']].map(([id, ic, t, n], i) => i === 2
+  ? `<button class="ms-m-tabs__i ms-m-tabs__i--main ms-m-press" ${on === id ? 'aria-current="page"' : ''} data-go="${id}"><span class="ms-m-tabs__disc">${icon(ic)}</span>${t}</button>`
+  : `<button class="ms-m-tabs__i ms-m-press" ${on === id ? 'aria-current="page"' : ''} data-go="${id}">${icon(ic)}${t}${n ? `<b class="ms-m-badge" aria-label="${n} waiting">${n}</b>` : ''}</button>`).join('')}</nav>`
+
+const home = () => `
+<header class="ms-m-top ms-m-top--large"><div class="ms-m-top__t"><h1>Waiting</h1><p>2 agents need you, the oldest for 4 min</p></div><button class="ms-m-ib" aria-label="New job" data-sheet>${icon('plus')}</button></header>
+<main class="ms-m-scroll">
+  <article class="ms-m-ask">
+    <div class="ms-m-ask__h"><span class="ms-m-mark">${icon('box')}</span><span><b class="ms-m-row__t">Clean the build cache</b><span class="ms-m-row__s">Studio PC · 4 minutes ago</span></span></div>
+    <pre class="ms-m-code">rm -rf ./build/cache ./node_modules/.vite</pre>
+    <p class="ms-m-ask__w ms-m-ask__w--bad">${icon('warn', 'ms-m-icon--sm')}<span>Deletes 2 folders. This cannot be undone.</span></p>
+    <div class="ms-m-pair"><button class="ms-m-btn ms-m-press">Deny</button><button class="ms-m-btn ms-m-btn--bad ms-m-hold" id="hold"><span>Hold to allow</span></button></div>
+  </article>
+  <article class="ms-m-ask">
+    <div class="ms-m-ask__h"><span class="ms-m-mark ms-m-mark--run">${icon('chat')}</span><span><b class="ms-m-row__t">Which release channel?</b><span class="ms-m-row__s">Laptop · just now</span></span></div>
+    <div role="radiogroup" aria-label="Which release channel?"><button class="ms-m-opt" role="radio" aria-checked="true">Beta first, stable on Friday</button><button class="ms-m-opt" role="radio" aria-checked="false">Stable today</button></div>
+    <button class="ms-m-btn ms-m-btn--main ms-m-btn--wide ms-m-press">Send the answer</button>
+  </article>
+  <h2 class="ms-m-h">Done tonight<span>3</span></h2>
+  <div class="ms-m-group">
+    ${[['Resize the product photos', 'Studio PC · 128 files', '23:41'], ['Weekly invoice export for the accounting team', 'Laptop · sent to 3 people', '22:07'], ['Backup', 'Studio PC · 4.1 GB', '21:30']].map(([t, s, m]) => `<button class="ms-m-row"><span class="ms-m-mark">${icon('list')}</span><span><b class="ms-m-row__t">${t}</b><span class="ms-m-row__s">${s}</span></span><span class="ms-m-row__m">${m}</span></button>`).join('')}
+  </div>
+  <h2 class="ms-m-h">Allowance</h2>
+  <div class="ms-m-group">${[['Account A', .65, 'resets 05:20'], ['Account B', .03, 'resets Tuesday']].map(([t, p, s]) => `<div class="ms-m-row">${moon(p)}<span><b class="ms-m-row__t">${t}</b><span class="ms-m-row__s">${s}</span></span><span class="ms-m-row__m">${Math.round(p * 100)} % left</span></div>`).join('')}</div>
+</main>${tabs('home')}`
+
+const chat = () => `
+<header class="ms-m-top"><div class="ms-m-top__t"><b class="ms-m-row__t">Assistant</b><p>Studio PC · working for 12 seconds</p></div><button class="ms-m-ib" aria-label="New job" data-sheet>${icon('plus')}</button></header>
+  <div class="ms-m-ban" role="status">${icon('warn', 'ms-m-icon--sm')}<span>Studio PC is asleep. Numbers are from 23:52.</span><button class="ms-m-btn ms-m-btn--text">Wake</button></div>
+  <main class="ms-m-scroll">
+    <p class="mine turn">How long does the build take on both disks?</p>
+    <p class="turn">Three runs each, median. The new disk wins everywhere.</p>
+    <div class="ms-m-table turn" tabindex="0" role="region" aria-label="Build times"><table><thead><tr><th>Step</th><th class="ms-num">Old disk</th><th class="ms-num">New disk</th><th class="ms-num">Change</th></tr></thead><tbody><tr><td>Status check</td><td class="ms-num">4.8 s</td><td class="ms-num">0.6 s</td><td class="ms-num">−88 %</td></tr><tr><td>Full install</td><td class="ms-num">212 s</td><td class="ms-num">71 s</td><td class="ms-num">−67 %</td></tr></tbody></table></div>
+    <div class="ms-m-chips turn"><button class="ms-m-chip" aria-pressed="true">Move the rest</button><button class="ms-m-chip" aria-pressed="false">Show the log</button><button class="ms-m-chip" aria-pressed="false">Run it again tonight</button></div>
+  </main>
+  <form class="ms-m-comp" onsubmit="return false"><div class="ms-m-comp__box"><button class="ms-m-ib" type="button" aria-label="Attach">${icon('plus')}</button><textarea rows="1" placeholder="Message the assistant" aria-label="Message" enterkeyhint="send"></textarea><button class="ms-m-ib" type="button" aria-label="Dictate">${icon('mic')}</button><button class="ms-m-send ms-m-press" aria-label="Send">${icon('up')}</button></div></form>${tabs('chat')}`
+
+const sheet = () => `<div class="ms-m-scrim"><section class="ms-m-sheet" aria-label="New job"><span class="ms-m-sheet__grab" aria-hidden="true"></span>
+  <header class="ms-m-sheet__h"><h2>New job</h2><button class="ms-m-ib" aria-label="Close" data-close>${icon('x')}</button></header>
+  <div class="ms-m-sheet__b">
+    <div class="ms-m-field"><label class="ms-m-field__l" for="what">What should be done</label><textarea class="ms-m-input" id="what" rows="3" placeholder="Resize the photos in the shop folder"></textarea></div>
+    <div class="ms-m-field"><span class="ms-m-field__l" id="where">Where</span><div role="radiogroup" aria-labelledby="where">${[['Studio PC', '3 of 8 places free', true], ['Laptop', 'asleep, wakes when the job starts', false]].map(([t, s, on]) => `<button class="ms-m-opt" role="radio" aria-checked="${on}"><span><b class="ms-m-row__t">${t}</b><span class="ms-m-row__s">${s}</span></span></button>`).join('')}</div></div>
+  </div>
+  <footer class="ms-m-sheet__f"><button class="ms-m-btn ms-m-btn--main ms-m-btn--wide ms-m-press">Start the job</button></footer></section></div>`
+
+const app = document.getElementById('app')
+const draw = () => {
+  const [view = '', mode] = location.hash.slice(1).split('~')
+  if (mode === 'light') document.documentElement.dataset.theme = 'light'
+  else delete document.documentElement.dataset.theme
+  app.classList.toggle('ms-m-app--rail', true)
+  app.innerHTML = view === 'chat' ? chat() : home()
+  document.querySelector('.ms-m-scrim')?.remove()
+  const h = document.getElementById('hold')
+  if (h) holdToConfirm(h, () => { h.firstElementChild.textContent = 'Allowed'; h.disabled = true })
+  if (view === 'sheet') show()
+}
+const show = () => {
+  app.insertAdjacentHTML('beforeend', sheet())
+  const s = app.querySelector('.ms-m-scrim')
+  const close = openSheet(s, { dirty: () => s.querySelector('textarea').value.trim() !== '', confirm: () => window.confirm('Throw away what you typed?'), onClose: () => s.remove() })
+  s.querySelector('[data-close]').onclick = close
+}
+app.addEventListener('click', (e) => {
+  const go = e.target.closest('[data-go]')
+  if (go) location.hash = go.dataset.go === 'chat' ? 'chat' : 'home'
+  if (e.target.closest('[data-sheet]')) show()
+  const r = e.target.closest('[role="radio"]')
+  if (r) for (const o of r.parentElement.querySelectorAll('[role="radio"]')) o.setAttribute('aria-checked', o === r)
+})
+addEventListener('hashchange', draw)
+watchKeyboard()
+draw()
+</script>
+</body>
+</html>

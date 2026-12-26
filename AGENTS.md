@@ -137,10 +137,10 @@ before the SKILL.md split (#48). A route that grows past its budget fails the te
 | Task | Opens, in order | Bytes now | Before | ≈ tokens now |
 |---|---|---|---|---|
 | always loaded: the 7 skill descriptions | `nextcore-design` → `nextcore-dev` → `nextcore-workflow` → `deploy-integration` → `design-contract` → `product-film` → `vn-ecommerce-filing` | 3.2 KB | 2.3 KB (+39%) | ~800 |
-| new screen or redesign (MEDIUM+) | `nextcore-design/SKILL.md` → `nextcore-design/references/product-discovery.md` → `nextcore-design/templates/spec.md` → `nextcore-design/references/states-and-devices.md` | 22.8 KB | 26.0 KB (−13%) | ~5800 |
-| change to a screen that already exists | `nextcore-design/SKILL.md` → `nextcore-design/references/baseline-and-delta.md` | 21.5 KB | 24.6 KB (−12%) | ~5500 |
-| small UI change | `nextcore-design/SKILL.md` | 14.2 KB | 18.7 KB (−24%) | ~3600 |
-| audit or measure UI (blurry images, flash, contrast) | `nextcore-design/SKILL.md` → `nextcore-design/references/measurement-traps.md` | 22.2 KB | 26.7 KB (−17%) | ~5700 |
+| new screen or redesign (MEDIUM+) | `nextcore-design/SKILL.md` → `nextcore-design/references/product-discovery.md` → `nextcore-design/templates/spec.md` → `nextcore-design/references/states-and-devices.md` | 22.8 KB | 26.0 KB (−12%) | ~5800 |
+| change to a screen that already exists | `nextcore-design/SKILL.md` → `nextcore-design/references/baseline-and-delta.md` | 21.6 KB | 24.6 KB (−12%) | ~5500 |
+| small UI change | `nextcore-design/SKILL.md` | 14.3 KB | 18.7 KB (−24%) | ~3600 |
+| audit or measure UI (blurry images, flash, contrast) | `nextcore-design/SKILL.md` → `nextcore-design/references/measurement-traps.md` | 22.3 KB | 26.7 KB (−17%) | ~5700 |
 | API route, form, mutation | `nextcore-dev/SKILL.md` → `nextcore-dev/references/api-contract.md` | 15.5 KB | 15.4 KB (same) | ~4000 |
 | schema, migration, SQL, cache | `nextcore-dev/SKILL.md` → `nextcore-dev/references/data.md` | 15.5 KB | 15.5 KB (same) | ~4000 |
 | auth and security | `nextcore-dev/SKILL.md` → `nextcore-dev/references/security.md` | 14.5 KB | 14.5 KB (same) | ~3700 |

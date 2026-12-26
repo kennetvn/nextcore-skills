@@ -73,7 +73,7 @@ Canvas drawing tools stay useful for small edits and annotations on a stored scr
    research. Inventory the existing product first; reuse it and name its inconsistencies instead of starting a
    second design system. Every non-content element gets a one-phrase **"why"** (hierarchy, status, scanning…) or is
    removed. Details: `references/design-thinking.md`. Ready-made systems exist: for a NextCore Browser screen follow
-   `systems/moonsilver/GUIDE.md`, for a shop site or its back office (warm, public + dense admin) `systems/emberglow/GUIDE.md`
+   `systems/moonsilver/GUIDE.md` (phone page or app: `MOBILE.md`, then `scripts/mobile-audit.mjs`), for a shop site or its back office (warm, public + dense admin) `systems/emberglow/GUIDE.md`
    (tokens → components → patterns → look-then-fix → measure) instead of inventing tokens.
 
 1. **One reading line** at the top of the artboard (also for redesigns):

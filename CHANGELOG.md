@@ -4,6 +4,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-12-27
+
+### Added
+- **MoonSilver on a phone.** A second set of parts for a phone page, an installed web app or an app shell: `tokens/mobile.css` (five text sizes in
+  rem, 48 px targets, safe area and keyboard as one dock), `components/mobile.css` (frame, tab bar with a raised middle place, sheet, ask card, hold to
+  confirm, composer, live line, rail from 720 px), `components/mobile.js` (keyboard, sheet, hold, toast with Undo, allowance moon), a gallery and
+  fourteen rules in `MOBILE.md` / `MOBILE.vi.md`. `tokens/tokens-light.css`: the light variant.
+- **`mobile-audit`**: opens a page or a URL with a notch and a home bar, sweeps 320 to 480 px plus tablet widths over every state and text size, and reports
+  sideways scroll, a dead band at the bottom, targets under 44 px, controls under the system bars, small, cut, tight, overlapping or pale text. No dependencies, uses the
+  Chrome that is installed. Five new cases in MoonSilver's `CASES.md`.
+
 ### Changed
 - **product-film renders only what changed.** `film-render film` keeps 2 s parts beside the film and reuses a part whose
   probe frames look the same (`--no-cache` to render everything). Parts are encoded once at delivery quality and joined

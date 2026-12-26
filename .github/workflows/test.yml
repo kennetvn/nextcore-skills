@@ -16,6 +16,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         node: [18, 20, 22]
+        # macOS runners are few and slow to get; one Node version there finds what differs by OS
+        exclude:
+          - { os: macos-latest, node: 18 }
+          - { os: macos-latest, node: 22 }
     env:
       S: plugins/nextcore-design/skills/nextcore-design/scripts
       F: plugins/nextcore-design/tests/fixtures

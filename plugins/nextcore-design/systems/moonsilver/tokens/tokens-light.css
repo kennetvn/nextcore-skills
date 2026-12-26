@@ -1,0 +1,43 @@
+/* NextCore Browser · MoonSilver — light variant. Load after tokens.css and components.css; switch with <html data-theme="light">.
+   Same role for every token; text stays at 4.5:1 or better on --ms-void. */
+:root[data-theme="light"] {
+  --ms-void: #f4f7fb;
+  --ms-deep: #eef2f9;
+  --ms-s1: rgba(255, 255, 255, .78);
+  --ms-s2: #f7f9fd;
+  --ms-s3: #e4eaf5;
+  --ms-line: rgba(40, 60, 120, .12);
+  --ms-line2: rgba(40, 60, 120, .22);
+  --ms-ink: #10151f;
+  --ms-ink2: #3b4558;
+  --ms-ink3: #566075;
+  --ms-acc: #2f3b6b;
+  --ms-acc-lo: #4a5a9a;
+  --ms-acc-hi: #1a2247;
+  --ms-acc-ink: #ffffff;
+  --ms-acc-rgb: 47, 59, 107;
+  --ms-acc-hi-rgb: 26, 34, 71;
+  --ms-btn: linear-gradient(180deg, #2b3560, #171d38);
+  --ms-btn-ink: #ffffff;
+  --ms-aurora: linear-gradient(100deg, #141a36 0%, #2f3b6b 40%, #5566b3 100%);
+  --ms-ok: #047857;
+  --ms-bad: #be123c;
+  --ms-wait: #6d28d9;
+  --ms-skip: #64748b;
+  --ms-z-raise: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 8px 24px -12px rgba(40, 60, 120, .25);
+  --ms-z-float: 0 24px 60px -20px rgba(40, 60, 120, .35), 0 0 0 1px var(--ms-line2);
+  background: var(--ms-void);
+}
+:root[data-theme="light"] .ms-btn:not(.ms-btn--primary), :root[data-theme="light"] :is(.ms-input, .ms-select, .ms-textarea) { background-color: rgba(255, 255, 255, .8); }
+:root[data-theme="light"] .ms-btn--primary { box-shadow: 0 10px 30px -10px rgba(23, 29, 56, .45), inset 0 1px 0 rgba(255, 255, 255, .18); }
+:root[data-theme="light"] .ms-btn--primary:hover { box-shadow: 0 16px 40px -10px rgba(23, 29, 56, .55), inset 0 1px 0 rgba(255, 255, 255, .25); }
+:root[data-theme="light"] .ms-btn--danger { border-color: rgba(190, 18, 60, .4); }
+:root[data-theme="light"] .ms-btn--danger:hover { background: rgba(190, 18, 60, .08); }
+:root[data-theme="light"] .ms-tabs { background: rgba(255, 255, 255, .8); }
+:root[data-theme="light"] .ms-tab[aria-selected="true"] { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(40, 60, 120, .12); }
+:root[data-theme="light"] .ms-pill--ok { border-color: rgba(4, 120, 87, .4); }
+:root[data-theme="light"] .ms-pill--bad { border-color: rgba(190, 18, 60, .4); }
+:root[data-theme="light"] .ms-pill--wait { border-color: rgba(109, 40, 217, .4); }
+:root[data-theme="light"] .ms-menu { background: rgba(255, 255, 255, .96); }
+:root[data-theme="light"] .ms-scrim { background: rgba(244, 247, 251, .8); }
+:root[data-theme="light"] .ms-state--bad { border-color: rgba(190, 18, 60, .4); }

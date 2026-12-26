@@ -1,0 +1,202 @@
+/* NextCore Browser · MoonSilver — mobile components. Needs tokens.css + mobile.css (tokens) + components.css.
+   Class pattern: .ms-m-<block>, .ms-m-<block>__<part>, .ms-m-<block>--<modifier>. Behaviour (keyboard, sheet drag, hold) is in mobile.js. */
+
+/* app shell — a column: top bar · banner · one scroller · composer · tab bar. The page itself never scrolls; no viewport-height units. */
+.ms-m-app { color-scheme: dark; position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--ms-void); color: var(--ms-ink); font: 400 var(--ms-m-fs-body)/var(--ms-m-lh-body) var(--ms-font); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+[data-theme="light"] .ms-m-app { color-scheme: light; }
+/* resets carry no weight (:where), so every component below wins over them */
+:where(.ms-m-app) :where(*, *::before, *::after) { box-sizing: border-box; }
+.ms-m-app *::before, .ms-m-app *::after { box-sizing: border-box; }
+:where(.ms-m-app) :where(button, a, summary, label, input, select, textarea, [role="button"]) { touch-action: manipulation; }
+:where(.ms-m-app) :where(button, input, select, textarea) { font: inherit; color: inherit; letter-spacing: inherit; }
+:where(.ms-m-app) :where(button) { border: 0; background: none; padding: 0; text-align: inherit; cursor: pointer; }
+:where(.ms-m-app) :where(h1, h2, h3, p, ul, ol, pre) { margin: 0; padding: 0; text-wrap: pretty; }
+:where(.ms-m-app) :where(ul, ol) { list-style: none; }
+.ms-m-icon { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.ms-m-icon--sm { width: 18px; height: 18px; }
+
+/* pressed state: every tappable thing answers the finger within one frame. Hover is a bonus for a mouse. */
+.ms-m-press { transition: transform var(--ms-m-t-press) var(--ms-ease), background-color var(--ms-m-t-press), opacity var(--ms-m-t-press); }
+.ms-m-press:active { transform: scale(.98); opacity: .82; }
+
+/* top bar — a title and at most two icons. Actions people use live at the bottom. */
+.ms-m-top { flex: none; position: relative; z-index: var(--ms-m-z-bar); display: flex; align-items: center; gap: var(--ms-sp-2); min-height: calc(var(--ms-m-top) + var(--ms-safe-t)); padding: var(--ms-safe-t) calc(var(--ms-sp-2) + var(--ms-safe-r)) 0 calc(var(--ms-m-gutter) + var(--ms-safe-l)); background: var(--ms-void); }
+.ms-m-top__t { flex: 1; min-width: 0; }
+.ms-m-top__t h1 { font: 600 var(--ms-m-fs-large)/var(--ms-m-lh-large) var(--ms-font); letter-spacing: -.01em; }
+.ms-m-top__t p { font-size: var(--ms-m-fs-sub); line-height: var(--ms-m-lh-sub); color: var(--ms-ink2); }
+.ms-m-top--large { padding-bottom: var(--ms-sp-2); align-items: flex-end; min-height: calc(76px + var(--ms-safe-t)); }
+.ms-m-ib { display: grid; place-items: center; width: var(--ms-m-tap); height: var(--ms-m-tap); border-radius: var(--ms-r-pill); color: var(--ms-ink2); flex: none; }
+.ms-m-ib:active { background: var(--ms-s3); color: var(--ms-ink); }
+
+/* the scroller — the only element that scrolls. No bar on a phone; a thin one where there is a mouse and room. */
+.ms-m-scroll, .ms-m-sheet__b { scrollbar-width: none; }
+.ms-m-scroll { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; padding: var(--ms-sp-2) calc(var(--ms-m-gutter) + var(--ms-safe-r)) var(--ms-sp-5) calc(var(--ms-m-gutter) + var(--ms-safe-l)); }
+.ms-m-h { display: flex; align-items: baseline; gap: var(--ms-sp-2); margin: var(--ms-sp-5) 0 var(--ms-sp-2); font: 500 var(--ms-m-fs-sub)/var(--ms-m-lh-sub) var(--ms-font); color: var(--ms-ink2); }
+.ms-m-h:first-child { margin-top: 0; }
+.ms-m-h span { margin-left: auto; font: 400 var(--ms-m-fs-cap)/var(--ms-m-lh-cap) var(--ms-mono); color: var(--ms-ink3); }
+
+/* tab bar — 3 to 5 places, always with a label, never hidden except behind the keyboard or a sheet */
+.ms-m-tabs { flex: none; position: relative; z-index: var(--ms-m-z-bar); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 0 calc(var(--ms-sp-1) + var(--ms-safe-r)) var(--ms-safe-b) calc(var(--ms-sp-1) + var(--ms-safe-l)); background: var(--ms-deep); border-top: 1px solid var(--ms-line); }
+.ms-m-tabs__i { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: var(--ms-m-tabbar); font: 400 min(var(--ms-m-fs-cap), 13px)/var(--ms-m-lh-cap) var(--ms-font); color: var(--ms-ink2); }
+.ms-m-tabs__i[aria-current="page"] { color: var(--ms-ink); font-weight: 500; }
+.ms-m-tabs__i[aria-current="page"]:not(.ms-m-tabs__i--main) .ms-m-icon { fill: rgba(var(--ms-acc-rgb), .22); }
+/* the list fades out before it reaches the raised disc, so no line is read half covered */
+.ms-m-tabs::before { content: ""; position: absolute; inset: auto 0 100%; height: var(--ms-sp-5); background: linear-gradient(transparent, var(--ms-deep)); pointer-events: none; }
+.ms-m-comp + .ms-m-tabs::before { content: none; }
+
+/* the one place that matters most sits in the middle on a silver disc */
+.ms-m-tabs__i--main { align-content: end; padding-bottom: var(--ms-sp-2); }
+.ms-m-tabs__disc { display: grid; place-items: center; width: 52px; height: 52px; margin-top: calc(-1 * var(--ms-sp-4)); border-radius: 50%; background: var(--ms-s3); color: var(--ms-acc); box-shadow: 0 0 0 1px rgba(var(--ms-acc-rgb), .45), 0 0 0 5px var(--ms-deep); }
+/* lit only while you are there: a bright disc on every screen would outshine the one button that matters on it */
+.ms-m-tabs__i--main[aria-current="page"] .ms-m-tabs__disc { background: var(--ms-btn); color: var(--ms-btn-ink); box-shadow: 0 0 0 4px var(--ms-deep), 0 8px 24px -8px rgba(var(--ms-acc-rgb), .7); }
+.ms-m-badge { position: absolute; top: 6px; left: calc(50% + 6px); min-width: 20px; height: 20px; padding: 0 var(--ms-sp-1); border-radius: var(--ms-r-pill); background: var(--ms-acc); color: var(--ms-acc-ink); font: 600 var(--ms-m-fs-cap)/20px var(--ms-font); text-align: center; }
+@media (max-width: 359px) { .ms-m-tabs__i { font-size: 12px; letter-spacing: -.02em; } }
+:root[data-kb="open"] .ms-m-tabs { display: none; }
+
+/* grouped list — rows share fixed lead and trail widths; text wraps to as many lines as it needs and is never cut */
+.ms-m-group { border-radius: var(--ms-r-lg); background: var(--ms-s1); border: 1px solid var(--ms-line); overflow: hidden; }
+.ms-m-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: var(--ms-sp-3); width: 100%; min-height: 64px; padding: var(--ms-sp-3); text-align: left; }
+.ms-m-row + .ms-m-row { border-top: 1px solid var(--ms-line); }
+.ms-m-row:active { background: var(--ms-s3); }
+.ms-m-row--plain { grid-template-columns: minmax(0, 1fr) auto; min-height: 52px; }
+.ms-m-row__t { display: block; text-wrap: pretty; font-weight: 500; line-height: 1.35; overflow-wrap: break-word; }
+.ms-m-row__s { display: block; font-size: var(--ms-m-fs-sub); line-height: var(--ms-m-lh-sub); color: var(--ms-ink2); text-wrap: pretty; }
+.ms-m-row__m { font: 400 var(--ms-m-fs-cap)/var(--ms-m-lh-cap) var(--ms-mono); color: var(--ms-ink2); text-align: right; white-space: nowrap; }
+
+/* provider mark; the ring turns three times on every new step, then rests as an arc: motion means news */
+.ms-m-mark { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ms-s2); }
+.ms-m-mark img { width: 22px; height: 22px; display: block; }
+.ms-m-opt > .ms-m-mark { background: none; margin: -4px; }
+.ms-m-mark--run::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--ms-line2); border-top-color: var(--ms-acc); animation: ms-spin 1.2s linear 3; }
+
+/* live line — what the agent is doing this second, right above the composer, with the way to stop it */
+.ms-m-live { flex: none; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: var(--ms-sp-3); padding: var(--ms-sp-1) calc(var(--ms-sp-3) + var(--ms-safe-r)) var(--ms-sp-1) calc(var(--ms-m-gutter) + var(--ms-safe-l)); }
+.ms-m-live p { font-size: var(--ms-m-fs-sub); line-height: var(--ms-m-lh-sub); color: var(--ms-ink2); overflow-wrap: anywhere; }
+.ms-m-live b { display: block; color: var(--ms-ink); font-weight: 500; }
+
+/* filter chips — one line that scrolls sideways; the last chip is half visible so people see there is more */
+.ms-m-chips { display: flex; gap: var(--ms-sp-2); margin: 0 calc(-1 * var(--ms-m-gutter)); padding: 0 var(--ms-m-gutter); overflow: auto hidden; scrollbar-width: none; scroll-snap-type: x proximity; }
+.ms-m-chips::-webkit-scrollbar { display: none; }
+.ms-m-chip { display: inline-flex; align-items: center; gap: var(--ms-sp-2); min-height: var(--ms-m-tap); padding: 0 var(--ms-sp-4); border-radius: var(--ms-r-pill); border: 1px solid var(--ms-line2); font-size: var(--ms-m-fs-sub); color: var(--ms-ink2); white-space: nowrap; flex: none; scroll-snap-align: start; scroll-margin: var(--ms-m-gutter); }
+.ms-m-chip[aria-pressed="true"], .ms-m-chip[aria-checked="true"] { background: var(--ms-s3); border-color: rgba(var(--ms-acc-rgb), .5); color: var(--ms-ink); font-weight: 500; }
+
+/* buttons in a hand: 48 high, full words, the main one on the right or full width at the bottom */
+.ms-m-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--ms-sp-2); min-height: var(--ms-m-tap); padding: var(--ms-sp-2) var(--ms-sp-4); border-radius: var(--ms-r-md); font: 500 var(--ms-m-fs-body)/1.25 var(--ms-font); text-align: center; overflow: hidden; }
+.ms-m-btn { background: var(--ms-s3); color: var(--ms-ink); }
+.ms-m-btn--main { background: var(--ms-btn); color: var(--ms-btn-ink); }
+.ms-m-btn--text { background: none; color: var(--ms-ink2); }
+.ms-m-btn--bad { color: var(--ms-bad); }
+.ms-m-btn:disabled { opacity: .45; }
+.ms-m-btn--wide { width: 100%; }
+.ms-m-pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--ms-m-tap-gap); }
+.ms-m-pair--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* hold to confirm — for what cannot be undone. The fill is the countdown; letting go cancels. */
+.ms-m-hold::before { content: ""; position: absolute; inset: 0; background: rgba(251, 113, 133, .38); transform: scaleX(0); transform-origin: left; transition: transform .15s linear; }
+.ms-m-hold[data-holding]::before { transform: scaleX(1); transition: transform var(--ms-m-t-hold) linear; }
+.ms-m-hold > * { position: relative; }
+.ms-m-hold { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* ask card — an agent waits for a person: who, what exactly, what happens, two answers */
+.ms-m-ask { display: grid; gap: var(--ms-sp-3); padding: var(--ms-sp-4); border-radius: var(--ms-r-lg); background: var(--ms-s1); border: 1px solid var(--ms-line2); }
+.ms-m-ask + .ms-m-ask { margin-top: var(--ms-sp-3); }
+.ms-m-ask__h { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: var(--ms-sp-3); align-items: center; width: 100%; min-height: var(--ms-m-tap); }
+.ms-m-ask__q { font-weight: 500; overflow-wrap: break-word; }
+.ms-m-ask__w { display: flex; gap: var(--ms-sp-2); align-items: flex-start; font-size: var(--ms-m-fs-sub); line-height: var(--ms-m-lh-sub); color: var(--ms-ink2); }
+.ms-m-ask__w--bad { color: var(--ms-bad); }
+.ms-m-ask__w .ms-m-icon { margin-top: 1px; }
+.ms-m-opt { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--ms-sp-3); align-items: center; width: 100%; min-height: var(--ms-m-tap); padding: var(--ms-sp-2) var(--ms-sp-3); border-radius: var(--ms-r-md); border: 1px solid var(--ms-line2); text-align: left; }
+.ms-m-opt::before { content: ""; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ms-ink3); }
+.ms-m-opt[aria-checked="true"] { border-color: var(--ms-acc); background: var(--ms-s3); }
+.ms-m-opt[aria-checked="true"]::before { border: 6px solid var(--ms-acc); }
+.ms-m-opt + .ms-m-opt { margin-top: var(--ms-sp-2); }
+
+/* code and wide tables scroll inside their own box; the page never moves sideways */
+.ms-m-code { max-height: 40vh; padding: var(--ms-sp-3); border-radius: var(--ms-r-md); background: var(--ms-deep); border: 1px solid var(--ms-line); font: 400 var(--ms-m-fs-sub)/1.55 var(--ms-mono); color: var(--ms-ink); white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; }
+.ms-m-table { overflow: auto hidden; border-radius: var(--ms-r-md); border: 1px solid var(--ms-line2); background: var(--ms-s1); }
+.ms-m-table table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--ms-m-fs-sub); line-height: var(--ms-m-lh-sub); }
+.ms-m-table :is(th, td) { padding: var(--ms-sp-3); text-align: left; vertical-align: top; min-width: 88px; }
+.ms-m-table th { font-weight: 500; color: var(--ms-ink2); background: var(--ms-s2); }
+.ms-m-table tr + tr td, .ms-m-table thead + tbody td { border-top: 1px solid var(--ms-line); }
+.ms-m-table :is(th, td):first-child { position: sticky; left: 0; z-index: 1; min-width: 104px; background: var(--ms-s2); }
+.ms-m-table .ms-num { font-family: var(--ms-mono); text-align: right; white-space: nowrap; }
+
+/* composer — rides on the keyboard; grows to 5 lines, then scrolls inside */
+.ms-m-comp { flex: none; position: relative; z-index: var(--ms-m-z-bar); padding: var(--ms-sp-2) calc(var(--ms-sp-3) + var(--ms-safe-r)) var(--ms-sp-2) calc(var(--ms-sp-3) + var(--ms-safe-l)); background: var(--ms-void); }
+.ms-m-comp:has(+ .ms-m-tabs) { padding-bottom: var(--ms-sp-5); } /* clears the silver disc */
+:root[data-kb="open"] .ms-m-comp { padding-bottom: calc(var(--ms-sp-2) + var(--ms-kb)); }
+.ms-m-comp__box { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: end; border-radius: var(--ms-r-xl); background: var(--ms-s2); border: 1px solid var(--ms-line2); }
+.ms-m-comp__box:focus-within { border-color: rgba(var(--ms-acc-hi-rgb), .6); }
+.ms-m-comp textarea { width: 100%; height: var(--ms-m-tap); max-height: calc(5 * var(--ms-m-lh-body) + 24px); padding: 12px 0; border: 0; outline: 0; resize: none; background: none; font: 400 var(--ms-m-fs-body)/var(--ms-m-lh-body) var(--ms-font); color: var(--ms-ink); field-sizing: content; min-height: var(--ms-m-tap); }
+.ms-m-comp textarea::placeholder { color: var(--ms-ink3); }
+.ms-m-send { display: grid; place-items: center; width: 40px; height: 40px; margin: 4px; border-radius: 50%; position: relative; background: var(--ms-btn); color: var(--ms-btn-ink); }
+.ms-m-send::after { content: ""; position: absolute; inset: -4px; }
+.ms-m-send:disabled { background: var(--ms-s3); color: var(--ms-ink3); }
+
+/* sheet — one task on top of the current place. One at a time. Head and foot stay, the middle scrolls. */
+.ms-m-scrim { position: fixed; inset: 0; z-index: var(--ms-m-z-sheet); background: rgba(5, 6, 10, .6); opacity: 0; transition: opacity var(--ms-m-t-sheet) var(--ms-ease); }
+.ms-m-scrim[data-open] { opacity: 1; }
+.ms-m-sheet { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; max-width: 640px; max-height: calc(100% - var(--ms-safe-t) - 12px); margin: 0 auto; border-radius: var(--ms-r-xl) var(--ms-r-xl) 0 0; background: var(--ms-deep); box-shadow: var(--ms-z-float); transform: translateY(100%); transition: transform var(--ms-m-t-sheet) var(--ms-ease); overflow: hidden; }
+.ms-m-sheet--large { height: calc(100% - var(--ms-safe-t) - 12px); }
+.ms-m-scrim[data-open] .ms-m-sheet { transform: translateY(var(--drag, 0px)); }
+.ms-m-sheet[data-dragging] { transition: none; }
+.ms-m-sheet > * { flex: none; }
+.ms-m-sheet__grab { display: block; width: 100%; height: 24px; touch-action: none; }
+.ms-m-sheet__grab::before { content: ""; display: block; width: 36px; height: 5px; margin: 8px auto 0; border-radius: 3px; background: var(--ms-ink3); }
+.ms-m-sheet__h { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 0 var(--ms-sp-2) var(--ms-sp-2) var(--ms-m-gutter); touch-action: none; }
+.ms-m-sheet__h h2:focus { outline: 0; }
+.ms-m-sheet__h h2 { font: 600 var(--ms-m-fs-title)/var(--ms-m-lh-title) var(--ms-font); }
+.ms-m-sheet > .ms-m-sheet__b { flex: 1 1 auto; min-height: 0; }
+.ms-m-sheet__b { overflow: hidden auto; overscroll-behavior: contain; padding: 0 var(--ms-m-gutter) var(--ms-sp-4); }
+.ms-m-sheet__f { padding: var(--ms-sp-3) var(--ms-m-gutter) calc(var(--ms-sp-3) + var(--ms-dock)); border-top: 1px solid var(--ms-line); background: var(--ms-deep); }
+.ms-m-sheet > .ms-m-sheet__b:last-child { padding-bottom: calc(var(--ms-sp-4) + var(--ms-dock)); }
+
+/* field on a phone: label above, 16 px text, 48 high */
+.ms-m-field { display: grid; gap: var(--ms-sp-2); }
+.ms-m-field + .ms-m-field { margin-top: var(--ms-sp-4); }
+.ms-m-field__l { font: 500 var(--ms-m-fs-sub)/var(--ms-m-lh-sub) var(--ms-font); color: var(--ms-ink2); }
+.ms-m-input { width: 100%; min-height: var(--ms-m-tap); padding: var(--ms-sp-3); border-radius: var(--ms-r-md); border: 1px solid var(--ms-line2); background: var(--ms-s2); font: 400 var(--ms-m-fs-body)/var(--ms-m-lh-body) var(--ms-font); outline: 0; }
+.ms-m-input:focus { border-color: rgba(var(--ms-acc-hi-rgb), .6); }
+.ms-m-input::placeholder { color: var(--ms-ink3); }
+.ms-m-field__e { font-size: var(--ms-m-fs-sub); line-height: var(--ms-m-lh-sub); color: var(--ms-bad); }
+
+/* switch — the whole row is the control: <button class="ms-m-row" role="switch" aria-checked>, this is only its picture */
+.ms-m-switch { width: 52px; height: 32px; border-radius: var(--ms-r-pill); flex: none; padding: var(--ms-sp-1); background: var(--ms-s3); box-shadow: inset 0 0 0 1px var(--ms-line2); }
+.ms-m-switch::before { content: ""; display: block; width: 24px; height: 24px; border-radius: 50%; background: var(--ms-ink2); transition: transform var(--ms-t-fast) var(--ms-ease); }
+[aria-checked="true"] > .ms-m-switch, .ms-m-switch[aria-checked="true"] { background: var(--ms-acc); }
+[aria-checked="true"] > .ms-m-switch::before, .ms-m-switch[aria-checked="true"]::before { transform: translateX(20px); background: var(--ms-acc-ink); }
+
+/* banner — the link is down or the numbers are old. Says since when; content below stays readable. */
+.ms-m-ban { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--ms-sp-2); min-height: var(--ms-m-tap); margin: 0 calc(var(--ms-sp-3) + var(--ms-safe-r)) var(--ms-sp-2) calc(var(--ms-sp-3) + var(--ms-safe-l)); padding: var(--ms-sp-1) var(--ms-sp-1) var(--ms-sp-1) var(--ms-sp-3); border-radius: var(--ms-r-md); background: var(--ms-s2); border: 1px solid var(--ms-line2); font-size: var(--ms-m-fs-sub); line-height: var(--ms-m-lh-sub); }
+.ms-m-ban .ms-m-btn { min-height: 44px; font-size: var(--ms-m-fs-sub); padding: 0 var(--ms-sp-3); }
+
+/* toast — above the dock, never over the main action */
+.ms-m-toast { position: fixed; inset: auto var(--ms-m-gutter) calc(var(--ms-m-tabbar) + var(--ms-safe-b) + var(--ms-sp-3)); z-index: var(--ms-m-z-toast); max-width: 480px; margin: 0 auto; padding: var(--ms-sp-3) var(--ms-sp-4); border-radius: var(--ms-r-md); background: var(--ms-s3); box-shadow: var(--ms-z-float); font-size: var(--ms-m-fs-sub); line-height: var(--ms-m-lh-sub); }
+.ms-m-toast:has(.ms-m-btn) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--ms-sp-2); padding: var(--ms-sp-1) var(--ms-sp-1) var(--ms-sp-1) var(--ms-sp-4); }
+.ms-m-toast .ms-m-btn { min-height: 44px; font-size: var(--ms-m-fs-sub); color: var(--ms-ink); }
+
+/* moon — what is left of an allowance. The lit area is exactly the share that is left; the number always stands beside it. */
+.ms-moon { width: 32px; height: 32px; flex: none; }
+.ms-moon__d { fill: var(--ms-s3); stroke: var(--ms-line2); }
+.ms-moon__l { fill: var(--ms-acc); }
+.ms-moon--low .ms-moon__l { fill: var(--ms-bad); }
+
+/* wide screens: the same places become a rail, content keeps a readable width */
+@media (min-width: 720px) {
+  .ms-m-app--rail { padding-left: calc(88px + var(--ms-safe-l)); }
+  .ms-m-app--rail > .ms-m-tabs { position: absolute; inset: 0 auto 0 0; width: calc(88px + var(--ms-safe-l)); grid-auto-flow: row; grid-auto-columns: auto; align-content: center; gap: var(--ms-sp-2); padding: var(--ms-safe-t) 0 var(--ms-safe-b) var(--ms-safe-l); border-top: 0; border-right: 1px solid var(--ms-line); }
+  .ms-m-app--rail .ms-m-tabs__disc { margin-top: 0; }
+  .ms-m-app--rail .ms-m-tabs::before { content: none; }
+  .ms-m-app--rail .ms-m-scroll { padding-inline: max(var(--ms-sp-5), calc((100% - 760px) / 2)); }
+  .ms-m-app--rail :is(.ms-m-top, .ms-m-comp, .ms-m-live) { padding-inline: max(var(--ms-sp-5), calc((100% - 760px) / 2)); }
+  .ms-m-app--rail .ms-m-comp { padding-bottom: calc(var(--ms-sp-3) + var(--ms-dock)); }
+  .ms-m-app--rail .ms-m-toast { left: 88px; bottom: calc(var(--ms-sp-5) + var(--ms-safe-b)); }
+  :root[data-kb="open"] .ms-m-app--rail > .ms-m-tabs { display: grid; }
+}
+@media (min-width: 720px) and (hover: hover) { .ms-m-scroll, .ms-m-sheet__b { scrollbar-width: thin; } }
+@media (hover: hover) {
+  .ms-m-row:is(button, a):hover, .ms-m-ib:hover { background: rgba(var(--ms-acc-rgb), .07); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-m-app *, .ms-m-app *::before, .ms-m-app *::after, .ms-m-scrim, .ms-m-sheet { animation: none !important; transition-duration: .01ms !important; }
+  .ms-m-app .ms-m-hold[data-holding]::before { transition-duration: var(--ms-m-t-hold) !important; }
+}
