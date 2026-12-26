@@ -80,3 +80,13 @@ Live preview with sound: serve the folder and open `film.html?play`, then click.
 - Do not use a song without the right to publish it, and do not commit the music file.
 - Do not say the sound is good: you measured it, you did not hear it. Name the seconds a person should listen to.
 - Do not publish, or make other cuts, from praise. Wait for a clear yes to that exact file.
+
+## Render less, not faster
+
+A captured frame costs about 50 ms on a GPU and the JPEG quality does not change that; the time goes into how many frames
+are captured. Cut that number:
+
+1. `still` / `sheet` to check a scene, `film --draft --from --to` to check its motion.
+2. The final `film` keeps 2 s parts in `<out.mp4>.parts`; after an edit only the parts that look different are rendered.
+   Delete the folder when the film is delivered. `--no-cache` if a change is shorter than a quarter of a second.
+

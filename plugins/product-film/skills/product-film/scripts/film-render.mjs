@@ -10,6 +10,8 @@
 //                --workers     browsers in parallel (default: by CPU and free memory)     --lufs -14     --music other.mp3
 //                --draft       30 fps, no motion blur: about ten times faster, use it until the cut is right
 //                --allow-offbeat   render although the audit found problems
+//                --no-cache        render every part again. By default <out.mp4>.parts keeps 2 s parts, and a part whose
+//                                  probe frames (4 a second) look the same as last time is reused instead of re-rendered
 //
 // Beside the film it writes <out.mp4>.cuts.json: where the scenes change, which film-check judges instead of guessing from
 // the picture (a cut between two dark scenes cannot be seen there, a fast exit looks like one).
@@ -17,7 +19,8 @@
 // Needs Chrome (or CHROME_PATH) and ffmpeg. The music file is the one named in scenes.js, looked up in the film folder.
 
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { cpus, freemem, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { cli, launch, serve } from './lib/chrome.mjs';
@@ -59,25 +62,43 @@ async function render() {
   const draft = has('--draft'), fps = Number(opt('--fps', draft ? 30 : 60)), S = Number(opt('--samples', draft ? 1 : 8)), W = Number(opt('--workers', free)), A = Number(opt('--from', F.start)), Z = Number(opt('--to', F.end)), N = Math.round((Z - A) * fps);
   const music = opt('--music', F.music) && resolve(dir, opt('--music', F.music)); if (music && !existsSync(music)) throw new Error(`music not found: ${music} (copy it into the film folder, or pass --music)`);
   // motion blur: 8 distinct sub-frames where things move fast (around every cut, plus `fast` in scenes.js), 4 elsewhere
-  const fast = [...F.cuts.map((c) => [c - .45, c + .75]), ...F.fast], root = process.env.FILM_TMP || tmpdir(), tmp = (sweep(root), mkdtempSync(join(root, `film-render-${process.pid}-`))), size = Math.max(fps, Math.ceil(N / W / 5)), chunks = Math.ceil(N / size), t0 = Date.now(); let next = 0, done = 0, said = 0;
+  const fast = [...F.cuts.map((c) => [c - .45, c + .75]), ...F.fast], root = process.env.FILM_TMP || tmpdir(), tmp = (sweep(root), mkdtempSync(join(root, `film-render-${process.pid}-`))), size = fps * 2, chunks = Math.ceil(N / size), t0 = Date.now(); let next = 0, done = 0, said = 0;
+  // a part is kept with small copies of a few of its frames; after an edit only the parts that look different are rendered.
+  // Compared with a tolerance, not by hash: a GPU draws the same frame a few levels apart from one browser to the next.
+  const cache = !has('--no-cache') && `${resolve(out)}.parts`, used = new Set(); if (cache) mkdirSync(cache, { recursive: true });
+  const keyOf = async (s, c) => {
+    const a = c * size, z = Math.min(N, a + size) - 1, h = createHash('sha1'), near = (x) => x >= A + a / fps - 1 && x <= A + z / fps + 1, shots = [];
+    h.update(JSON.stringify([2, fps, S, A + a / fps, z - a, F.stage, F.cuts.filter(near), F.fast.filter(([x, y]) => near(x) || near(y))]));
+    for (let k = a; k < z; k += Math.max(1, Math.round(fps / 4))) shots.push(await s.shot(A + k / fps));
+    shots.push(await s.shot(A + z / fps));
+    const r = spawnSync('ffmpeg', ['-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=480:-2:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { input: Buffer.concat(shots), maxBuffer: 1 << 28, windowsHide: true });
+    if (r.status) throw new Error(`ffmpeg on the probe frames of part ${c}: ${r.stderr}`);
+    const file = join(cache, `${h.digest('hex')}.mp4`), probe = `${file}.probe`, old = existsSync(file) && existsSync(probe) ? readFileSync(probe) : null; used.add(file).add(probe);
+    let same = old?.length === r.stdout.length; if (same) for (let i = 0; i < old.length; i++) if (Math.abs(old[i] - r.stdout[i]) > 6) { same = false; break; }
+    return { file, same, keep: () => writeFileSync(probe, r.stdout) };
+  };
+  let reused = 0;
   try {
     await Promise.all(Array.from({ length: Math.min(W, chunks) }, async () => {
       const s = await stage();
       while (next < chunks) {
-        const c = next++, vf = `${S > 1 ? `tmix=frames=${S}:weights='${Array(S).fill(1).join(' ')}',select='eq(mod(n\\,${S})\\,${S - 1})',setpts=N/${fps}/TB,` : ''}format=yuv420p`;
-        const e = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(fps * S), '-i', '-', '-vf', vf, '-r', String(fps), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', '-threads', '3', join(tmp, `${c}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'], windowsHide: true }), end = new Promise((r) => e.on('close', r)); e.stdin.on('error', () => {});
+        const c = next++, part = join(tmp, `${c}.mp4`), kept = cache && await keyOf(s, c); if (kept?.same) { copyFileSync(kept.file, part); reused++; done += Math.min(N, (c + 1) * size) - c * size; continue; }
+        const vf = `${S > 1 ? `tmix=frames=${S}:weights='${Array(S).fill(1).join(' ')}',select='eq(mod(n\\,${S})\\,${S - 1})',setpts=N/${fps}/TB,` : ''}format=yuv420p`;
+        const e = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(fps * S), '-i', '-', '-vf', vf, '-r', String(fps), '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-threads', '3', part], { stdio: ['pipe', 'inherit', 'inherit'], windowsHide: true }), end = new Promise((r) => e.on('close', r)); e.stdin.on('error', () => {});
         for (let k = c * size; k < Math.min(N, (c + 1) * size); k++) {
           const t = A + k / fps, step = S === 8 && !fast.some(([a, b]) => t >= a && t <= b) ? 2 : 1; let img;
           for (let m = 0; m < S; m++) { if (m % step === 0) { let q = t + (m / S) * .55 / fps; if (F.cuts.some((x) => x > t && x <= q)) q = t; img = await s.shot(q); } if (!e.stdin.write(img)) await new Promise((r) => e.stdin.once('drain', r)); } // never blur across a cut
           done++; const el = (Date.now() - t0) / 1000; if (el - said > 30) { said = el; console.log(`  ${done}/${N} frames, about ${Math.round((el / done) * (N - done))} s left`); }
         }
         e.stdin.end(); const code = await end; if (code) throw new Error(`ffmpeg ${code} on chunk ${c}`);
+        if (kept) { copyFileSync(part, kept.file); kept.keep(); }
       }
       await s.close();
     }));
+    if (cache) { for (const f of readdirSync(cache)) if (!used.has(join(cache, f))) rmSync(join(cache, f), { force: true }); if (reused) console.log(`  ${reused} of ${chunks} parts unchanged, reused from ${cache}`); }
     writeFileSync(join(tmp, 'list.txt'), Array.from({ length: chunks }, (_, i) => `file '${i}.mp4'`).join('\n')); mkdirSync(dirname(resolve(out)), { recursive: true });
-    const video = ['-f', 'concat', '-safe', '0', '-i', join(tmp, 'list.txt')], color = ['-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-movflags', '+faststart'], enc = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '16'];
-    if (!music) { const r = ff(['-v', 'error', '-y', ...video, ...enc, ...color, out]); if (r.status) throw new Error(r.stderr); } else {
+    const video = ['-f', 'concat', '-safe', '0', '-i', join(tmp, 'list.txt')], enc = ['-c:v', 'copy', '-movflags', '+faststart'];
+    if (!music) { const r = ff(['-v', 'error', '-y', ...video, ...enc, out]); if (r.status) throw new Error(r.stderr); } else {
       // splice: leave the track on one kick, land on another a whole number of beats later, 24 ms crossfade centred on the hit
       const J = F.splice, cut = J && Z > J[0] && A < J[0], len = Z - A, tail = cut ? Math.min(2.2, Z - J[0]) : .7, wav = join(tmp, 'music.wav'), J1 = J && Z > J[0] && A >= J[0] ? J[1] - J[0] : 0;
       const g = cut ? `[0:a]atrim=${A}:${J[0] + .012},asetpts=PTS-STARTPTS[x];[0:a]atrim=${J[1] - .012}:${J[1] + Z - J[0]},asetpts=PTS-STARTPTS[y];[x][y]acrossfade=d=0.024:c1=tri:c2=tri[z];[z]` : `[0:a]atrim=${A + J1}:${Z + J1},asetpts=PTS-STARTPTS,`;
@@ -86,7 +107,7 @@ async function render() {
       const target = Number(opt('--lufs', -14)), loud = (af) => Number(ff(['-i', wav, '-af', `${af}ebur128`, '-f', 'null', '-']).stderr.match(/I:\s+(-?[\d.]+) LUFS(?![\s\S]*I:)/)[1]), chain = (g) => `volume=${g.toFixed(2)}dB,alimiter=limit=0.84:level=false`;
       const flat = target - loud(''); let gain = flat; for (let k = 0; k < 3; k++) { const miss = target - loud(`${chain(gain)},`); if (Math.abs(miss) < .3) break; gain += miss * 1.3; }
       if (gain - flat > 3) console.log(`  the limiter works ${(gain - flat).toFixed(1)} dB hard to reach ${target} LUFS — listen for flattened kicks, or pass --lufs ${target - 2}`);
-      r = ff(['-v', 'error', '-y', ...video, '-i', wav, '-af', chain(gain), ...enc, ...color, '-c:a', 'aac', '-b:a', '256k', '-shortest', out]); if (r.status) throw new Error(r.stderr);
+      r = ff(['-v', 'error', '-y', ...video, '-i', wav, '-af', chain(gain), ...enc, '-c:a', 'aac', '-b:a', '256k', '-shortest', out]); if (r.status) throw new Error(r.stderr);
     }
     const cuts = F.cuts.filter((c) => c > A + .05 && c < Z - .05 && !F.offbeat?.includes(c)).map((c) => Math.round((c - A) * 1000) / 1000);
     writeFileSync(`${out}.cuts.json`, JSON.stringify({ seconds: N / fps, cuts }));

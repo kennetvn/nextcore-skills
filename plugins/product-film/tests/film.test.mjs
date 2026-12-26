@@ -160,6 +160,21 @@ test('film-render: writes the cut list beside the film and sweeps the folder of 
   } finally { rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); }
 });
 
+test('film-render: a second render reuses the parts that look the same and renders the one that changed', { skip: (!hasFfmpeg || !chrome) && 'needs ffmpeg and Chrome', timeout: 300000 }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'film-parts-'));
+  try {
+    cpSync(join(skill, 'template'), dir, { recursive: true });
+    const d = demoTrack(120), m = analyze(d.samples); writeFileSync(join(dir, 'demo.wav'), toWav(d.samples)); writeFileSync(join(dir, 'beats.json'), JSON.stringify({ music: 'demo.wav', ...m }));
+    let r = run('ui-extract', ['source/card.html', '--select', '.card', '--out', 'parts/card.html', '--wait', '200'], dir); assert.equal(r.status, 0, r.stderr);
+    const film = (...more) => runAsync('film-render', ['film', '.', 'out.mp4', '--draft', '--fps', '10', '--workers', '1', '--from', String(m.drop - 2), '--to', String(m.drop + 2), ...more], dir);
+    r = await film(); assert.equal(r.status, 0, r.stdout + r.stderr); assert.doesNotMatch(r.stdout, /unchanged/);
+    r = await film(); assert.equal(r.status, 0, r.stdout + r.stderr); assert.match(r.stdout, /2 of 2 parts unchanged/);
+    const page = join(dir, 'film.html'); writeFileSync(page, readFileSync(page, 'utf8').replace('</head>', '<style>* { color: rgb(255, 0, 0) !important; }</style></head>'));
+    r = await film(); assert.equal(r.status, 0, r.stdout + r.stderr); assert.doesNotMatch(r.stdout, /2 of 2 parts unchanged/, 'a changed picture is rendered again');
+    r = await film('--no-cache'); assert.equal(r.status, 0, r.stdout + r.stderr); assert.doesNotMatch(r.stdout, /unchanged/);
+  } finally { rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); }
+});
+
 test('engine: dust takes its colour from --film-dust, so it shows on a light stage', { skip: !chrome && 'no Chrome on this machine', timeout: 120000 }, async () => {
   const web = await serve(join(skill, 'template')); let b;
   try {

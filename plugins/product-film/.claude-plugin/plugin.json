@@ -1,7 +1,7 @@
 {
   "name": "product-film",
   "displayName": "Product Film",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Make a product intro film cut to any song from the product's real interface: beat-map (tempo, drop, kicks, splices), ui-extract (real components with demo data), a deterministic stage with film-render (60 fps, motion blur, music), and film-check (cuts on the beat, freezes, loudness, flashes). Zero-dependency Node; needs Chrome and ffmpeg.",
   "author": {
     "name": "kennetvn",

@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 
 ## [Unreleased]
 
+### Changed
+- **product-film renders only what changed.** `film-render film` keeps 2 s parts beside the film and reuses a part whose
+  probe frames look the same (`--no-cache` to render everything). Parts are encoded once at delivery quality and joined
+  by stream copy, so the second full-length encode is gone.
+
 ### Fixed
 - **product-film, after the first film made by someone who did not write it.** `ui-extract`: pictures served by an image proxy
   (`/_next/image?url=…webp&w=640`) became the server's error text; `border-style: solid` without its width drew 3px boxes;
