@@ -171,7 +171,7 @@
 .ms-m-ban .ms-m-btn { min-height: 44px; font-size: var(--ms-m-fs-sub); padding: 0 var(--ms-sp-3); }
 
 /* toast — toast() measures what is docked and stands above it; this bottom is for a page that has only the tab bar */
-.ms-m-toast { position: fixed; inset: auto var(--ms-m-gutter) calc(max(var(--ms-m-tabbar) + var(--ms-safe-b), var(--ms-kb)) + var(--ms-sp-3)); z-index: var(--ms-m-z-toast); max-width: 480px; margin: 0 auto; padding: var(--ms-sp-3) var(--ms-sp-4); border-radius: var(--ms-r-md); background: var(--ms-s3); box-shadow: var(--ms-z-float); font-size: var(--ms-m-fs-sub); line-height: var(--ms-m-lh-sub); }
+.ms-m-toast { position: fixed; transition: none; inset: auto var(--ms-m-gutter) calc(max(var(--ms-m-tabbar) + var(--ms-safe-b), var(--ms-kb)) + var(--ms-sp-3)); z-index: var(--ms-m-z-toast); max-width: 480px; margin: 0 auto; padding: var(--ms-sp-3) var(--ms-sp-4); border-radius: var(--ms-r-md); background: var(--ms-s3); box-shadow: var(--ms-z-float); font-size: var(--ms-m-fs-sub); line-height: var(--ms-m-lh-sub); }
 .ms-m-toast:has(.ms-m-btn) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--ms-sp-2); padding: var(--ms-sp-1) var(--ms-sp-1) var(--ms-sp-1) var(--ms-sp-4); }
 .ms-m-toast .ms-m-btn { min-height: 44px; font-size: var(--ms-m-fs-sub); color: var(--ms-ink); }
 

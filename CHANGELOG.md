@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 
 ## [Unreleased]
 
+## [1.19.3] - 2026-12-27
+
+### Fixed
+- MoonSilver `toast()` still covered the composer for people who turned on reduced motion.
+
 ## [1.19.2] - 2026-12-27
 
 ### Added

@@ -24,7 +24,7 @@ try { const parts = await import('/mobile.js'), { toast } = parts; ${script} } c
 await fetch('/result', { method: 'POST', body: JSON.stringify(out) })
 </script>`
 
-const run = async (width, script) => {
+const run = async (width, script, flags = []) => {
   let done
   const result = new Promise((r) => { done = r })
   const server = createServer(async (req, res) => {
@@ -35,7 +35,7 @@ const run = async (width, script) => {
   })
   await new Promise((r) => server.listen(0, '127.0.0.1', r))
   const profile = mkdtempSync(join(tmpdir(), 'mobile-parts-'))
-  const child = spawn(chrome, [...(process.env.CI ? ['--no-sandbox'] : []), '--headless=new', '--disable-gpu', '--no-first-run', `--user-data-dir=${profile}`,
+  const child = spawn(chrome, [...(process.env.CI ? ['--no-sandbox'] : []), '--headless=new', '--disable-gpu', '--no-first-run', ...flags, `--user-data-dir=${profile}`,
     `--window-size=${width},900`, `http://127.0.0.1:${server.address().port}/`], { stdio: 'ignore' })
   const limit = setTimeout(() => done({ error: 'timed out' }), 60000)
   try {
@@ -56,7 +56,7 @@ const inPage = (name, body) => test(name, { skip: chrome ? false : 'no Chrome on
 const above = ([bottom, top], what) => assert.ok(bottom <= top - 8 && bottom > top - 40, `${what}: the toast ends at ${bottom}, the dock starts at ${top}`)
 
 inPage('toast: stands above whatever is docked at the bottom, and moves with it', async () => {
-  for (const width of [600, 1000]) {
+  await Promise.all([[600], [1000], [600, ['--force-prefers-reduced-motion']]].map(async ([width, flags]) => {
     const r = await run(width, `
       toast(app, 'Sent', { undo: () => {}, ms: 60000 })
       out.phone = [box('.ms-m-toast').bottom, box('.ms-m-live').top]
@@ -68,10 +68,10 @@ inPage('toast: stands above whatever is docked at the bottom, and moves with it'
       app.insertAdjacentHTML('beforeend', '<div class="ms-m-scrim" data-open><section class="ms-m-sheet"><div class="ms-m-sheet__b">x</div><footer class="ms-m-sheet__f"><button class="ms-m-btn">Go</button></footer></section></div>')
       toast(app, 'Saved')
       out.sheet = [box('.ms-m-toast').bottom, box('.ms-m-sheet__f').top]
-      out.count = document.querySelectorAll('.ms-m-toast').length`)
-    for (const k of ['phone', 'keyboard', 'noLiveLine', 'sheet']) above(r[k], `${width} px, ${k}`)
+      out.count = document.querySelectorAll('.ms-m-toast').length`, flags)
+    for (const k of ['phone', 'keyboard', 'noLiveLine', 'sheet']) above(r[k], `${width} px${flags ? ', reduced motion' : ''}, ${k}`)
     assert.equal(r.count, 1)
-  }
+  }))
 })
 
 inPage('toast: an app adds its own docked strip with data-dock, and a sheet without a foot is safe from the keyboard', async () => {

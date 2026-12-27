@@ -110,8 +110,7 @@ export function toast(host, text, { undo, label = 'Undo', done, ms = undo ? 5000
   el.setAttribute('role', 'status')
   el.append(text)
   const place = () => {
-    el.style.bottom = '0px'
-    const edge = el.getBoundingClientRect().bottom, top = dockTop(host, edge)
+    const edge = el.getBoundingClientRect().bottom + parseFloat(getComputedStyle(el).bottom), top = dockTop(host, edge)
     el.style.bottom = top < edge ? `calc(${edge - top}px + var(--ms-sp-3))` : ''
   }
   const watch = new ResizeObserver(place) // the scrolling part shrinks whenever something docked grows
