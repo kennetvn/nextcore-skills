@@ -63,11 +63,11 @@ Reading line for every phone screen: **one hand, standing up, five seconds, a ba
 | Hold button | `ms-m-hold` + `holdToConfirm()` | the fill is the countdown, letting go cancels |
 | Agent mark | `ms-m-mark`, `--run` | the provider's official logo; the ring means it works |
 | Live line | `ms-m-live` | what runs this second and the way to stop it |
-| Composer | `ms-m-comp`, `ms-m-send` | grows to five lines, then scrolls inside |
+| Composer | `ms-m-comp`, `ms-m-send` | `rows="1"`; grows to five lines, then scrolls inside. `growText(textarea)` does it on engines without `field-sizing` |
 | Sheet | `ms-m-scrim` > `ms-m-sheet` + `openSheet()` | `--large` for a form with typing |
 | Allowance | `moon(left)` | the lit area is exactly the share that is left; the number says "left" beside it. Never a decoration: on an empty screen half a moon reads as 50 % |
 | Banner | `ms-m-ban` | link down, or a question that waits while the agent goes on |
-| Toast | `toast()` | one line; with `undo` it holds the answer for five seconds |
+| Toast | `toast()` | one line; with `undo` it holds the answer for five seconds. Stands above whatever is docked and moves with it; put `data-dock` on a strip of your own |
 
 An empty screen is not a picture with a slogan: show what just finished, or three things worth starting. One icon means one thing across the app (gear = the app, sliders = what is on this screen).
 

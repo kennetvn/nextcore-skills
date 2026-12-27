@@ -25,7 +25,7 @@ Khung mã xem [bản tiếng Anh](MOBILE.md#1-the-shell-ms-m-app). Bốn luật 
    (`__i--main`). Đĩa chỉ sáng khi đang ở đó: sáng ở mọi màn thì lấn nút chính của màn. Số trên biểu tượng chỉ đếm việc đang chờ chính người dùng.
 3. **Tờ đáy cho một việc, đẩy màn cho một nơi.** Mỗi lúc một tờ. Tên và nút đóng đứng yên ở trên, nút chính đứng yên ở dưới, giữa thì cuộn. Kéo xuống là đóng; đang gõ dở thì hỏi trước.
 4. **Ô soạn cưỡi trên bàn phím.** Chữ trong ô nhập từ 16 px, nhỏ hơn thì iOS phóng cả trang. Bàn phím mở thì thanh đáy đi. Khoảng dưới lấy số lớn hơn giữa bàn phím và vạch Home (`--ms-dock`),
-   không cộng. Trong vỏ app: để plugin bàn phím ở chế độ `none` rồi chuyển sự kiện `willShow` cho `watchKeyboard`.
+   không cộng. Ô cao theo chữ tới năm dòng rồi cuộn bên trong; máy cũ thì gọi `growText(textarea)`. Trong vỏ app: để plugin bàn phím ở chế độ `none` rồi chuyển sự kiện `willShow` cho `watchKeyboard`.
 5. **Năm cỡ chữ, tính bằng `rem`:** 28 · 20 · 16 · 14 · 12. Không cỡ nào dưới 12. Người dùng có phóng chữ; bố cục phải chịu được 130 % mà không cắt chữ nào.
 6. **Chữ xuống hàng, không bị cắt.** Không «…», không giới hạn dòng ở thứ người ta phải quyết. Hàng tự cao lên.
 7. **Chạm 48 × 48 px, cách nhau 8 px.** Hình có thể nhỏ hơn, vùng bấm thì không. Trong danh sách cài đặt, cả hàng là công tắc.
@@ -33,7 +33,7 @@ Khung mã xem [bản tiếng Anh](MOBILE.md#1-the-shell-ms-m-app). Bốn luật 
 9. **Bảng và mã cuộn trong hộp của nó**, cột đầu đứng yên. Trang không trượt ngang. Đừng đặt cử chỉ vuốt sát mép: mép là của nút lùi hệ thống.
 10. **Nói số liệu cũ bao lâu.** Mất nối thì giữ số cuối cùng trên màn, kèm giờ và nút nối lại, và khoá mọi nút tác động lên máy. Tin chưa gửi thì ghi là chưa gửi và nằm yên đó.
 11. **Việc không lấy lại được thì giữ, không chạm.** Hiện đủ lệnh, nói hậu quả trong một dòng, rồi `ms-m-hold` (0,7 giây) và khuôn mặt hoặc vân tay của máy. Không vuốt để cho phép, không có nút cho phép
-    trong thông báo. Mọi câu trả lời khác nằm chờ năm giây sau nút Hoàn tác (`toast(…, { undo })`). Không chọn sẵn phương án; việc phải xem mới quyết được thì khoá nút tới khi đã mở xem.
+    trong thông báo. Mọi câu trả lời khác nằm chờ năm giây sau nút Hoàn tác (`toast(…, { undo })`). Dải báo luôn đứng trên khối đáy đang có và đi theo khi bàn phím mở; dải riêng của app thì gắn `data-dock`. Không chọn sẵn phương án; việc phải xem mới quyết được thì khoá nút tới khi đã mở xem.
 12. **Thông báo không chở phần kín.** Ghi ai hỏi và việc nào, không ghi lệnh, địa chỉ, số tiền. Nút trên đó là nút vô hại: để sau, hoặc từ chối sau khi mở khoá. Mỗi việc một thông báo.
 13. **Chuyển động là tin tức.** Nhấn 0,1 giây, đẩy màn 0,28, tờ đáy 0,32, chỉ `transform` và `opacity`. Vòng quanh logo agent quay ba lượt mỗi khi sang bước mới rồi nghỉ. Không gì quay mãi: tốn pin mà không nói gì.
 14. **Từ 720 px thanh đáy thành cột bên** và nội dung giữ bề rộng dễ đọc 760 px. Máy gập, máy tính bảng, điện thoại cầm ngang dùng luôn, không cần bản thiết kế thứ hai.

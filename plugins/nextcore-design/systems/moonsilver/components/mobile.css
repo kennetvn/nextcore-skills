@@ -126,7 +126,7 @@
 :root[data-kb="open"] .ms-m-comp { padding-bottom: calc(var(--ms-sp-2) + var(--ms-kb)); }
 .ms-m-comp__box { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: end; border-radius: var(--ms-r-xl); background: var(--ms-s2); border: 1px solid var(--ms-line2); }
 .ms-m-comp__box:focus-within { border-color: rgba(var(--ms-acc-hi-rgb), .6); }
-.ms-m-comp textarea { width: 100%; height: var(--ms-m-tap); max-height: calc(5 * var(--ms-m-lh-body) + 24px); padding: 12px 0; border: 0; outline: 0; resize: none; background: none; font: 400 var(--ms-m-fs-body)/var(--ms-m-lh-body) var(--ms-font); color: var(--ms-ink); field-sizing: content; min-height: var(--ms-m-tap); }
+.ms-m-comp textarea { width: 100%; max-height: calc(5 * var(--ms-m-lh-body) + 24px); padding: 12px 0; border: 0; outline: 0; resize: none; background: none; font: 400 var(--ms-m-fs-body)/var(--ms-m-lh-body) var(--ms-font); color: var(--ms-ink); field-sizing: content; min-height: var(--ms-m-tap); }
 .ms-m-comp textarea::placeholder { color: var(--ms-ink3); }
 .ms-m-send { display: grid; place-items: center; width: 40px; height: 40px; margin: 4px; border-radius: 50%; position: relative; background: var(--ms-btn); color: var(--ms-btn-ink); }
 .ms-m-send::after { content: ""; position: absolute; inset: -4px; }
@@ -170,8 +170,8 @@
 .ms-m-ban { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--ms-sp-2); min-height: var(--ms-m-tap); margin: 0 calc(var(--ms-sp-3) + var(--ms-safe-r)) var(--ms-sp-2) calc(var(--ms-sp-3) + var(--ms-safe-l)); padding: var(--ms-sp-1) var(--ms-sp-1) var(--ms-sp-1) var(--ms-sp-3); border-radius: var(--ms-r-md); background: var(--ms-s2); border: 1px solid var(--ms-line2); font-size: var(--ms-m-fs-sub); line-height: var(--ms-m-lh-sub); }
 .ms-m-ban .ms-m-btn { min-height: 44px; font-size: var(--ms-m-fs-sub); padding: 0 var(--ms-sp-3); }
 
-/* toast — above the dock, never over the main action */
-.ms-m-toast { position: fixed; inset: auto var(--ms-m-gutter) calc(var(--ms-m-tabbar) + var(--ms-safe-b) + var(--ms-sp-3)); z-index: var(--ms-m-z-toast); max-width: 480px; margin: 0 auto; padding: var(--ms-sp-3) var(--ms-sp-4); border-radius: var(--ms-r-md); background: var(--ms-s3); box-shadow: var(--ms-z-float); font-size: var(--ms-m-fs-sub); line-height: var(--ms-m-lh-sub); }
+/* toast — toast() measures what is docked and stands above it; this bottom is for a page that has only the tab bar */
+.ms-m-toast { position: fixed; inset: auto var(--ms-m-gutter) calc(max(var(--ms-m-tabbar) + var(--ms-safe-b), var(--ms-kb)) + var(--ms-sp-3)); z-index: var(--ms-m-z-toast); max-width: 480px; margin: 0 auto; padding: var(--ms-sp-3) var(--ms-sp-4); border-radius: var(--ms-r-md); background: var(--ms-s3); box-shadow: var(--ms-z-float); font-size: var(--ms-m-fs-sub); line-height: var(--ms-m-lh-sub); }
 .ms-m-toast:has(.ms-m-btn) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--ms-sp-2); padding: var(--ms-sp-1) var(--ms-sp-1) var(--ms-sp-1) var(--ms-sp-4); }
 .ms-m-toast .ms-m-btn { min-height: 44px; font-size: var(--ms-m-fs-sub); color: var(--ms-ink); }
 
@@ -190,7 +190,7 @@
   .ms-m-app--rail .ms-m-scroll { padding-inline: max(var(--ms-sp-5), calc((100% - 760px) / 2)); }
   .ms-m-app--rail :is(.ms-m-top, .ms-m-comp, .ms-m-live) { padding-inline: max(var(--ms-sp-5), calc((100% - 760px) / 2)); }
   .ms-m-app--rail .ms-m-comp { padding-bottom: calc(var(--ms-sp-3) + var(--ms-dock)); }
-  .ms-m-app--rail .ms-m-toast { left: 88px; bottom: calc(var(--ms-sp-5) + var(--ms-safe-b)); }
+  .ms-m-app--rail .ms-m-toast { left: 88px; bottom: calc(var(--ms-sp-5) + var(--ms-dock)); }
   :root[data-kb="open"] .ms-m-app--rail > .ms-m-tabs { display: grid; }
 }
 @media (min-width: 720px) and (hover: hover) { .ms-m-scroll, .ms-m-sheet__b { scrollbar-width: thin; } }

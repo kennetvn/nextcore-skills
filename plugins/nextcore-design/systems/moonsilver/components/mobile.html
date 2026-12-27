@@ -21,7 +21,7 @@
 <!-- #home  a list, an ask card, a moon · #chat  a conversation with the composer · #sheet  one task in a sheet · add ~light for the light variant -->
 <div class="ms-m-app" id="app"></div>
 <script type="module">
-import { holdToConfirm, moon, openSheet, watchKeyboard } from './mobile.js'
+import { growText, holdToConfirm, moon, openSheet, toast, watchKeyboard } from './mobile.js'
 
 const I = {
   bell: '<path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 19a2 2 0 0 0 4 0"/>', list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
@@ -85,6 +85,8 @@ const draw = () => {
   document.querySelector('.ms-m-scrim')?.remove()
   const h = document.getElementById('hold')
   if (h) holdToConfirm(h, () => { h.firstElementChild.textContent = 'Allowed'; h.disabled = true })
+  const area = document.querySelector('.ms-m-comp textarea')
+  if (area) growText(area)
   if (view === 'sheet') show()
 }
 const show = () => {
@@ -97,6 +99,7 @@ app.addEventListener('click', (e) => {
   const go = e.target.closest('[data-go]')
   if (go) location.hash = go.dataset.go === 'chat' ? 'chat' : 'home'
   if (e.target.closest('[data-sheet]')) show()
+  if (e.target.closest('.ms-m-send')) toast(app, 'Sent when the agent is free', { undo: () => {} })
   const r = e.target.closest('[role="radio"]')
   if (r) for (const o of r.parentElement.querySelectorAll('[role="radio"]')) o.setAttribute('aria-checked', o === r)
 })

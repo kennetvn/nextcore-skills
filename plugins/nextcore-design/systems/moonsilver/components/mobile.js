@@ -84,21 +84,48 @@ export function holdToConfirm(button, onConfirm) {
   button.addEventListener('contextmenu', (e) => e.preventDefault())
 }
 
-/** A line above the dock. With `undo` it carries a button and waits `ms` before `done` runs, so an answer given with a wrong tap never leaves the phone. */
+/** Lets a composer grow with its text where the engine has no field-sizing (older WebKit and Android WebViews). Elsewhere CSS does it. */
+export function growText(area) {
+  if (CSS.supports('field-sizing', 'content')) return () => {}
+  const fit = () => { area.style.height = 'auto'; area.style.height = area.scrollHeight + 'px' }
+  area.addEventListener('input', fit)
+  fit()
+  return fit
+}
+
+// Top of the block docked at the bottom edge: the foot of the open sheet, else tab bar, composer, live line and [data-dock], as long as they touch.
+const dockTop = (host, edge) => {
+  const sheet = [...host.querySelectorAll('.ms-m-scrim[data-open] > .ms-m-sheet')].at(-1)
+  const parts = sheet ? sheet.querySelectorAll('.ms-m-sheet__f') : host.querySelectorAll('.ms-m-tabs, .ms-m-comp, .ms-m-live, [data-dock]')
+  const boxes = [...parts].filter((e) => sheet || !e.closest('.ms-m-sheet')).map((e) => [e, e.getBoundingClientRect()])
+    .filter(([e, r]) => r.height && !(e.matches('.ms-m-tabs') && r.height > r.width)) // the rail stands beside the page, not under it
+  return boxes.sort(([, a], [, b]) => b.bottom - a.bottom).reduce((top, [, r]) => (r.bottom >= top - 1 ? Math.min(top, r.top) : top), edge)
+}
+
+/** A line above the dock, whatever is docked: it moves when the keyboard opens or the composer grows. A strip of your own joins with `data-dock`. With `undo` it carries a button and waits `ms` before `done` runs, so an answer given with a wrong tap never leaves the phone. */
 export function toast(host, text, { undo, label = 'Undo', done, ms = undo ? 5000 : 2600 } = {}) {
   host.querySelector('.ms-m-toast')?.finish?.()
   const el = document.createElement('div')
   el.className = 'ms-m-toast'
   el.setAttribute('role', 'status')
   el.append(text)
-  el.finish = () => { clearTimeout(timer); el.remove(); done?.() }
+  const place = () => {
+    el.style.bottom = '0px'
+    const edge = el.getBoundingClientRect().bottom, top = dockTop(host, edge)
+    el.style.bottom = top < edge ? `calc(${edge - top}px + var(--ms-sp-3))` : ''
+  }
+  const watch = new ResizeObserver(place) // the scrolling part shrinks whenever something docked grows
+  const leave = () => { clearTimeout(timer); watch.disconnect(); el.remove() }
+  el.finish = () => { leave(); done?.() }
   const timer = setTimeout(el.finish, ms)
   if (undo) {
     const b = Object.assign(document.createElement('button'), { type: 'button', className: 'ms-m-btn ms-m-press', textContent: label })
-    b.onclick = () => { clearTimeout(timer); el.remove(); undo() }
+    b.onclick = () => { leave(); undo() }
     el.append(b)
   }
   host.append(el)
+  place()
+  for (const e of host.querySelectorAll('.ms-m-scroll, .ms-m-sheet__b')) watch.observe(e)
   return el
 }
 

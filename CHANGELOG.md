@@ -4,6 +4,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 
 ## [Unreleased]
 
+## [1.19.2] - 2026-12-27
+
+### Added
+- MoonSilver `mobile.js`: `growText(textarea)`, for engines without `field-sizing`. A strip of your own counts as docked with `data-dock`.
+
+### Fixed
+- MoonSilver `toast()` stood on the composer. It now measures the tab bar, composer, live line or sheet foot and moves when the keyboard opens.
+- MoonSilver composer never grew: a fixed `height` beat `field-sizing: content`.
+
 ## [1.19.1] - 2026-12-27
 
 ### Added
