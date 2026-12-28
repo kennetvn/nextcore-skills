@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vn-ecommerce-filing: luồng kiểm và khai báo của agent</title>
+<style>
+:root{--bg:#0f1420;--card:#19202f;--line:#2b3550;--text:#f2f4f8;--mute:#aab4c8;--agent:#4cc2ff;--person:#ffb648;--gate:#5fe3a1;--stop:#ff7d7d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05070c;color:var(--text);font:26px/1.4 "Segoe UI",system-ui,sans-serif}
+.page{width:1080px;height:1350px;background:var(--bg);padding:56px 60px;margin:0 auto 24px;display:flex;flex-direction:column;overflow:hidden}
+.kick{color:var(--agent);font-size:24px;font-weight:600}
+h1{font-size:50px;line-height:1.18;margin:8px 0 6px}
+.sub{color:var(--mute);font-size:25px}
+.legend{display:flex;gap:28px;margin:18px 0 20px;font-size:23px;color:var(--mute)}
+.legend i{display:inline-block;width:18px;height:18px;border-radius:5px;margin-right:9px;vertical-align:-2px}
+.step{display:grid;grid-template-columns:62px 1fr 128px;gap:18px;align-items:center;background:var(--card);border:2px solid var(--line);border-left:10px solid var(--agent);border-radius:16px;padding:13px 20px}
+.step.p{border-left-color:var(--person)}
+.step b{display:block;font-size:28px}
+.step span{display:block;color:var(--mute);font-size:21px;line-height:1.35}
+.n{font-size:34px;font-weight:700;color:var(--mute);text-align:center}
+.who{font-size:21px;font-weight:700;text-align:right;color:var(--agent)}
+.step.p .who{color:var(--person)}
+.arrow{height:17px;width:3px;background:var(--line);margin:0 0 0 58px}
+.foot{margin-top:auto;display:flex;justify-content:space-between;color:var(--mute);font-size:21px;border-top:2px solid var(--line);padding-top:16px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 26px;margin-top:15px}
+.box h2{font-size:30px;margin-bottom:8px}
+.box ul{list-style:none}
+.box li{padding:7px 0 7px 34px;position:relative;font-size:24px;line-height:1.38}
+.box li::before{content:"";position:absolute;left:4px;top:18px;width:13px;height:13px;border-radius:4px;background:var(--gate)}
+.box.stop li::before{background:var(--stop)}
+.box.person li::before{background:var(--person)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.two .box li{font-size:22px}
+table{width:100%;border-collapse:collapse;font-size:23px}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body>
+<section class="page" id="p1">
+  <div class="kick">nextcore-skills · vn-ecommerce-filing</div>
+  <h1>Agent khai báo website với Bộ Công Thương theo luồng nào</h1>
+  <div class="sub">Sửa website cho đúng trước, lập hồ sơ sau, người duyệt rồi mới gửi.</div>
+  <div class="legend"><span><i style="background:var(--agent)"></i>Agent làm</span><span><i style="background:var(--person)"></i>Người quyết</span></div>
+  <div class="step"><div class="n">1</div><div><b>Tra luật hiện hành</b><span>Mở nguồn chính thức, ghi ngày đã đọc (không quá 30 ngày)</span></div><div class="who">Agent</div></div><div class="arrow"></div>
+  <div class="step"><div class="n">2</div><div><b>Gom bằng chứng, chọn thủ tục</b><span>Đọc mã, dữ liệu, web thật: ai đăng bán được, có đặt hàng không</span></div><div class="who">Agent</div></div><div class="arrow"></div>
+  <div class="step"><div class="n">3</div><div><b>Kiểm cả website</b><span>Chính sách, luồng đặt hàng, giấy tờ, dữ liệu cá nhân</span></div><div class="who">Agent</div></div><div class="arrow"></div>
+  <div class="step"><div class="n">4</div><div><b>Sửa web, kiểm lại trên địa chỉ thật</b><span>Lặp tới khi cổng kiểm báo sẵn sàng</span></div><div class="who">Agent</div></div><div class="arrow"></div>
+  <div class="step"><div class="n">5</div><div><b>Lập hồ sơ</b><span>Mọi ô lấy từ giấy đăng ký hoặc website đang chạy</span></div><div class="who">Agent</div></div><div class="arrow"></div>
+  <div class="step p"><div class="n">6</div><div><b>Đăng nhập cổng, lưu nháp</b><span>Người đăng nhập, agent điền và lưu, chưa gửi</span></div><div class="who">Người + Agent</div></div><div class="arrow"></div>
+  <div class="step p"><div class="n">7</div><div><b>Đọc bản tóm tắt một trang, duyệt, gửi</b><span>Sửa hồ sơ sau khi duyệt thì phải duyệt lại</span></div><div class="who">Người</div></div><div class="arrow"></div>
+  <div class="step"><div class="n">8</div><div><b>Theo dõi sau khi gửi</b><span>Yêu cầu bổ sung, biểu tượng, báo cáo, thay đổi</span></div><div class="who">Agent</div></div>
+  <div class="foot"><span>github.com/kennetvn/nextcore-skills</span><span>1 / 3</span></div>
+</section>
+
+<section class="page" id="p2">
+  <div class="kick">Bước 3 · kiểm website</div>
+  <h1>Agent soát những gì trước khi động tới hồ sơ</h1>
+  <div class="sub">Mở web thật, không đăng nhập, ở khổ điện thoại và máy tính. Đạt phải có bằng chứng.</div>
+  <div class="box"><h2>Nội dung phải công bố</h2><ul>
+    <li>Thông tin chủ sở hữu, đúng từng chữ với giấy đăng ký</li>
+    <li>Bảo mật dữ liệu: thu gì, giữ bao lâu, ai xem, xoá thế nào</li>
+    <li>Quyền và nghĩa vụ của chủ web, người bán, người mua</li>
+    <li>Khiếu nại: kênh, các bước, thời hạn trả lời và xử lý</li>
+    <li>Giá, thanh toán, giao hàng, đổi trả, ai chịu phí</li>
+  </ul></div>
+  <div class="box"><h2>Luồng phải tự làm thử, không chỉ đọc</h2><ul>
+    <li>Tạo tài khoản: đồng ý điều khoản trước, ô không tick sẵn</li>
+    <li>Màn trước khi đặt: giá, thuế, phí tách dòng, sửa được từng mục</li>
+    <li>Đặt một đơn thật rồi huỷ, hoàn tiền đúng như trang chính sách</li>
+    <li>Người mua mở lại được đơn đã đặt</li>
+  </ul></div>
+  <div class="box stop"><h2>Hay trượt</h2><ul>
+    <li>Ghi tên thương hiệu thay tên pháp lý, địa chỉ cũ</li>
+    <li>Chép chính sách mẫu, còn tên công ty khác</li>
+    <li>Gắn biểu tượng «Đã thông báo» trước khi được xác nhận</li>
+  </ul></div>
+  <div class="foot"><span>github.com/kennetvn/nextcore-skills</span><span>2 / 3</span></div>
+</section>
+
+<section class="page" id="p3">
+  <div class="kick">Bước 7 · gửi hồ sơ</div>
+  <h1>Nút «Lưu &amp; Gửi duyệt» chỉ bấm khi đủ cả bốn</h1>
+  <div class="sub">Gửi đi là một cam kết pháp lý đứng tên chủ website.</div>
+  <div class="box"><ul>
+    <li>Cổng kiểm đạt ngay trong ngày gửi, dựa trên lần quét web cùng ngày</li>
+    <li>Chủ website đã đọc bản tóm tắt của đúng hồ sơ này và đồng ý</li>
+    <li>Người tự đăng nhập, tự nhập OTP, VNeID và ký số</li>
+    <li>Bản nháp trên cổng không khác bản tóm tắt</li>
+  </ul></div>
+  <div class="box person"><h2>Việc chỉ người làm</h2><ul>
+    <li>Ai đứng tên, thời hạn hoàn tiền, ai trả phí gửi trả</li>
+    <li>Thời gian phản hồi khiếu nại, giữ dữ liệu bao lâu</li>
+    <li>Đăng nhập, mã xác thực, chữ ký và câu đồng ý cuối</li>
+  </ul></div>
+  <div class="box"><h2>Mốc cần nhớ</h2><table>
+    <tr><td>Luật 122/2025/QH15 và Nghị định 248/2026</td><td>từ 01/07/2026</td></tr>
+    <tr><td>Hồ sơ xác nhận trước 01/07/2026 phải làm lại theo nghị định mới</td><td>trước 30/06/2027</td></tr>
+    <tr><td>Mức phạt mới theo Nghị định 444/2026</td><td>từ 01/02/2027</td></tr>
+    <tr><td>Không thông báo (cá nhân; tổ chức gấp đôi)</td><td>10 đến 15 triệu đồng</td></tr>
+  </table></div>
+  <div class="box stop"><ul><li>Đây là cách làm việc, không phải tư vấn pháp lý. Ca chưa rõ thì hỏi Sở Công Thương hoặc luật sư.</li></ul></div>
+  <div class="foot"><span>github.com/kennetvn/nextcore-skills</span><span>3 / 3</span></div>
+</section>
+</body>
+</html>

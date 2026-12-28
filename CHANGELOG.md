@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 
 ## [Unreleased]
 
+### Added
+- `vn-ecommerce-filing`: flow diagrams of the agent's checks and procedure (`docs/flow.vi.html`, three PNG pages, Vietnamese).
+
 ## [1.19.3] - 2026-12-27
 
 ### Fixed
