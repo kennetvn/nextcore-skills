@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 ## [Unreleased]
 
 ### Added
+- `nextcore-workflow` 1.5.7: "Work you find yourself" in `references/autonomy-and-issues.md`. A proposal carries a goal, a reproduced number, the expected change and a duplicate check; the owner approves.
+- `docs/autopilot-ncb.md` and `.vi.md`: project direction and the proposal box in NextCore Browser 0.3.224.
 - `vn-ecommerce-filing`: flow diagrams of the agent's checks and procedure (`docs/flow.vi.html`, three PNG pages, Vietnamese).
 
 ## [1.19.3] - 2026-12-27

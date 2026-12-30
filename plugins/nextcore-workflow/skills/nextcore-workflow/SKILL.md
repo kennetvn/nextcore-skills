@@ -85,6 +85,7 @@ Stop only for three things outside the codebase:
 
 Questions go to **one inbox** (a single pinned issue), never scattered across comments.
 Everything technical — code, schema, UI, refactors, performance — the agent decides and owns.
+Work you found yourself is proposed first: a goal, a reproduced number, no open twin; the owner approves.
 Details: `references/autonomy-and-issues.md`.
 
 ## 5. Many agents, one tree

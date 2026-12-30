@@ -145,9 +145,9 @@ before the SKILL.md split (#48). A route that grows past its budget fails the te
 | schema, migration, SQL, cache | `nextcore-dev/SKILL.md` → `nextcore-dev/references/data.md` | 15.5 KB | 15.5 KB (same) | ~4000 |
 | auth and security | `nextcore-dev/SKILL.md` → `nextcore-dev/references/security.md` | 14.5 KB | 14.5 KB (same) | ~3700 |
 | background job, resources, operations | `nextcore-dev/SKILL.md` → `nextcore-dev/references/jobs-and-ops.md` | 16.5 KB | 16.4 KB (same) | ~4200 |
-| a bug fixed twice already | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/diagnose-before-patch.md` | 17.4 KB | 19.7 KB (−11%) | ~4500 |
-| several agents on one repo | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/parallel-agents.md` | 21.4 KB | 21.0 KB (+2%) | ~5500 |
-| working from a GitHub issue | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/issue-and-commit-trail.md` | 23.7 KB | 24.8 KB (−4%) | ~6100 |
+| a bug fixed twice already | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/diagnose-before-patch.md` | 17.5 KB | 19.7 KB (−11%) | ~4500 |
+| several agents on one repo | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/parallel-agents.md` | 21.5 KB | 21.0 KB (+2%) | ~5500 |
+| working from a GitHub issue | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/issue-and-commit-trail.md` | 23.8 KB | 24.8 KB (−4%) | ~6100 |
 | deploy through an existing pipeline | `deploy-integration/SKILL.md` → `deploy-integration/references/channel-detection.md` → `deploy-integration/references/profile-schema.md` | 18.1 KB | 18.1 KB (same) | ~4600 |
 | take over a server you can already reach | `deploy-integration/SKILL.md` → `deploy-integration/references/existing-vps-import.md` → `deploy-integration/references/profile-schema.md` | 18.3 KB | 18.3 KB (same) | ~4700 |
 | set up a new server from address + root + password | `deploy-integration/SKILL.md` → `deploy-integration/references/new-vps-bootstrap.md` → `deploy-integration/references/profile-schema.md` | 19.3 KB | 19.2 KB (same) | ~4900 |

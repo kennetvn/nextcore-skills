@@ -73,6 +73,25 @@ Rules:
 A title carries a symptom you measured, not a cause you have not proven. We retitled one issue twice
 because the first title named a cause that later measurement disproved; every reader had anchored on it.
 
+## Work you find yourself
+
+Asked to look for work, or idle with an empty queue: propose, do not start. A proposal has all four, or it is dropped:
+
+1. **The goal it serves**, from the project's written direction. None yet → draft one (purpose, up to five goals with
+   metric, target and date, what not to touch) and leave metric and target blank for the owner instead of guessing.
+2. **The number now**, with the command that produces it, run again by something other than the agent that claimed it.
+3. **The number expected** after the work. A task that moves no number is not a proposal.
+4. **No open twin.** Compare meaning, not only words, with open tasks, open issues and earlier proposals, also across
+   languages. When unsure, treat it as a duplicate.
+
+The owner approves or dismisses each one. A dismissed proposal stays dismissed until its number changes. Put a daily
+token limit on looking for work and stop at it; assigned work is not affected. On someone else's repo, open no issue
+before approval.
+
+**Measured:** 32 read-only scans on two real repos (231 and 755 open items) gave 27 proposals whose number could be
+reproduced. A separate meaning check removed 5 as duplicates; reading by hand removed 1 more, an earlier proposal
+restated, so the check now covers earlier proposals too. 21 were left.
+
 ## Verify before "done"
 
 "Done" = ran the command, read the output, saw HTTP 200 / tests pass / 0 type errors / the screen.
