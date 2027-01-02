@@ -155,6 +155,23 @@ test('token-audit: iOS asset catalog colorsets read sRGB / display-P3, ints, hex
   assert.equal(single.code, 0);
 });
 
+test('token-audit: Flutter ThemeData / ColorScheme reads hex & Colors.*, pairs onX on X, skips fromSeed', () => {
+  const bad = tool('token-audit.mjs', fx('tokens', 'flutter', 'bad.dart'), '--json');
+  const got = bad.json.findings;
+  assert.ok(got.some((f) => f.rule === 'contrast' && f.where === 'light: --flutter-on-primary on --flutter-primary'), 'low contrast onPrimary on primary');
+  assert.ok(got.some((f) => f.rule === 'dark-missing' && f.where === '--flutter-surface-container-highest'), 'missing dark counterpart');
+  assert.ok(bad.json.sources.some((s) => s.includes('1 skipped (not a literal colour)')), bad.json.sources.join(' | '));
+  assert.equal(bad.code, 1);
+
+  const good = tool('token-audit.mjs', fx('tokens', 'flutter', 'good.dart'), '--json');
+  assert.deepEqual(good.json.findings, []);
+  assert.equal(good.json.tokens, 8);
+  assert.equal(good.json.darkTokens, 8);
+  assert.equal(good.json.pairsChecked, 4);
+  assert.ok(good.json.sources.some((s) => s.includes('1 skipped (not a literal colour)')), good.json.sources.join(' | '));
+  assert.equal(good.code, 0);
+});
+
 test('token-audit: Style Dictionary and Tokens Studio JSON flatten groups and resolve aliases', () => {
   for (const format of ['style-dictionary', 'tokens-studio']) {
     const bad = tool('token-audit.mjs', fx('tokens', format, 'bad.json'), '--json');

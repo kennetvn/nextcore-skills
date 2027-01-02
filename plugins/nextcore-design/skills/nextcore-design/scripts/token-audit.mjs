@@ -10,6 +10,7 @@
 //   read as text, never executed — values that are not literal colours are skipped and counted).
 //   Android values/colors.xml and values-night/colors.xml (→ --android-color-<name>; ARGB and @color references).
 //   iOS *.xcassets/**/*.colorset/Contents.json (→ --ios-color-<name>; sRGB / display-P3 floats, 0–255 ints, hex; luminosity: dark).
+//   Flutter .dart files with ColorScheme(...) / ThemeData(...) (→ --flutter-<role>; Color(0xAARRGGBB) & Colors.<name>; darkTheme / Brightness.dark).
 //   Style Dictionary / Tokens Studio JSON (nested color groups → --group-name; dot-path aliases are resolved).
 //
 // Checks
@@ -314,6 +315,190 @@ function iosColorSet(text, file) {
   return { lightColors, darkColors, skipped };
 }
 
+/** Strip /* ... *\/ and // ... comments while preserving string literals. */
+function stripJsComments(text) {
+  let out = '';
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    const n = text[i + 1];
+    if (c === '"' || c === "'" || c === '`') {
+      const q = c;
+      out += c;
+      i++;
+      while (i < text.length) {
+        out += text[i];
+        if (text[i] === '\\' && i + 1 < text.length) { out += text[++i]; i++; continue; }
+        if (text[i] === q) break;
+        i++;
+      }
+    } else if (c === '/' && n === '*') {
+      out += ' ';
+      i += 2;
+      while (i < text.length && !(text[i] === '*' && text[i + 1] === '/')) {
+        if (text[i] === '\n') out += '\n';
+        i++;
+      }
+      i++;
+    } else if (c === '/' && n === '/') {
+      while (i < text.length && text[i] !== '\n') i++;
+      if (i < text.length) out += '\n';
+    } else {
+      out += c;
+    }
+  }
+  return out;
+}
+
+/** Match balanced delimiter pair starting at openIdx; returns { body, end } or null. */
+function matchBalanced(src, openIdx, open = '(', close = ')') {
+  if (src[openIdx] !== open) return null;
+  let depth = 0;
+  for (let i = openIdx; i < src.length; i++) {
+    const c = src[i];
+    if (c === '"' || c === "'" || c === '`') {
+      const q = c;
+      i++;
+      while (i < src.length) {
+        if (src[i] === '\\') { i += 2; continue; }
+        if (src[i] === q) break;
+        i++;
+      }
+      continue;
+    }
+    if (c === open) depth++;
+    else if (c === close) {
+      depth--;
+      if (depth === 0) return { body: src.slice(openIdx + 1, i), end: i };
+    }
+  }
+  return null;
+}
+
+/** Split text on top-level commas, ignoring nested ()[]{} and quoted strings. */
+function splitTopLevelArgs(body) {
+  const parts = [];
+  let start = 0;
+  let depth = 0;
+  for (let i = 0; i < body.length; i++) {
+    const c = body[i];
+    if (c === '"' || c === "'" || c === '`') {
+      const q = c;
+      i++;
+      while (i < body.length) {
+        if (body[i] === '\\') { i += 2; continue; }
+        if (body[i] === q) break;
+        i++;
+      }
+      continue;
+    }
+    if ('([{'.includes(c)) depth++;
+    else if (')]}'.includes(c)) depth = Math.max(0, depth - 1);
+    else if (c === ',' && depth === 0) {
+      const part = body.slice(start, i).trim();
+      if (part) parts.push(part);
+      start = i + 1;
+    }
+  }
+  const tail = body.slice(start).trim();
+  if (tail) parts.push(tail);
+  return parts;
+}
+
+const FLUTTER_COLORS = {
+  white: '#ffffff', white70: '#ffffffb3', white60: '#ffffff99', white54: '#ffffff8a',
+  white38: '#ffffff61', white30: '#ffffff4d', white24: '#ffffff3d', white12: '#ffffff1f', white10: '#ffffff1a',
+  black: '#000000', black87: '#000000dd', black54: '#0000008a', black45: '#00000073',
+  black38: '#00000061', black26: '#00000042', black12: '#0000001f',
+  transparent: '#00000000',
+  red: '#f44336', pink: '#e91e63', purple: '#9c27b0', deepPurple: '#673ab7',
+  indigo: '#3f51b5', blue: '#2196f3', lightBlue: '#03a9f4', cyan: '#00bcd4',
+  teal: '#009688', green: '#4caf50', lightGreen: '#8bc34a', lime: '#cddc39',
+  yellow: '#ffeb3b', amber: '#ffc107', orange: '#ff9800', deepOrange: '#ff5722',
+  brown: '#795548', grey: '#9e9e9e', blueGrey: '#607d8b',
+};
+
+const argbHexToCss = (hex8) => {
+  const a = hex8.slice(0, 2).toLowerCase();
+  const rgb = hex8.slice(2).toLowerCase();
+  return a === 'ff' ? `#${rgb}` : `#${rgb}${a}`;
+};
+
+function parseFlutterColor(expr) {
+  const s = expr.trim().replace(/^const\s+/, '');
+  let m = s.match(/^(?:Color|ui\.Color)\(\s*0x([0-9a-fA-F_]+)\s*\)$/);
+  if (m) {
+    const h = m[1].replace(/_/g, '');
+    if (h.length === 8) return argbHexToCss(h);
+    if (h.length === 6) return `#${h.toLowerCase()}`;
+    return null;
+  }
+  m = s.match(/^(?:Color|ui\.Color)\.fromARGB\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/);
+  if (m) {
+    const h = (n) => Math.min(255, Math.max(0, Number(n))).toString(16).padStart(2, '0');
+    return argbHexToCss(`${h(m[1])}${h(m[2])}${h(m[3])}${h(m[4])}`);
+  }
+  m = s.match(/^(?:Color|ui\.Color)\.fromRGBO\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)$/);
+  if (m) {
+    const h = (n) => Math.min(255, Math.max(0, Math.round(n))).toString(16).padStart(2, '0');
+    const a = Math.min(1, Math.max(0, parseFloat(m[4])));
+    return a >= 1 ? `#${h(+m[1])}${h(+m[2])}${h(+m[3])}` : `#${h(+m[1])}${h(+m[2])}${h(+m[3])}${h(a * 255)}`;
+  }
+  m = s.match(/^Colors\.([a-zA-Z0-9]+)$/);
+  if (m && FLUTTER_COLORS[m[1]]) return FLUTTER_COLORS[m[1]];
+  return null;
+}
+
+/** Flutter .dart ThemeData / ColorScheme → { lightColors, darkColors, skipped }. Never executes the file. */
+function flutterTheme(text) {
+  const src = stripJsComments(text);
+  const lightColors = [];
+  const darkColors = [];
+  let skipped = 0;
+
+  const darkSpans = [];
+  for (const m of src.matchAll(/\bThemeData\s*\(/g)) {
+    const openIdx = m.index + m[0].length - 1;
+    const call = matchBalanced(src, openIdx);
+    if (!call) continue;
+    const before = src.slice(Math.max(0, m.index - 40), m.index);
+    const hasDarkArg = splitTopLevelArgs(call.body).some((a) => /^brightness\s*:\s*Brightness\.dark\b/.test(a));
+    if (/darkTheme\s*:\s*$/.test(before) || hasDarkArg) darkSpans.push([openIdx, call.end]);
+  }
+  const inDarkSpan = (idx) => darkSpans.some(([s, e]) => idx >= s && idx <= e);
+
+  for (const m of src.matchAll(/\bColorScheme(?:\.(light|dark|fromSeed))?\s*\(/g)) {
+    const kind = m[1] || '';
+    if (kind === 'fromSeed') { skipped++; continue; }
+    const openIdx = m.index + m[0].length - 1;
+    const call = matchBalanced(src, openIdx);
+    if (!call) continue;
+    const argsList = splitTopLevelArgs(call.body);
+    let isDark = kind === 'dark';
+    let explicitBrightness = kind === 'dark' || kind === 'light';
+    const entries = [];
+    for (const arg of argsList) {
+      const kv = arg.match(/^([a-zA-Z_]\w*)\s*:\s*([\s\S]+)$/);
+      if (!kv) { skipped++; continue; }
+      const [, key, val] = kv;
+      if (key === 'brightness') {
+        explicitBrightness = true;
+        if (/\bBrightness\.dark\b/.test(val)) isDark = true;
+        else if (/\bBrightness\.light\b/.test(val)) isDark = false;
+        continue;
+      }
+      const hex = parseFlutterColor(val);
+      if (!hex) { skipped++; continue; }
+      entries.push([`flutter-${tokenSlug(key)}`, hex]);
+    }
+    if (!explicitBrightness) {
+      const before = src.slice(Math.max(0, m.index - 40), m.index);
+      isDark = /darkTheme\s*:\s*$/.test(before) || inDarkSpan(m.index);
+    }
+    (isDark ? darkColors : lightColors).push(...entries);
+  }
+  return { lightColors, darkColors, skipped };
+}
+
 /** Expand .xcassets / .colorset directories into sorted Contents.json paths. */
 function expandTokenFiles(files) {
   const out = [];
@@ -366,6 +551,14 @@ for (const f of expandTokenFiles(tokenFiles)) {
     for (const [k, v] of colors) (isDark ? dark : light).set(k, v);
     if (isDark && colors.length) hasDark = true;
     sources.push(`${f}: ${colors.length} Android colour(s)${isDark ? ' (dark)' : ''}`);
+    continue;
+  }
+  if (/\.dart$/i.test(f)) {
+    const { lightColors, darkColors, skipped } = flutterTheme(raw);
+    for (const [k, v] of lightColors) light.set(k, v);
+    for (const [k, v] of darkColors) dark.set(k, v);
+    if (darkColors.length) hasDark = true;
+    sources.push(`${f}: ${lightColors.length + darkColors.length} Flutter colour(s)${darkColors.length ? ' (incl. dark)' : ''}${skipped ? `, ${skipped} skipped (not a literal colour)` : ''}`);
     continue;
   }
   if (/tailwind\.config\.[cm]?[jt]s$/i.test(f)) {
@@ -421,6 +614,8 @@ for (const n of names) {
   if (m) add(n, m[1], 'X-fg on X');
   m = n.match(/^(.*)-ink$/);
   if (m) add(n, `${m[1]}-soft`, 'X-ink on X-soft');
+  m = n.match(/^(flutter|compose)-on-(.+)$/);
+  if (m) add(n, `${m[1]}-${m[2]}`, 'onX on X');
 }
 const TEXTS = ['ink', 'ink-soft', 'ink-muted', 'text', 'text-muted', 'foreground', 'fg', 'contrast'];
 const GROUNDS = ['bg', 'background', 'surface', 'cream', 'card', 'canvas', 'base'];
