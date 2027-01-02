@@ -12,6 +12,7 @@
 //   iOS *.xcassets/**/*.colorset/Contents.json (→ --ios-color-<name>; sRGB / display-P3 floats, 0–255 ints, hex; luminosity: dark).
 //   Flutter .dart files with ColorScheme(...) / ThemeData(...) (→ --flutter-<role>; Color(0xAARRGGBB) & Colors.<name>; darkTheme / Brightness.dark).
 //   Jetpack Compose .kt files with lightColorScheme(...) / darkColorScheme(...) and val X = Color(0xFF...) (→ --compose-<role>).
+//   MUI / styled-components / Emotion theme files (.js/.ts/.mjs/.cjs with createTheme({ palette }) or exported theme object → --palette-<group>-<key>).
 //   Style Dictionary / Tokens Studio JSON (nested color groups → --group-name; dot-path aliases are resolved).
 //
 // Checks
@@ -558,6 +559,81 @@ function composeTheme(text, vals) {
   return { lightColors, darkColors, skipped };
 }
 
+/** MUI / styled-components / Emotion theme object → { lightColors, darkColors, skipped }. Never executes the file. */
+function jsThemePalette(text, file) {
+  const src = stripJsComments(text);
+  const lightColors = [];
+  const darkColors = [];
+  let skipped = 0;
+  const MUI_META = new Set(['mode', 'type', 'contrastThreshold', 'tonalOffset']);
+
+  const readString = (raw) => {
+    const s = raw.trim();
+    const m = s.match(/^(?:'([^'\\]*(?:\\.[^'\\]*)*)'|"([^"\\]*(?:\\.[^"\\]*)*)"|`([^`$\\]*(?:\\.[^`$\\]*)*)`)$/);
+    if (!m) return null;
+    return (m[1] ?? m[2] ?? m[3] ?? '').replace(/\\(.)/g, '$1');
+  };
+
+  const walkObj = (body, prefix, out) => {
+    for (const part of splitTopLevelArgs(body)) {
+      if (part.startsWith('...')) { skipped++; continue; }
+      const colonIdx = (() => {
+        let depth = 0;
+        for (let i = 0; i < part.length; i++) {
+          const c = part[i];
+          if (c === '"' || c === "'" || c === '`') {
+            const q = c;
+            i++;
+            while (i < part.length) {
+              if (part[i] === '\\') { i += 2; continue; }
+              if (part[i] === q) break;
+              i++;
+            }
+            continue;
+          }
+          if ('([{'.includes(c)) depth++;
+          else if (')]}'.includes(c)) depth = Math.max(0, depth - 1);
+          else if (c === ':' && depth === 0) return i;
+        }
+        return -1;
+      })();
+      if (colonIdx === -1) { skipped++; continue; }
+      const rawKey = part.slice(0, colonIdx).trim();
+      const rawVal = part.slice(colonIdx + 1).trim();
+      const key = readString(rawKey) ?? rawKey;
+      if (!key) { skipped++; continue; }
+      if (prefix === 'palette' && MUI_META.has(key)) continue;
+      if (rawVal.startsWith('{')) {
+        const inner = matchBalanced(rawVal, 0, '{', '}');
+        if (inner) walkObj(inner.body, `${prefix}-${tokenSlug(key)}`, out);
+        else skipped++;
+      } else {
+        const s = readString(rawVal);
+        if (s !== null && parseColor(s)) out.push([`${prefix}-${tokenSlug(key)}`, s]);
+        else skipped++;
+      }
+    }
+  };
+
+  const fileDark = /dark/i.test(basename(file));
+  for (const m of src.matchAll(/\bpalette\s*:\s*\{/g)) {
+    const openIdx = m.index + m[0].length - 1;
+    const call = matchBalanced(src, openIdx, '{', '}');
+    if (!call) continue;
+    let isDark = fileDark;
+    const modeMatch = call.body.match(/\b(?:mode|type)\s*:\s*(['"])(dark|light)\1/i);
+    if (modeMatch) isDark = modeMatch[2].toLowerCase() === 'dark';
+    else {
+      const before = src.slice(Math.max(0, m.index - 80), m.index);
+      if (/\bdark\s*:\s*\{\s*$/.test(before) || /\bdark\w*Theme\b[\s\S]{0,40}$/i.test(before)) isDark = true;
+    }
+    const entries = [];
+    walkObj(call.body, 'palette', entries);
+    (isDark ? darkColors : lightColors).push(...entries);
+  }
+  return { lightColors, darkColors, skipped };
+}
+
 /** Expand .xcassets / .colorset directories into sorted Contents.json paths. */
 function expandTokenFiles(files) {
   const out = [];
@@ -640,6 +716,16 @@ for (const f of expandedFiles) {
     sources.push(`${f}: ${colors.length} colour(s) read${notColour ? ` (${notColour} not a colour value, e.g. hsl(var(--x)))` : ''}, ${skipped} skipped (not a literal value)`);
     continue;
   }
+  if (/\.[cm]?[jt]s$/i.test(f)) {
+    const { lightColors, darkColors, skipped } = jsThemePalette(raw, f);
+    if (lightColors.length || darkColors.length || skipped) {
+      for (const [k, v] of lightColors) light.set(k, v);
+      for (const [k, v] of darkColors) dark.set(k, v);
+      if (darkColors.length) hasDark = true;
+      sources.push(`${f}: ${lightColors.length + darkColors.length} theme palette colour(s)${darkColors.length ? ' (incl. dark)' : ''}${skipped ? `, ${skipped} skipped (not a literal colour)` : ''}`);
+      continue;
+    }
+  }
   const css = stripComments(raw);
   // SCSS `$name: value;` / LESS `@name: value;` at the top level are tokens too (light theme)
   if (/\.(scss|sass|less)$/i.test(f)) {
@@ -688,7 +774,12 @@ for (const n of names) {
   if (m) add(n, `${m[1]}-soft`, 'X-ink on X-soft');
   m = n.match(/^(flutter|compose)-on-(.+)$/);
   if (m) add(n, `${m[1]}-${m[2]}`, 'onX on X');
+  m = n.match(/^palette-(.+)-contrast-text$/);
+  if (m) add(n, `palette-${m[1]}-main`, 'contrastText on main');
 }
+const paletteTexts = names.filter((n) => n.startsWith('palette-text-'));
+const paletteBgs = names.filter((n) => n.startsWith('palette-background-'));
+for (const t of paletteTexts) for (const g of paletteBgs) add(t, g, 'text on background');
 const TEXTS = ['ink', 'ink-soft', 'ink-muted', 'text', 'text-muted', 'foreground', 'fg', 'contrast'];
 const GROUNDS = ['bg', 'background', 'surface', 'cream', 'card', 'canvas', 'base'];
 // prefix = the first word (ds-…) or everything before a known text/ground suffix (wp--preset--color--…, color-…)
@@ -731,7 +822,7 @@ if (hasDark) {
     if (dark.has(n)) continue;
     const c = resolve(light, n);
     // -fg / -on tokens sit on a coloured fill, not on the page, so they do not vanish in dark mode.
-    if (!c || c.a < 1 || /^var\(/.test(light.get(n)) || /-(fg|on|foreground)$|^(.*-)?(white|black)$/.test(n)) continue;
+    if (!c || c.a < 1 || /^var\(/.test(light.get(n)) || /-(fg|on|foreground|contrast-text)$|^(.*-)?(white|black)$/.test(n)) continue;
     const L = lum(c);
     if (L > 0.8 || L < 0.02) push('dark-missing', 'warn', tok(n), `${light.get(n)} has no dark-theme value — near-${L > 0.8 ? 'white' : 'black'} colours vanish or glare in dark mode`);
   }

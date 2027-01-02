@@ -188,6 +188,23 @@ test('token-audit: Jetpack Compose lightColorScheme / darkColorScheme resolves v
   assert.equal(good.code, 0);
 });
 
+test('token-audit: MUI / Emotion theme objects read palette, mode: dark, text on background', () => {
+  const bad = tool('token-audit.mjs', fx('tokens', 'mui', 'bad.ts'), '--json');
+  const got = bad.json.findings;
+  assert.ok(got.some((f) => f.rule === 'contrast' && f.where === 'light: --palette-text-primary on --palette-background-default'), 'low contrast text on background');
+  assert.ok(got.some((f) => f.rule === 'dark-missing' && f.where === '--palette-background-paper'), 'missing dark counterpart');
+  assert.ok(bad.json.sources.some((s) => s.includes('1 skipped (not a literal colour)')), bad.json.sources.join(' | '));
+  assert.equal(bad.code, 1);
+
+  const good = tool('token-audit.mjs', fx('tokens', 'mui', 'good.ts'), '--json');
+  assert.deepEqual(good.json.findings, []);
+  assert.equal(good.json.tokens, 6);
+  assert.equal(good.json.darkTokens, 6);
+  assert.equal(good.json.pairsChecked, 5);
+  assert.ok(good.json.sources.some((s) => s.includes('1 skipped (not a literal colour)')), good.json.sources.join(' | '));
+  assert.equal(good.code, 0);
+});
+
 test('token-audit: Style Dictionary and Tokens Studio JSON flatten groups and resolve aliases', () => {
   for (const format of ['style-dictionary', 'tokens-studio']) {
     const bad = tool('token-audit.mjs', fx('tokens', format, 'bad.json'), '--json');
