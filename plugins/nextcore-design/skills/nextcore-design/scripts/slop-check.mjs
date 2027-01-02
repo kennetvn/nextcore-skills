@@ -468,4 +468,4 @@ if (asJson) {
   const errors = findings.filter((f) => f.level === 'error').length;
   console.log(`\nslop-check: ${findings.length} finding(s), ${errors} error(s)` + (findings.length ? ' — ' + Object.entries(byRule).map(([k, v]) => `${k} ${v}`).join(' · ') : ''));
 }
-process.exit(!warnOnly && findings.some((f) => f.level === 'error') ? 1 : 0);
+process.exitCode = !warnOnly && findings.some((f) => f.level === 'error') ? 1 : 0;
