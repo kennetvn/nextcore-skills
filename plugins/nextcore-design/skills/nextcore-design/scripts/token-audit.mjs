@@ -9,6 +9,7 @@
 //   Tailwind v3 tailwind.config.{js,cjs,mjs,ts} (theme.colors / theme.extend.colors → --color-<group>-<shade>;
 //   read as text, never executed — values that are not literal colours are skipped and counted).
 //   Android values/colors.xml and values-night/colors.xml (→ --android-color-<name>; ARGB and @color references).
+//   iOS *.xcassets/**/*.colorset/Contents.json (→ --ios-color-<name>; sRGB / display-P3 floats, 0–255 ints, hex; luminosity: dark).
 //   Style Dictionary / Tokens Studio JSON (nested color groups → --group-name; dot-path aliases are resolved).
 //
 // Checks
@@ -23,7 +24,7 @@
 // Exit 1 when an error exists (CI / pre-commit), 0 otherwise.
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, extname, relative } from 'node:path';
+import { join, extname, relative, basename, dirname } from 'node:path';
 
 const args = process.argv.slice(2);
 if (args.includes('--help') || args.includes('-h')) {
@@ -128,12 +129,13 @@ function themeJson(text) {
   };
 }
 
-const androidTokenSlug = (name) => String(name)
+const tokenSlug = (name) => String(name)
   .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
   .replace(/[_\s]+/g, '-')
   .replace(/-+/g, '-')
   .replace(/^-|-$/g, '')
   .toLowerCase();
+const androidTokenSlug = tokenSlug;
 
 /** Android values XML → { dark, colors: [[name, value]] }. */
 function androidColors(text, file) {
@@ -234,6 +236,101 @@ function tailwindConfig(text) {
   return { colors, skipped };
 }
 
+/** iOS asset catalog colorset Contents.json → { lightColors, darkColors, skipped }. */
+function iosColorSet(text, file) {
+  const j = JSON.parse(text);
+  const name = tokenSlug(basename(dirname(file)).replace(/\.colorset$/i, ''));
+  const token = `ios-color-${name}`;
+  const lightColors = [];
+  const darkColors = [];
+  let skipped = 0;
+
+  const parseChannel = (raw, asByte) => {
+    if (typeof raw === 'number' && Number.isFinite(raw)) return asByte ? raw / 255 : raw;
+    if (typeof raw !== 'string') return null;
+    const s = raw.trim();
+    if (/^0x[0-9a-f]+$/i.test(s)) return parseInt(s, 16) / 255;
+    if (!/^-?\d+(?:\.\d+)?$/.test(s)) return null;
+    const n = parseFloat(s);
+    return asByte ? n / 255 : n;
+  };
+  const p3ToSrgb = (r, g, b) => {
+    const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    const enc = (c) => (c <= 0.0031308 ? c * 12.92 : 1.055 * (c ** (1 / 2.4)) - 0.055);
+    const lr = lin(r), lg = lin(g), lb = lin(b);
+    const clamp = (x) => Math.min(1, Math.max(0, x));
+    return [
+      enc(clamp(1.2249401 * lr - 0.2249402 * lg)),
+      enc(clamp(-0.0420570 * lr + 1.0420571 * lg)),
+      enc(clamp(-0.0196376 * lr - 0.0786361 * lg + 1.0982736 * lb)),
+    ];
+  };
+  const toHex = (r, g, b, a) => {
+    const h = (x) => Math.round(Math.min(1, Math.max(0, x)) * 255).toString(16).padStart(2, '0');
+    return a < 1 ? `#${h(r)}${h(g)}${h(b)}${h(a)}` : `#${h(r)}${h(g)}${h(b)}`;
+  };
+  const decodeColor = (color) => {
+    if (!color || typeof color !== 'object') return null;
+    if (color.reference || color.platform) return null;
+    const space = String(color['color-space'] || 'srgb').toLowerCase();
+    const c = color.components;
+    if (!c || typeof c !== 'object') return null;
+    if (c.red === undefined || c.green === undefined || c.blue === undefined) return null;
+    if (!['srgb', 'extended-srgb', 'display-p3'].includes(space)) return null;
+    const rgbRaw = [c.red, c.green, c.blue];
+    const asByte = rgbRaw.some((v) => {
+      if (typeof v === 'number') return v > 1;
+      if (typeof v === 'string') return /^0x/i.test(v.trim()) || (!v.includes('.') && parseFloat(v) > 1);
+      return false;
+    });
+    const r = parseChannel(c.red, asByte);
+    const g = parseChannel(c.green, asByte);
+    const b = parseChannel(c.blue, asByte);
+    if (r === null || g === null || b === null) return null;
+    let a = 1;
+    if (c.alpha !== undefined) {
+      const aByte = typeof c.alpha === 'number'
+        ? c.alpha > 1
+        : /^0x/i.test(String(c.alpha).trim()) || (!String(c.alpha).includes('.') && parseFloat(c.alpha) > 1);
+      const parsedA = parseChannel(c.alpha, aByte);
+      if (parsedA === null) return null;
+      a = parsedA;
+    }
+    const [sr, sg, sb] = space === 'display-p3' ? p3ToSrgb(r, g, b) : [r, g, b];
+    return toHex(sr, sg, sb, a);
+  };
+
+  const entries = Array.isArray(j?.colors) ? j.colors : [];
+  for (const entry of entries) {
+    const appearances = Array.isArray(entry?.appearances) ? entry.appearances : [];
+    const isHighContrast = appearances.some((a) => a?.appearance === 'contrast' && String(a?.value).toLowerCase() === 'high');
+    if (isHighContrast) continue;
+    const hex = decodeColor(entry?.color);
+    if (!hex) { skipped++; continue; }
+    const isDark = appearances.some((a) => a?.appearance === 'luminosity' && String(a?.value).toLowerCase() === 'dark');
+    if (isDark) darkColors.push([token, hex]);
+    else lightColors.push([token, hex]);
+  }
+  return { lightColors, darkColors, skipped };
+}
+
+/** Expand .xcassets / .colorset directories into sorted Contents.json paths. */
+function expandTokenFiles(files) {
+  const out = [];
+  const walkColorsets = (dir) => {
+    for (const entry of readdirSync(dir).sort()) {
+      const p = join(dir, entry);
+      if (statSync(p).isDirectory()) walkColorsets(p);
+      else if (/\.colorset$/i.test(basename(dir)) && entry.toLowerCase() === 'contents.json') out.push(p);
+    }
+  };
+  for (const f of files) {
+    if (statSync(f).isDirectory() && /\.(xcassets|colorset)$/i.test(f)) walkColorsets(f);
+    else out.push(f);
+  }
+  return out;
+}
+
 // ---------- build themes ----------
 const SIGIL = new Map(); // SCSS `$` / LESS `@` tokens keep their own sigil in reports
 const tok = (n) => `${SIGIL.get(n) || '--'}${n}`;
@@ -241,8 +338,16 @@ const light = new Map();
 const dark = new Map();
 const sources = []; // non-CSS files: what was read, what was skipped
 let hasDark = false;
-for (const f of tokenFiles) {
+for (const f of expandTokenFiles(tokenFiles)) {
   const raw = readFileSync(f, 'utf8');
+  if (/\.colorset[\\/]Contents\.json$/i.test(f)) {
+    const { lightColors, darkColors, skipped } = iosColorSet(raw, f);
+    for (const [k, v] of lightColors) light.set(k, v);
+    for (const [k, v] of darkColors) dark.set(k, v);
+    if (darkColors.length) hasDark = true;
+    sources.push(`${f}: ${lightColors.length + darkColors.length} iOS colour(s)${darkColors.length ? ' (incl. dark)' : ''}${skipped ? `, ${skipped} skipped (not a literal colour)` : ''}`);
+    continue;
+  }
   if (/\.json$/i.test(f)) {
     const { dark: isDark, colors } = themeJson(raw);
     if (colors.length) {

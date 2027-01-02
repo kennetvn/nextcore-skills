@@ -132,6 +132,29 @@ test('token-audit: Android colors.xml resolves @color references and ARGB; value
   assert.equal(good.code, 0);
 });
 
+test('token-audit: iOS asset catalog colorsets read sRGB / display-P3, ints, hex and dark appearance', () => {
+  const bad = tool('token-audit.mjs', fx('tokens', 'ios', 'bad', 'Assets.xcassets'), '--json');
+  const got = bad.json.findings;
+  assert.ok(got.some((f) => f.rule === 'contrast' && f.where === 'light: --ios-color-foreground on --ios-color-background'), 'low contrast pair');
+  assert.ok(got.some((f) => f.rule === 'dark-missing' && f.where === '--ios-color-pale-surface'), 'missing dark counterpart');
+  assert.ok(bad.json.sources.some((s) => s.includes('1 skipped (not a literal colour)')), bad.json.sources.join(' | '));
+  assert.equal(bad.code, 1);
+
+  const good = tool('token-audit.mjs', fx('tokens', 'ios', 'good', 'Assets.xcassets'), '--json');
+  assert.deepEqual(good.json.findings, []);
+  assert.equal(good.json.tokens, 4);
+  assert.equal(good.json.darkTokens, 4);
+  assert.equal(good.json.pairsChecked, 2);
+  assert.ok(good.json.sources.some((s) => s.includes('1 skipped (not a literal colour)')), good.json.sources.join(' | '));
+  assert.equal(good.code, 0);
+
+  // passing a single Contents.json file directly also works
+  const single = tool('token-audit.mjs', fx('tokens', 'ios', 'good', 'Assets.xcassets', 'Background.colorset', 'Contents.json'), fx('tokens', 'ios', 'good', 'Assets.xcassets', 'Foreground.colorset', 'Contents.json'), '--json');
+  assert.deepEqual(single.json.findings, []);
+  assert.equal(single.json.tokens, 2);
+  assert.equal(single.code, 0);
+});
+
 test('token-audit: Style Dictionary and Tokens Studio JSON flatten groups and resolve aliases', () => {
   for (const format of ['style-dictionary', 'tokens-studio']) {
     const bad = tool('token-audit.mjs', fx('tokens', format, 'bad.json'), '--json');
