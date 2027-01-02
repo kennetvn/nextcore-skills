@@ -86,7 +86,7 @@ npx -y -p github:kennetvn/nextcore-skills design-review design --shot review.png
 | Đường dẫn | Là gì |
 |---|---|
 | [`skills/nextcore-design/SKILL.md`](skills/nextcore-design/SKILL.md) | Quy trình: khi nào cần vẽ · đọc brief + 3 núm chỉnh · một canvas tổng · 5 trạng thái × 3 khổ rộng · khoá token · bàn giao · nghiệm thu |
-| [`scripts/slop-check.mjs`](skills/nextcore-design/scripts/slop-check.mjs) | 12 luật máy móc bắt "AI slop" (dấu vết UI sinh tự động) và vá bằng pixel cho CSS/TSX/HTML/Vue/Svelte; exit code dùng được trong CI |
+| [`scripts/slop-check.mjs`](skills/nextcore-design/scripts/slop-check.mjs) | 13 luật máy móc bắt "AI slop" (dấu vết UI sinh tự động) và vá bằng pixel cho CSS/TSX/HTML/Vue/Svelte; exit code dùng được trong CI |
 | [`scripts/token-audit.mjs`](skills/nextcore-design/scripts/token-audit.mjs) | Độ tương phản WCAG của các cặp token chữ/nền **ở mọi theme**, token thiếu giá trị dark, `var()` không trỏ tới đâu |
 | [`scripts/design-card.mjs`](skills/nextcore-design/scripts/design-card.mjs) | Phiếu cho từng bản vẽ: thiết bị, trạng thái, ADN màu, ADN chữ, route có tồn tại không; cổng `--strict` |
 | [`scripts/design-review.mjs`](skills/nextcore-design/scripts/design-review.mjs) | Tờ phép thử nheo mắt: mọi artboard ở 50% / 25%, thang xám và khi đã bỏ trang trí; có thể kèm ảnh chụp |
@@ -127,6 +127,7 @@ slop-check: 4228 finding(s), 1447 error(s) — emoji-icon 372 · color-literal 1
 | `round-number` | warn | số mẫu tròn trịnh (1,000 / 10,000) trong nội dung chữ |
 | `pixel-patch` | warn | khoảng cách lẻ (7px, 11px) hoặc margin âm lệch thang (−26px): lỗi bố cục bị vá bằng pixel |
 | `focus-removed` | warn | `outline: none` / `0` / Tailwind `outline-none` không có `:focus-visible` thay thế cho cùng phần tử |
+| `missing-a11y-name` | warn | `<button>` chỉ có icon mà thiếu `aria-label` / `aria-labelledby` / `title`, hoặc `<img>` thiếu `alt` (`alt=""` vẫn đạt) |
 
 Nó **không** bắt hex nằm trong khối `:root` / `[data-theme]` / `@theme`, `var(--x, #fallback)`, path SVG của logo,
 `href="#id"`, hay chú thích.

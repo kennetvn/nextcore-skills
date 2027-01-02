@@ -43,3 +43,4 @@ ui-ux-pro-max, plus lessons from a production codebase. **M** = `scripts/slop-ch
 
 ## Accessibility
 - [M] `outline: none` / `outline: 0` / `outline-none` with no `:focus-visible` replacement for the same element
+- [M] Icon-only `<button>` with no `aria-label` / `aria-labelledby` / `title`, and `<img>` with no `alt` attribute (`alt=""` is fine for decorative images)

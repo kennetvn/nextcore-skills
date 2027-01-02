@@ -12,9 +12,9 @@ const tool = (name, ...args) => {
   return { code: r.status, json: args.includes('--json') ? JSON.parse(r.stdout) : null, out: r.stdout };
 };
 
-test('slop-check: all 12 rules fire on bad fixtures', () => {
+test('slop-check: all 13 rules fire on bad fixtures', () => {
   const rules = new Set(tool('slop-check.mjs', fx('bad'), '--json', '--warn-only').json.map((f) => f.rule));
-  for (const r of ['color-literal', 'rgb-literal', 'purple-gradient', 'transition-all', 'break-all', 'grid-1fr', 'italic-heading', 'emoji-icon', 'placeholder-data', 'round-number', 'pixel-patch', 'focus-removed']) {
+  for (const r of ['color-literal', 'rgb-literal', 'purple-gradient', 'transition-all', 'break-all', 'grid-1fr', 'italic-heading', 'emoji-icon', 'placeholder-data', 'round-number', 'pixel-patch', 'focus-removed', 'missing-a11y-name']) {
     assert.ok(rules.has(r), `rule ${r} did not fire`);
   }
 });
@@ -317,4 +317,13 @@ test('slop-check: focus-removed flags outline none/0/outline-none without :focus
   assert.deepEqual(badJsx.map((f) => `${f.rule}:${f.level}:${f.line}`), ['focus-removed:warn:1', 'focus-removed:warn:2']);
   assert.deepEqual(tool('slop-check.mjs', fx('good', 'focus.css'), '--json').json, []);
   assert.deepEqual(tool('slop-check.mjs', fx('good', 'Focus.tsx'), '--json').json, []);
+});
+
+test('slop-check: missing-a11y-name flags icon-only buttons and images without alt across JSX and Blade', () => {
+  const badJsx = tool('slop-check.mjs', fx('bad', 'A11y.tsx'), '--json', '--warn-only').json;
+  assert.deepEqual(badJsx.map((f) => `${f.rule}:${f.level}:${f.line}`), ['missing-a11y-name:warn:2', 'missing-a11y-name:warn:4', 'missing-a11y-name:warn:5']);
+  const badBlade = tool('slop-check.mjs', fx('bad', 'a11y.blade.php'), '--json', '--warn-only').json;
+  assert.deepEqual(badBlade.map((f) => `${f.rule}:${f.level}:${f.line}`), ['missing-a11y-name:warn:1', 'missing-a11y-name:warn:2']);
+  assert.deepEqual(tool('slop-check.mjs', fx('good', 'A11y.tsx'), '--json').json, []);
+  assert.deepEqual(tool('slop-check.mjs', fx('good', 'a11y.blade.php'), '--json').json, []);
 });

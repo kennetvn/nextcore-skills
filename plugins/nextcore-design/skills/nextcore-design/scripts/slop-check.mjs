@@ -278,6 +278,118 @@ function findFocusRemovedMarkup(text, ext) {
   return hits;
 }
 
+function findTagEnd(text, start) {
+  let brace = 0, quote = '';
+  for (let i = start + 1; i < text.length; i++) {
+    const ch = text[i];
+    if (quote) {
+      if (ch === '\\') i++;
+      else if (ch === quote) quote = '';
+      continue;
+    }
+    if (ch === '<' && text[i + 1] === '%') {
+      const end = text.indexOf('%>', i + 2);
+      if (end >= 0) { i = end + 1; continue; }
+    }
+    if (ch === '"' || ch === "'" || ch === '`') quote = ch;
+    else if (ch === '{') brace++;
+    else if (ch === '}') brace = Math.max(0, brace - 1);
+    else if (ch === '>' && brace === 0) return i;
+  }
+  return -1;
+}
+
+const A11Y_NAME_ATTR_RE = /(?<![\w-])(?:aria-label|aria-labelledby|title)\s*=/i;
+const ALT_ATTR_RE = /(?<![\w-])alt\s*=/i;
+const SPREAD_ATTR_RE = /\{\s*\.\.\.|(?<![\w-])v-bind\s*=/;
+const ICON_CLASS_RE = /\b(?:fa[srbltd]?|fa-[\w-]+|bi|bi-[\w-]+|icon|lucide[\w-]*|ri-[\w-]+|ti-[\w-]+|mdi-[\w-]+|material-icons(?:-[\w-]+)?|glyphicon)\b/i;
+
+function isIconTagName(name) {
+  return name === 'svg' || /^Icon\w*$/.test(name) || /^[A-Z]\w*Icon$/.test(name);
+}
+
+// Check whether a <button>'s inner markup holds only icon elements (svg, <Icon…>, or icon-font <i>).
+function isIconOnlyInner(inner) {
+  if (/aria-label\s*=|aria-labelledby\s*=|\bsr-only\b|\bvisually-hidden\b/i.test(inner)) return false;
+  if (/<svg\b[\s\S]*?<title\b[^>]*>\s*[^<\s]/i.test(inner)) return false;
+  let pos = 0, icons = 0;
+  while (pos < inner.length) {
+    while (pos < inner.length && /\s/.test(inner[pos])) pos++;
+    if (pos >= inner.length) break;
+    if (inner[pos] !== '<') return false;
+    const nameMatch = inner.slice(pos + 1).match(/^([A-Za-z][\w.-]*)(?=[\s/>])/);
+    if (!nameMatch) return false;
+    const name = nameMatch[1];
+    const openEnd = findTagEnd(inner, pos);
+    if (openEnd < 0) return false;
+    const attrs = inner.slice(pos + 1 + name.length, openEnd);
+    const selfClosing = inner[openEnd - 1] === '/';
+    const isI = name === 'i';
+    if (!isIconTagName(name) && !isI) return false;
+    let elemEnd = openEnd + 1;
+    let content = '';
+    if (!selfClosing) {
+      const closeRe = new RegExp(`</${name}\\s*>`, 'gi');
+      let depth = 1;
+      const openRe = new RegExp(`<${name}(?=[\\s/>])`, 'gi');
+      let scan = elemEnd;
+      while (depth > 0) {
+        openRe.lastIndex = scan;
+        closeRe.lastIndex = scan;
+        const nextOpen = openRe.exec(inner);
+        const nextClose = closeRe.exec(inner);
+        if (!nextClose) return false;
+        if (nextOpen && nextOpen.index < nextClose.index) {
+          const nestedEnd = findTagEnd(inner, nextOpen.index);
+          if (nestedEnd < 0) return false;
+          if (inner[nestedEnd - 1] !== '/') depth++;
+          scan = nestedEnd + 1;
+        } else {
+          depth--;
+          if (depth === 0) {
+            content = inner.slice(openEnd + 1, nextClose.index);
+            elemEnd = nextClose.index + nextClose[0].length;
+          } else {
+            scan = nextClose.index + nextClose[0].length;
+          }
+        }
+      }
+    }
+    if (isI) {
+      const hasText = content.replace(/<[^>]*>/g, '').trim().length > 0;
+      const isIconClass = ICON_CLASS_RE.test(attrs);
+      if (!isIconClass && (hasText || (!selfClosing && content.trim().length > 0))) return false;
+    }
+    icons++;
+    pos = elemEnd;
+  }
+  return icons > 0;
+}
+
+function findMissingA11yNames(text) {
+  const hits = [];
+  for (const m of text.matchAll(/<img(?=[\s/>])/gi)) {
+    const tagEnd = findTagEnd(text, m.index);
+    if (tagEnd < 0) continue;
+    const attrs = text.slice(m.index + 4, tagEnd);
+    if (ALT_ATTR_RE.test(attrs) || SPREAD_ATTR_RE.test(attrs)) continue;
+    hits.push({ index: m.index, advice: '<img> is missing an alt attribute (use alt="" if decorative)' });
+  }
+  for (const m of text.matchAll(/<button(?=[\s>])/gi)) {
+    const tagEnd = findTagEnd(text, m.index);
+    if (tagEnd < 0 || text[tagEnd - 1] === '/') continue;
+    const attrs = text.slice(m.index + 7, tagEnd);
+    if (A11Y_NAME_ATTR_RE.test(attrs) || SPREAD_ATTR_RE.test(attrs)) continue;
+    const closeIdx = text.toLowerCase().indexOf('</button>', tagEnd + 1);
+    if (closeIdx < 0) continue;
+    const inner = text.slice(tagEnd + 1, closeIdx);
+    if (isIconOnlyInner(inner)) {
+      hits.push({ index: m.index, advice: 'icon-only <button> has no accessible name (add aria-label or text)' });
+    }
+  }
+  return hits.sort((a, b) => a.index - b.index);
+}
+
 function lineOf(text, index) {
   let n = 1;
   for (let i = 0; i < index; i++) if (text.charCodeAt(i) === 10) n++;
@@ -335,6 +447,14 @@ for (const root of roots) {
       const line = lineOf(text, idx);
       const snippet = raw.split('\n')[line - 1].trim().slice(0, 120);
       findings.push({ file: relative(process.cwd(), file), line, rule: 'focus-removed', level: 'warn', advice: 'outline removed without a :focus-visible replacement', snippet });
+    }
+    // missing-a11y-name: icon-only <button> without label and <img> without alt
+    if (!isStyle) {
+      for (const hit of findMissingA11yNames(text)) {
+        const line = lineOf(text, hit.index);
+        const snippet = raw.split('\n')[line - 1].trim().slice(0, 120);
+        findings.push({ file: relative(process.cwd(), file), line, rule: 'missing-a11y-name', level: 'warn', advice: hit.advice, snippet });
+      }
     }
   }
 }
