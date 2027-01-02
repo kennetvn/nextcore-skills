@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 
 ### Added
 - `slop-check` rule `missing-a11y-name` (warn): icon-only `<button>` without `aria-label` / `aria-labelledby` / `title`, and `<img>` without `alt` (`alt=""` is fine) (#22).
+
+### Fixed
+- `slop-check`: stop `missing-a11y-name` from flagging prose or regex literals mentioning `<img>` without a source attribute, and stop `round-number` from matching `if (n > 4000) ...` comparisons (#9).
 - `slop-check` rule `focus-removed` (warn): `outline: none` / `0` / Tailwind `outline-none` with no `:focus-visible` replacement for the same element (#21).
 - `slop-check`: scan Phoenix HEEx/EEx (`.heex`, `.eex`), Go templ (`.templ`), MDX (`.mdx`) and Pug (`.pug`) templates, with two-way fixtures for each (#20).
 - **token-audit** — read dark modes in Style Dictionary / Tokens Studio (`dark` sets), DTCG (`$extensions` modes), and Figma variable exports (`Dark` mode / `valuesByMode` + aliases). (#19)

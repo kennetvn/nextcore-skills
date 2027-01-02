@@ -65,7 +65,7 @@ const RULES = [
     test: (m) => [...m[1].matchAll(/(?<![\d.\w])(-?)(\d+)px/g)].some(([, neg, n]) => (+n >= 3 && +n % 2 === 1) || (neg && +n >= 2 && +n % 4 !== 0)),
     advice: 'off-scale spacing looks like a pixel patch — fix the layout or use the spacing scale',
   },
-  { id: 'round-number', level: 'warn', scope: 'markup', re: />[^<{}]*?(?<![\d.,])(?:[1-9]0{3,}|[1-9]0{0,2}[.,]000)(?![\d.,])[^<{}]*</g, test: (m) => !m[0].includes('%>'), advice: 'organic numbers read as real (1,247 not 1,000)' },
+  { id: 'round-number', level: 'warn', scope: 'markup', re: />[^<{}]*?(?<![\d.,])(?:[1-9]0{3,}|[1-9]0{0,2}[.,]000)(?![\d.,])[^<{}]*</g, test: (m) => !m[0].includes('%>') && !/^>\s*(?:[1-9]0{3,}|[1-9]0{0,2}[.,]000)\s*\)\s*[\w;!]/.test(m[0]), advice: 'organic numbers read as real (1,247 not 1,000)' },
 ];
 
 // Blank out comments but keep newlines, so line numbers stay correct.
@@ -301,6 +301,7 @@ function findTagEnd(text, start) {
 
 const A11Y_NAME_ATTR_RE = /(?<![\w-])(?:aria-label|aria-labelledby|title)\s*=/i;
 const ALT_ATTR_RE = /(?<![\w-])alt\s*=/i;
+const IMG_SRC_ATTR_RE = /(?<![\w-])(?:src|srcset|data-src|ngsrc|th:src)\s*=/i;
 const SPREAD_ATTR_RE = /\{\s*\.\.\.|(?<![\w-])v-bind\s*=/;
 const ICON_CLASS_RE = /\b(?:fa[srbltd]?|fa-[\w-]+|bi|bi-[\w-]+|icon|lucide[\w-]*|ri-[\w-]+|ti-[\w-]+|mdi-[\w-]+|material-icons(?:-[\w-]+)?|glyphicon)\b/i;
 
@@ -372,7 +373,7 @@ function findMissingA11yNames(text) {
     const tagEnd = findTagEnd(text, m.index);
     if (tagEnd < 0) continue;
     const attrs = text.slice(m.index + 4, tagEnd);
-    if (ALT_ATTR_RE.test(attrs) || SPREAD_ATTR_RE.test(attrs)) continue;
+    if (!IMG_SRC_ATTR_RE.test(attrs) || ALT_ATTR_RE.test(attrs) || SPREAD_ATTR_RE.test(attrs)) continue;
     hits.push({ index: m.index, advice: '<img> is missing an alt attribute (use alt="" if decorative)' });
   }
   for (const m of text.matchAll(/<button(?=[\s>])/gi)) {

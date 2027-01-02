@@ -8,3 +8,6 @@ export const GoodItalicTextBtn = () => <button type="button"><i>Edit</i></button
 export const GoodSpreadBtn = (props: React.ButtonHTMLAttributes<HTMLButtonElement>) => <button {...props}><CloseIcon /></button>;
 export const GoodDecorativeImg = () => <img src="/wave.svg" alt="" />;
 export const GoodAltImg = ({ name }: { name: string }) => <img src="/room.jpg" alt={name} />;
+export const GoodImgMention = () => <p>Missing cover renders no &lt;img&gt; element or matches /&lt;img /g.</p>;
+export const imgRegexCheck = (html: string) => html.match(/<img [^>]*>/g) ?? [];
+export const imgTextCheck = () => 'empty state has no <img>';
