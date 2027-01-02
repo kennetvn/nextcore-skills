@@ -1,0 +1,12 @@
+/* :focus:not(:focus-visible) reset is safe */
+*:focus:not(:focus-visible) { outline: none; }
+/* paired :focus-visible rule for the same selector is safe */
+.btn:focus { outline: none; }
+.btn:focus-visible { outline: 2px solid var(--ds-primary); outline-offset: 2px; }
+/* nested CSS keeps the same base selector */
+.card {
+  &:focus { outline: 0; }
+  &:focus-visible { box-shadow: 0 0 0 2px var(--ds-primary); }
+}
+/* overriding outline inside :focus-visible itself */
+.ring:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ds-primary); }

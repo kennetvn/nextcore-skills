@@ -40,3 +40,6 @@ ui-ux-pro-max, plus lessons from a production codebase. **M** = `scripts/slop-ch
 
 ## Text handling
 - [M] `word-break: break-all` (cuts emails / phone numbers / codes in half)
+
+## Accessibility
+- [M] `outline: none` / `outline: 0` / `outline-none` with no `:focus-visible` replacement for the same element

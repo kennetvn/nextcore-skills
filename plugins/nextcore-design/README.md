@@ -90,7 +90,7 @@ npx -y -p github:kennetvn/nextcore-skills design-review design --shot review.png
 | Path | What it is |
 |---|---|
 | [`skills/nextcore-design/SKILL.md`](skills/nextcore-design/SKILL.md) | The workflow: when to draw · read the brief + 3 dials · one master canvas · 5 states × 3 widths · lock tokens · hand-off · acceptance |
-| [`scripts/slop-check.mjs`](skills/nextcore-design/scripts/slop-check.mjs) | 11 mechanical "AI slop" and pixel-patch rules for CSS/TSX/HTML/Vue/Svelte; CI-ready exit codes |
+| [`scripts/slop-check.mjs`](skills/nextcore-design/scripts/slop-check.mjs) | 12 mechanical "AI slop" and pixel-patch rules for CSS/TSX/HTML/Vue/Svelte; CI-ready exit codes |
 | [`scripts/token-audit.mjs`](skills/nextcore-design/scripts/token-audit.mjs) | WCAG contrast of text/background token pairs **in every theme**, tokens missing a dark value, `var()` that resolves to nothing |
 | [`scripts/design-card.mjs`](skills/nextcore-design/scripts/design-card.mjs) | Per-drawing card: devices, states, colour DNA, type DNA, routes exist; `--strict` gate |
 | [`scripts/design-review.mjs`](skills/nextcore-design/scripts/design-review.mjs) | Squint-test sheet: every artboard at 50% / 25%, grayscale and with decoration stripped; optional screenshot |
@@ -130,6 +130,7 @@ slop-check: 4228 finding(s), 1447 error(s) — emoji-icon 372 · color-literal 1
 | `emoji-icon` | warn | emoji as icons |
 | `round-number` | warn | round sample numbers (1,000 / 10,000) in copy |
 | `pixel-patch` | warn | odd spacing (7px, 11px) or off-scale negative margins (−26px): a layout problem patched in pixels |
+| `focus-removed` | warn | `outline: none` / `0` / Tailwind `outline-none` with no `:focus-visible` replacement for the same element |
 
 It does **not** flag hex inside `:root` / `[data-theme]` / `@theme` blocks, `var(--x, #fallback)`, SVG logo
 paths, `href="#id"`, or comments.

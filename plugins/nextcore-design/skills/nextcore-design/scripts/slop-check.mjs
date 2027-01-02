@@ -134,6 +134,150 @@ function tokenRanges(css) {
   return ranges;
 }
 
+function splitSelectors(sel) {
+  const out = [];
+  let depth = 0, start = 0;
+  for (let i = 0; i < sel.length; i++) {
+    const ch = sel[i];
+    if (ch === '(' || ch === '[') depth++;
+    else if (ch === ')' || ch === ']') depth = Math.max(0, depth - 1);
+    else if (ch === ',' && depth === 0) {
+      const part = sel.slice(start, i).trim();
+      if (part) out.push(part);
+      start = i + 1;
+    }
+  }
+  const last = sel.slice(start).trim();
+  if (last) out.push(last);
+  return out;
+}
+
+function baseSelector(sel) {
+  return sel
+    .replace(/::[\w-]+(?:\([^)]*\))?/g, '')
+    .replace(/:not\([^)]*\)/g, '')
+    .replace(/:(?:focus-visible|focus-within|focus|hover|active|visited|target)\b/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function resolveSelectors(parent, raw) {
+  const parts = splitSelectors(raw);
+  if (!parent.length) return parts;
+  return parent.flatMap((p) => parts.map((c) => (c.includes('&') ? c.replace(/&/g, p) : `${p} ${c}`)));
+}
+
+// Parse CSS blocks into { selectors, body, bodyOffset } for non-at-rule declaration blocks.
+function parseCssBlocks(css, baseOffset = 0) {
+  const blocks = [];
+  const stack = [];
+  let selStart = 0;
+  for (let i = 0; i < css.length; i++) {
+    const ch = css[i];
+    if (ch === '{') {
+      const header = css.slice(selStart, i).trim();
+      const parent = stack.length ? stack[stack.length - 1] : null;
+      const isAt = header.startsWith('@');
+      const skip = parent?.skip || /^@keyframes\b/i.test(header);
+      const selectors = isAt ? (parent?.selectors || []) : resolveSelectors(parent?.selectors || [], header);
+      stack.push({ selectors, isAt, skip, start: i + 1, header });
+      selStart = i + 1;
+    } else if (ch === '}') {
+      const top = stack.pop();
+      if (top && !top.isAt && !top.skip && top.selectors.length) {
+        blocks.push({ selectors: top.selectors, body: css.slice(top.start, i), bodyOffset: baseOffset + top.start });
+      }
+      selStart = i + 1;
+    } else if (ch === ';') {
+      selStart = i + 1;
+    }
+  }
+  return blocks;
+}
+
+const OUTLINE_REMOVED_RE = /(?:^|[;{\s])outline(?:-style)?\s*:\s*(?:none|0(?:px)?)(?=\s*(?:[;!}]|$))/gi;
+
+function findFocusRemovedCss(blocks) {
+  const focusVisibleBases = new Set();
+  for (const b of blocks) {
+    for (const s of b.selectors) {
+      const withoutNot = s.replace(/:not\([^)]*\)/g, '');
+      if (/:focus-visible\b/i.test(withoutNot)) focusVisibleBases.add(baseSelector(s));
+    }
+  }
+  const hits = [];
+  for (const b of blocks) {
+    const bareBody = b.body.replace(/\{[^{}]*\}/g, (m) => m.replace(/[^\n]/g, ' '));
+    for (const m of bareBody.matchAll(OUTLINE_REMOVED_RE)) {
+      const uncovered = b.selectors.some((s) => {
+        if (/:focus-visible\b/i.test(s)) return false;
+        return !focusVisibleBases.has(baseSelector(s));
+      });
+      if (uncovered) hits.push(b.bodyOffset + m.index + m[0].search(/outline/i));
+    }
+  }
+  return hits;
+}
+
+function findMatchingDelim(text, start, open, close) {
+  let depth = 0, quote = '';
+  for (let i = start; i < text.length; i++) {
+    const ch = text[i];
+    if (quote) {
+      if (ch === '\\') i++;
+      else if (ch === quote) quote = '';
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === '`') quote = ch;
+    else if (ch === open) depth++;
+    else if (ch === close && --depth === 0) return i;
+  }
+  return -1;
+}
+
+function findFocusRemovedMarkup(text, ext) {
+  const hits = [];
+  const attrRe = /\b(?:className|class|:class|class:list)\s*=\s*/g;
+  for (const m of text.matchAll(attrRe)) {
+    const vStart = m.index + m[0].length;
+    const ch = text[vStart];
+    let vEnd = -1;
+    if (ch === '"' || ch === "'") {
+      vEnd = text.indexOf(ch, vStart + 1);
+    } else if (ch === '{') {
+      vEnd = findMatchingDelim(text, vStart, '{', '}');
+    }
+    if (vEnd < 0) continue;
+    const val = text.slice(vStart, vEnd + 1);
+    if (/\boutline-none\b/.test(val) && !/focus-visible:/.test(val)) {
+      hits.push(vStart + val.search(/\boutline-none\b/));
+    }
+  }
+  // Inline style="outline: none" / style={{ outline: 'none' }} unless the same tag adds focus-visible:
+  for (const m of text.matchAll(/\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\{([\s\S]*?)\}\})/g)) {
+    const val = m[1] ?? m[2] ?? m[3] ?? '';
+    const om = val.match(/\boutline(?:-style)?\s*:\s*['"`]?(?:none|0(?:px)?)['"`]?(?=\s*(?:[;,}]|$))/i);
+    if (!om) continue;
+    const tagStart = text.lastIndexOf('<', m.index);
+    const tagEnd = tagStart >= 0 ? text.indexOf('>', m.index) : -1;
+    const tag = tagStart >= 0 && tagEnd > tagStart ? text.slice(tagStart, tagEnd + 1) : '';
+    if (/focus-visible:/.test(tag)) continue;
+    hits.push(m.index + m[0].indexOf(om[0]));
+  }
+  // Pug shorthand class: input.outline-none (no class= attribute)
+  if (ext === '.pug') {
+    const lines = text.split('\n');
+    let off = 0;
+    for (const line of lines) {
+      if (/(?:^|[\s\w)-])\.outline-none(?![\w-])/.test(line) && !/focus-visible:/.test(line)) {
+        hits.push(off + line.indexOf('.outline-none') + 1);
+      }
+      off += line.length + 1;
+    }
+  }
+  return hits;
+}
+
 function lineOf(text, index) {
   let n = 1;
   for (let i = 0; i < index; i++) if (text.charCodeAt(i) === 10) n++;
@@ -178,6 +322,19 @@ for (const root of roots) {
         const snippet = raw.split('\n')[line - 1].trim().slice(0, 120);
         findings.push({ file: relative(process.cwd(), file), line, rule: rule.id, level: rule.level, advice: rule.advice, snippet });
       }
+    }
+    // focus-removed: outline: none / 0 / outline-none with no :focus-visible replacement for the same element
+    const cssBlocks = isStyle
+      ? parseCssBlocks(text, 0)
+      : [...text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].flatMap((m) => parseCssBlocks(m[1], m.index + m[0].indexOf(m[1])));
+    const focusHits = [
+      ...findFocusRemovedCss(cssBlocks),
+      ...(isStyle ? [] : findFocusRemovedMarkup(text, ext)),
+    ];
+    for (const idx of focusHits) {
+      const line = lineOf(text, idx);
+      const snippet = raw.split('\n')[line - 1].trim().slice(0, 120);
+      findings.push({ file: relative(process.cwd(), file), line, rule: 'focus-removed', level: 'warn', advice: 'outline removed without a :focus-visible replacement', snippet });
     }
   }
 }

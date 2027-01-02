@@ -165,7 +165,7 @@ Read `references/kill-list.md` before drawing and again before handing over.
 
 | Script | Answers | Typical use |
 |---|---|---|
-| `scripts/slop-check.mjs <src>` | does the code carry "AI slop" tells or pixel patches? (11 rules) | pre-commit / CI on UI source |
+| `scripts/slop-check.mjs <src>` | does the code carry "AI slop" tells or pixel patches? (12 rules) | pre-commit / CI on UI source |
 | `scripts/token-audit.mjs <tokens.css> [--src <dir>]` | do my tokens pass contrast in every theme? any token missing a dark value? any `var()` that resolves to nothing? | when tokens change; CI |
 | `scripts/design-card.mjs <drawings> --tokens … --fonts … [--app …]` | is each drawing complete and on-brand? | before asking for approval |
 | `scripts/design-review.mjs <drawings> [--shot review.png]` | does the hierarchy survive distance, grayscale and no decoration? | critic + visual review |

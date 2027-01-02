@@ -1,0 +1,4 @@
+.raw-input { outline: none; border: 1px solid var(--ds-border); }
+.bare-btn:focus { outline: 0; }
+.pair-a:focus, .pair-b:focus { outline: none; }
+.pair-a:focus-visible { outline: 2px solid var(--ds-primary); }

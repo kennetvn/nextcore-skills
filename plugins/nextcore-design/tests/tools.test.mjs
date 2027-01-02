@@ -12,9 +12,9 @@ const tool = (name, ...args) => {
   return { code: r.status, json: args.includes('--json') ? JSON.parse(r.stdout) : null, out: r.stdout };
 };
 
-test('slop-check: all 11 rules fire on bad fixtures', () => {
+test('slop-check: all 12 rules fire on bad fixtures', () => {
   const rules = new Set(tool('slop-check.mjs', fx('bad'), '--json', '--warn-only').json.map((f) => f.rule));
-  for (const r of ['color-literal', 'rgb-literal', 'purple-gradient', 'transition-all', 'break-all', 'grid-1fr', 'italic-heading', 'emoji-icon', 'placeholder-data', 'round-number', 'pixel-patch']) {
+  for (const r of ['color-literal', 'rgb-literal', 'purple-gradient', 'transition-all', 'break-all', 'grid-1fr', 'italic-heading', 'emoji-icon', 'placeholder-data', 'round-number', 'pixel-patch', 'focus-removed']) {
     assert.ok(rules.has(r), `rule ${r} did not fire`);
   }
 });
@@ -308,4 +308,13 @@ test('slop-check: scans Phoenix HEEx/EEx, Go templ, MDX and Pug templates withou
   for (const file of ['card.heex', 'email.eex', 'card.templ', 'post.mdx', 'card.pug']) {
     assert.deepEqual(tool('slop-check.mjs', fx('good', file), '--json').json, [], `${file} should stay silent`);
   }
+});
+
+test('slop-check: focus-removed flags outline none/0/outline-none without :focus-visible replacement', () => {
+  const badCss = tool('slop-check.mjs', fx('bad', 'focus.css'), '--json', '--warn-only').json;
+  assert.deepEqual(badCss.map((f) => `${f.rule}:${f.level}:${f.line}`), ['focus-removed:warn:1', 'focus-removed:warn:2', 'focus-removed:warn:3']);
+  const badJsx = tool('slop-check.mjs', fx('bad', 'Focus.tsx'), '--json', '--warn-only').json;
+  assert.deepEqual(badJsx.map((f) => `${f.rule}:${f.level}:${f.line}`), ['focus-removed:warn:1', 'focus-removed:warn:2']);
+  assert.deepEqual(tool('slop-check.mjs', fx('good', 'focus.css'), '--json').json, []);
+  assert.deepEqual(tool('slop-check.mjs', fx('good', 'Focus.tsx'), '--json').json, []);
 });
