@@ -1,0 +1,8 @@
+<%!-- #ff0000 and Lorem ipsum inside a HEEx comment are fine --%>
+<article class="card">
+  <h2><%= @title %></h2>
+  <p><%= @guest.name %> · 1,247 guests</p>
+  <%= if @total > 1000 do %>
+    <span>Large group</span>
+  <% end %>
+</article>

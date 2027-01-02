@@ -1,0 +1,13 @@
+package views
+
+import "fmt"
+
+// #ff0000 and Lorem ipsum inside a Go comment are fine
+templ Card(name string, count int) {
+	<article class="card">
+		if count > 1000 {
+			<span>{ fmt.Sprintf("%d guests", count) }</span>
+		}
+		<p>{ name } · 1,247 stays</p>
+	</article>
+}

@@ -288,3 +288,24 @@ test('slop-check: token blocks inside a <style> element are exempt by block, not
   const bad = tool('slop-check.mjs', fx('bad', 'hex-after-root-block.html'), '--json', '--warn-only').json;
   assert.deepEqual(bad.map((f) => `${f.rule}:${f.line}`), ['color-literal:3']);
 });
+
+test('slop-check: scans Phoenix HEEx/EEx, Go templ, MDX and Pug templates without false positives', () => {
+  const bad = tool('slop-check.mjs', fx('bad'), '--json', '--warn-only').json;
+  for (const [file, rule] of [
+    ['card.heex', 'color-literal'],
+    ['card.heex', 'round-number'],
+    ['email.eex', 'color-literal'],
+    ['email.eex', 'placeholder-data'],
+    ['card.templ', 'color-literal'],
+    ['card.templ', 'italic-heading'],
+    ['post.mdx', 'purple-gradient'],
+    ['post.mdx', 'color-literal'],
+    ['card.pug', 'color-literal'],
+    ['card.pug', 'italic-heading'],
+  ]) {
+    assert.ok(bad.some((f) => f.file.endsWith(file) && f.rule === rule), `${file} did not trigger ${rule}`);
+  }
+  for (const file of ['card.heex', 'email.eex', 'card.templ', 'post.mdx', 'card.pug']) {
+    assert.deepEqual(tool('slop-check.mjs', fx('good', file), '--json').json, [], `${file} should stay silent`);
+  }
+});

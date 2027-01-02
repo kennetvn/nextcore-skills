@@ -41,6 +41,7 @@ What the checkers found on that codebase on day one (56 drawings, 2,226 UI sourc
 | Django / Flask / Jinja | `.html .jinja .j2` | CSS / SCSS | `--routes routes.txt` |
 | Rails | `.erb` | CSS / SCSS | `bin/rails routes > routes.txt` |
 | Vue / Nuxt / Svelte / Astro | `.vue .svelte .astro` | CSS custom properties | `--routes routes.txt` |
+| Phoenix / Go templ / MDX / Pug | `.heex .eex .templ .mdx .pug` | CSS custom properties | `--routes routes.txt` |
 | Shopify / Jekyll / Eleventy | `.liquid .njk .hbs` | CSS / SCSS | `--routes routes.txt` |
 | ASP.NET | `.cshtml .razor` | CSS / SCSS | `--routes routes.txt` |
 | Android | — | `values/colors.xml`, `values-night/colors.xml` | — |

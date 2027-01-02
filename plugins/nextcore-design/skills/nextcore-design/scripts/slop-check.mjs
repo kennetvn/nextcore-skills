@@ -23,9 +23,9 @@ const roots = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--ig
 if (!roots.length) roots.push('.');
 
 const STYLE_EXT = new Set(['.css', '.scss', '.sass', '.less', '.styl', '.pcss']);
-// Any stack that renders HTML: React/Vue/Svelte/Astro, PHP/Laravel Blade/WordPress, Twig/Symfony, Rails ERB,
-// Django/Jinja, Nunjucks, Handlebars/Mustache, Liquid/Shopify, EJS, ASP.NET Razor.
-const MARKUP_EXT = new Set(['.tsx', '.jsx', '.html', '.htm', '.vue', '.svelte', '.astro', '.php', '.twig', '.erb', '.jinja', '.jinja2', '.j2', '.njk', '.hbs', '.handlebars', '.mustache', '.liquid', '.ejs', '.cshtml', '.razor']);
+// Any stack that renders HTML: React/Vue/Svelte/Astro, MDX, PHP/Laravel Blade/WordPress, Twig/Symfony, Rails ERB,
+// Django/Jinja, Nunjucks, Handlebars/Mustache, Liquid/Shopify, EJS, ASP.NET Razor, Phoenix HEEx/EEx, Go templ, Pug.
+const MARKUP_EXT = new Set(['.tsx', '.jsx', '.html', '.htm', '.vue', '.svelte', '.astro', '.mdx', '.php', '.twig', '.erb', '.jinja', '.jinja2', '.j2', '.njk', '.hbs', '.handlebars', '.mustache', '.liquid', '.ejs', '.cshtml', '.razor', '.heex', '.eex', '.templ', '.pug']);
 const SKIP_DIRS = new Set(['node_modules', '.git', '.next', 'dist', 'build', 'out', 'coverage', '.turbo', 'vendor']);
 const TOKEN_FILE = /token|theme|variables/i;
 const TOKEN_SELECTOR = /(^|[\s,])(:root|html|\.dark|\.light|\[data-theme[^\]]*\])\s*$|@theme\b/;
@@ -45,7 +45,7 @@ function isViolet(hex) {
 const RULES = [
   { id: 'color-literal', level: 'error', scope: 'style', re: /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b/gi, tokenAware: true, advice: 'hex outside tokens — use var(--…)' },
   { id: 'rgb-literal', level: 'warn', scope: 'style', re: /\b(?:rgba?|hsla?)\(\s*\d/gi, tokenAware: true, advice: 'prefer a token (shadow/overlay tokens too)' },
-  { id: 'color-literal', level: 'error', scope: 'markup', re: /(?:color|background|bg|border|fill|stroke|shadow|gradient)(?!\s*=)[^;\n]{0,40}?#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi, tokenAware: true, advice: 'hex outside tokens — use var(--…)' },
+  { id: 'color-literal', level: 'error', scope: 'markup', re: /(?:color|background|bg|border|fill|stroke|shadow|gradient)(?!\s*=)[^;\n]{0,40}?(?<![\w-])#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi, tokenAware: true, advice: 'hex outside tokens — use var(--…)' },
   { id: 'purple-gradient', level: 'warn', scope: 'all', re: /gradient\([^)]*\b(purple|violet|indigo|fuchsia)\b|\b(?:from|via)-(?:purple|violet|indigo|fuchsia)-\d{2,3}\b/gi, advice: 'default AI gradient — use brand tokens' },
   // the same gradient written in hex (the classic #667eea → #764ba2): any stop with a violet hue
   { id: 'purple-gradient', level: 'warn', scope: 'all', re: /gradient\(((?:[^()]|\([^()]*\))*)\)/gi, test: (m) => [...m[1].matchAll(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi)].some(([, h]) => isViolet(h)), advice: 'default AI gradient — use brand tokens' },
@@ -54,6 +54,7 @@ const RULES = [
   { id: 'grid-1fr', level: 'warn', scope: 'style', re: /grid-template-columns\s*:[^;{}]*?(?<!minmax\(\s*0\s*,\s*)\b1fr\b/g, advice: '1fr = minmax(auto,1fr) → horizontal scroll; write minmax(0,1fr)' },
   { id: 'italic-heading', level: 'warn', scope: 'style', re: /h[1-6][^{}]*\{[^}]*font-style\s*:\s*italic/g, advice: 'emphasise with weight/colour of the same font' },
   { id: 'italic-heading', level: 'warn', scope: 'markup', re: /<h[1-6]\b[^>]*>[^<]*<(?:em|i)\b/g, advice: 'emphasise with weight/colour of the same font' },
+  { id: 'italic-heading', level: 'warn', scope: 'markup', ext: '.pug', re: /(?:^|\n)[ \t]*h[1-6](?:[.#][\w-]+|\([^)]*\))*[ \t]+.*#\[(?:em|i)\b/g, advice: 'emphasise with weight/colour of the same font' },
   { id: 'emoji-icon', level: 'warn', scope: 'markup', re: /\p{Extended_Pictographic}️?/gu, advice: 'use an icon set, not emoji' },
   { id: 'placeholder-data', level: 'error', scope: 'markup', re: /(?<!placeholder\s*=\s*["'{`][^"'`\n]{0,60})(?:lorem ipsum|\bjohn doe\b|\bjane (?:doe|smith)\b|nguy[eễ]n v[aă]n [ab]\b|\bacme (?:inc|corp)\b)/gi, advice: 'use realistic sample data (a format hint inside placeholder="…" is fine)' },
   // "Design > code": odd pixel spacing (7px, 11px) or an off-scale negative margin (-26px) is usually a patch
@@ -64,18 +65,43 @@ const RULES = [
     test: (m) => [...m[1].matchAll(/(?<![\d.\w])(-?)(\d+)px/g)].some(([, neg, n]) => (+n >= 3 && +n % 2 === 1) || (neg && +n >= 2 && +n % 4 !== 0)),
     advice: 'off-scale spacing looks like a pixel patch — fix the layout or use the spacing scale',
   },
-  { id: 'round-number', level: 'warn', scope: 'markup', re: />[^<{}]*?(?<![\d.,])(?:[1-9]0{3,}|[1-9]0{0,2}[.,]000)(?![\d.,])[^<{}]*</g, advice: 'organic numbers read as real (1,247 not 1,000)' },
+  { id: 'round-number', level: 'warn', scope: 'markup', re: />[^<{}]*?(?<![\d.,])(?:[1-9]0{3,}|[1-9]0{0,2}[.,]000)(?![\d.,])[^<{}]*</g, test: (m) => !m[0].includes('%>'), advice: 'organic numbers read as real (1,247 not 1,000)' },
 ];
 
 // Blank out comments but keep newlines, so line numbers stay correct.
-function stripComments(text, isStyle) {
+function stripComments(text, isStyle, ext) {
   const keepNl = (m) => m.replace(/[^\n]/g, ' ');
   let out = text.replace(/\/\*[\s\S]*?\*\//g, keepNl);
   if (!isStyle) {
+    if (ext === '.mdx') {
+      out = out.replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[ \t]*$/gm, keepNl);
+    }
+    if (ext === '.pug') {
+      const lines = out.split('\n');
+      let commentIndent = -1;
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        if (!line.trim()) continue;
+        const indent = line.match(/^[ \t]*/)[0].replace(/\t/g, '  ').length;
+        if (commentIndent >= 0) {
+          if (indent > commentIndent) {
+            lines[i] = ' '.repeat(line.length);
+            continue;
+          }
+          commentIndent = -1;
+        }
+        if (/^[ \t]*\/\/(?:-|\s|$)/.test(line)) {
+          commentIndent = indent;
+          lines[i] = ' '.repeat(line.length);
+        }
+      }
+      out = lines.join('\n');
+    }
     out = out.replace(/<!--[\s\S]*?-->/g, keepNl)
       .replace(/\{\{--[\s\S]*?--\}\}/g, keepNl) // Blade
       .replace(/\{#[\s\S]*?#\}/g, keepNl) // Twig / Jinja / Nunjucks
-      .replace(/<%#[\s\S]*?%>/g, keepNl) // ERB / EJS
+      .replace(/<%!--[\s\S]*?--%>/g, keepNl) // Phoenix HEEx
+      .replace(/<%#[\s\S]*?%>/g, keepNl) // ERB / EJS / EEx
       .replace(/@\*[\s\S]*?\*@/g, keepNl) // Razor
       .replace(/(^|[^:"'`])\/\/[^\n]*/g, (m, p) => p + keepNl(m.slice(p.length)));
   } else {
@@ -131,7 +157,7 @@ for (const root of roots) {
     if (!isStyle && !MARKUP_EXT.has(ext)) continue;
     if (ignores.some((s) => file.includes(s))) continue;
     const raw = readFileSync(file, 'utf8');
-    const text = stripComments(raw, isStyle);
+    const text = stripComments(raw, isStyle, ext);
     const tokenFile = TOKEN_FILE.test(basename(file));
     // markup: token blocks inside <style> elements (a drawing's <helmet><style>:root{--brand:#…}</style>) count too
     const ranges = isStyle ? tokenRanges(text) : [...text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].flatMap((m) => {
@@ -141,6 +167,7 @@ for (const root of roots) {
     const inToken = (idx) => ranges.some(([a, b]) => idx > a && idx < b);
     for (const rule of RULES) {
       if (rule.scope !== 'all' && rule.scope !== (isStyle ? 'style' : 'markup')) continue;
+      if (rule.ext && rule.ext !== ext) continue;
       if (rule.tokenAware && tokenFile) continue;
       for (const m of text.matchAll(rule.re)) {
         if (rule.tokenAware && inToken(m.index)) continue;

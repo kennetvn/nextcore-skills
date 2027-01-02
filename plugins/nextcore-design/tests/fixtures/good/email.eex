@@ -1,0 +1,3 @@
+<%# #ff0000 and John Doe inside an EEx comment are fine %>
+<p class="row"><%= @guest.name %> · 1,247 bookings</p>
+<% if @count > 1000 do %><span>Popular</span><% end %>

@@ -41,6 +41,7 @@ Ngày đầu chạy trên codebase đó, các công cụ kiểm tìm ra (56 bả
 | Django / Flask / Jinja | `.html .jinja .j2` | CSS / SCSS | `--routes routes.txt` |
 | Rails | `.erb` | CSS / SCSS | `bin/rails routes > routes.txt` |
 | Vue / Nuxt / Svelte / Astro | `.vue .svelte .astro` | biến CSS | `--routes routes.txt` |
+| Phoenix / Go templ / MDX / Pug | `.heex .eex .templ .mdx .pug` | biến CSS | `--routes routes.txt` |
 | Shopify / Jekyll / Eleventy | `.liquid .njk .hbs` | CSS / SCSS | `--routes routes.txt` |
 | ASP.NET | `.cshtml .razor` | CSS / SCSS | `--routes routes.txt` |
 
