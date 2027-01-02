@@ -13,7 +13,7 @@
 //   Flutter .dart files with ColorScheme(...) / ThemeData(...) (→ --flutter-<role>; Color(0xAARRGGBB) & Colors.<name>; darkTheme / Brightness.dark).
 //   Jetpack Compose .kt files with lightColorScheme(...) / darkColorScheme(...) and val X = Color(0xFF...) (→ --compose-<role>).
 //   MUI / styled-components / Emotion theme files (.js/.ts/.mjs/.cjs with createTheme({ palette }) or exported theme object → --palette-<group>-<key>).
-//   Style Dictionary / Tokens Studio JSON (nested color groups → --group-name; dot-path aliases are resolved).
+//   Style Dictionary / Tokens Studio / DTCG / Figma variables JSON (nested color groups → --group-name; dot-path aliases, Tokens Studio `dark` sets, DTCG `$extensions` modes, Figma `Dark` modes).
 //
 // Checks
 //   contrast      WCAG 2.x contrast of text tokens on the backgrounds they are meant for, in EVERY theme
@@ -169,30 +169,136 @@ function androidColors(text, file) {
   };
 }
 
-/** Style Dictionary / Tokens Studio JSON → { colors: [[name, value]] }. */
-function designTokenJson(text) {
+/** Style Dictionary / Tokens Studio / DTCG / Figma variables JSON → { lightColors, darkColors, skipped }. */
+function designTokenJson(text, file = '') {
   const root = JSON.parse(text);
-  const colors = [];
+  const lightColors = [];
+  const darkColors = [];
+  let skipped = 0;
+  const isDarkName = (s) => /(?:^|[\\/_.\s-])(?:dark|night)(?:[\\/_.\s-]|$)/i.test(String(s || ''));
+  const isLightName = (s) => /(?:^|[\\/_.\s-])(?:light|day|default)(?:[\\/_.\s-]|$)/i.test(String(s || ''));
+  const fileIsDark = isDarkName(basename(file));
+  const figmaRgbToHex = (v) => {
+    if (!v || typeof v !== 'object' || typeof v.r !== 'number' || typeof v.g !== 'number' || typeof v.b !== 'number') return null;
+    const h = (x) => Math.round(Math.min(1, Math.max(0, x)) * 255).toString(16).padStart(2, '0');
+    const a = typeof v.a === 'number' ? Math.min(1, Math.max(0, v.a)) : 1;
+    return a < 1 ? `#${h(v.r)}${h(v.g)}${h(v.b)}${h(a)}` : `#${h(v.r)}${h(v.g)}${h(v.b)}`;
+  };
+  const normFigmaName = (name) => String(name)
+    .split(/[/.]+/)
+    .filter((p) => p && p !== 'DEFAULT')
+    .map(tokenSlug)
+    .filter(Boolean)
+    .join('-');
+  const readFigmaModes = (rawModes) => {
+    const map = new Map();
+    if (Array.isArray(rawModes)) {
+      for (const m of rawModes) if (m?.modeId && m?.name) map.set(String(m.modeId), String(m.name));
+    } else if (rawModes && typeof rawModes === 'object') {
+      for (const [id, name] of Object.entries(rawModes)) if (typeof name === 'string') map.set(String(id), name);
+    }
+    return map;
+  };
+  const readFigmaCollection = (modesMap, variables, allVars) => {
+    const idToName = new Map();
+    for (const v of allVars) if (v?.id && v?.name) idToName.set(String(v.id), normFigmaName(v.name));
+    for (const v of variables) {
+      if (!v?.name || !v?.valuesByMode || typeof v.valuesByMode !== 'object') continue;
+      if (v.resolvedType && String(v.resolvedType).toUpperCase() !== 'COLOR') continue;
+      const name = normFigmaName(v.name);
+      if (!name) continue;
+      const entries = Object.entries(v.valuesByMode);
+      for (const [modeId, rawVal] of entries) {
+        const modeName = modesMap.get(String(modeId)) || modeId;
+        let resolved = null;
+        if (typeof rawVal === 'string' && parseColor(rawVal)) resolved = rawVal;
+        else if (rawVal && typeof rawVal === 'object' && rawVal.type === 'VARIABLE_ALIAS' && rawVal.id && idToName.has(String(rawVal.id))) {
+          resolved = `{${idToName.get(String(rawVal.id))}}`;
+        } else {
+          resolved = figmaRgbToHex(rawVal);
+        }
+        if (!resolved) {
+          if (v.resolvedType && String(v.resolvedType).toUpperCase() === 'COLOR') skipped++;
+          continue;
+        }
+        if (isDarkName(modeName)) darkColors.push([name, resolved]);
+        else if (isLightName(modeName) || entries.indexOf(entries.find(([id]) => id === modeId)) === 0) lightColors.push([name, resolved]);
+      }
+    }
+  };
+
+  // Figma variable exports (collections[] or top-level variables[])
+  const collections = Array.isArray(root?.collections)
+    ? root.collections
+    : Array.isArray(root?.variables) ? [root] : null;
+  if (collections) {
+    const allVars = collections.flatMap((c) => (Array.isArray(c?.variables) ? c.variables : []));
+    const rootModes = readFigmaModes(root?.modes);
+    for (const col of collections) {
+      const modesMap = col?.modes ? readFigmaModes(col.modes) : rootModes;
+      const vars = Array.isArray(col?.variables) ? col.variables : [];
+      readFigmaCollection(modesMap, vars, allVars);
+    }
+    return { lightColors, darkColors, skipped };
+  }
+
+  const isAlias = (v) => typeof v === 'string' && /^\{[^{}]+\}$/.test(v);
+  const isColorLike = (v, type) => typeof v === 'string' && (String(type).toLowerCase() === 'color' || Boolean(parseColor(v)) || isAlias(v));
   const tokenName = (parts) => parts.filter((part) => part !== 'DEFAULT').join('-');
-  const walk = (node, path = []) => {
+  const readExtensionsModes = (name, ext, type) => {
+    if (!ext || typeof ext !== 'object') return;
+    const candidates = [];
+    for (const [k, v] of Object.entries(ext)) {
+      if (!v || typeof v !== 'object' || Array.isArray(v)) continue;
+      if (/^(modes?)$/i.test(k) || /modes?$/i.test(k)) candidates.push(v);
+      else if (Object.keys(v).some((mk) => isDarkName(mk) || isLightName(mk))) candidates.push(v);
+    }
+    for (const modes of candidates) {
+      for (const [modeName, val] of Object.entries(modes)) {
+        if (!isDarkName(modeName) && !isLightName(modeName)) continue;
+        const raw = (val && typeof val === 'object' && ('$value' in val || 'value' in val)) ? (val.$value ?? val.value) : val;
+        if (typeof raw === 'string' && (parseColor(raw) || isAlias(raw))) {
+          (isDarkName(modeName) ? darkColors : lightColors).push([name, raw]);
+        } else if (String(type).toLowerCase() === 'color' && raw !== undefined && raw !== null) {
+          skipped++;
+        }
+      }
+    }
+  };
+  const walk = (node, path = [], isDark = fileIsDark) => {
     if (!node || typeof node !== 'object' || Array.isArray(node)) return;
     const value = node.$value ?? node.value;
     if (value !== undefined) {
       const type = node.$type ?? node.type;
-      const alias = typeof value === 'string' && /^\{[^{}]+\}$/.test(value);
-      if (typeof value === 'string' && (String(type).toLowerCase() === 'color' || parseColor(value) || alias)) {
-        const name = tokenName(path);
-        if (name) colors.push([name, value]);
+      const name = tokenName(path);
+      if (name && isColorLike(value, type)) {
+        if (typeof value === 'string' && (parseColor(value) || isAlias(value))) {
+          (isDark ? darkColors : lightColors).push([name, value]);
+        } else if (String(type).toLowerCase() === 'color') {
+          skipped++;
+        }
       }
+      if (name && node.$extensions) readExtensionsModes(name, node.$extensions, type);
       return;
     }
     for (const [key, child] of Object.entries(node)) {
       if (key.startsWith('$') || ['type', 'description', 'comment'].includes(key)) continue;
-      walk(child, [...path, key]);
+      walk(child, [...path, key], isDark);
     }
   };
-  walk(root);
-  return { colors };
+  // Tokens Studio theme sets at the top level (e.g. "light" / "dark" / "theme/dark")
+  const hasThemeSet = Object.keys(root || {}).some((k) => !k.startsWith('$') && (isDarkName(k) || isLightName(k)));
+  if (hasThemeSet) {
+    for (const [key, child] of Object.entries(root)) {
+      if (key.startsWith('$') || ['type', 'description', 'comment'].includes(key)) continue;
+      if (isDarkName(key)) walk(child, [], true);
+      else if (isLightName(key)) walk(child, [], false);
+      else walk(child, [key], fileIsDark);
+    }
+  } else {
+    walk(root, [], fileIsDark);
+  }
+  return { lightColors, darkColors, skipped };
 }
 
 /** Tailwind v3 config → { colors: [[name, value]], skipped }. Tolerant object-literal reader; never executes the file. */
@@ -680,9 +786,11 @@ for (const f of expandedFiles) {
       if (isDark) hasDark = true;
       sources.push(`${f}: ${colors.length} palette colour(s)${isDark ? ' (dark)' : ''}`);
     } else {
-      const designTokens = designTokenJson(raw).colors;
-      for (const [k, v] of designTokens) light.set(k, v);
-      sources.push(`${f}: ${designTokens.length} design token colour(s)`);
+      const { lightColors, darkColors, skipped } = designTokenJson(raw, f);
+      for (const [k, v] of lightColors) light.set(k, v);
+      for (const [k, v] of darkColors) dark.set(k, v);
+      if (darkColors.length) hasDark = true;
+      sources.push(`${f}: ${lightColors.length + darkColors.length} design token colour(s)${darkColors.length ? ' (incl. dark)' : ''}${skipped ? `, ${skipped} skipped (not a literal colour)` : ''}`);
     }
     continue;
   }

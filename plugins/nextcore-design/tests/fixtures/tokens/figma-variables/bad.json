@@ -1,0 +1,31 @@
+{
+  "modes": { "1:0": "Light", "1:1": "Dark" },
+  "variables": [
+    {
+      "id": "v1",
+      "name": "color/background",
+      "resolvedType": "COLOR",
+      "valuesByMode": {
+        "1:0": { "r": 1, "g": 1, "b": 1, "a": 1 },
+        "1:1": { "r": 0.07, "g": 0.07, "b": 0.07, "a": 1 }
+      }
+    },
+    {
+      "id": "v2",
+      "name": "color/foreground",
+      "resolvedType": "COLOR",
+      "valuesByMode": {
+        "1:0": { "r": 0.07, "g": 0.07, "b": 0.07, "a": 1 },
+        "1:1": { "r": 0.2, "g": 0.2, "b": 0.2, "a": 1 }
+      }
+    },
+    {
+      "id": "v3",
+      "name": "color/surface",
+      "resolvedType": "COLOR",
+      "valuesByMode": {
+        "1:0": { "r": 0.96, "g": 0.96, "b": 0.96, "a": 1 }
+      }
+    }
+  ]
+}

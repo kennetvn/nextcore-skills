@@ -1,0 +1,19 @@
+{
+  "color": {
+    "background": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$extensions": { "mode": { "light": "#ffffff", "dark": "#121212" } }
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": "#111111",
+      "$extensions": { "mode": { "light": "#111111", "dark": "#f2f2f2" } }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "#f8fafc",
+      "$extensions": { "mode": { "light": "#f8fafc", "dark": "#1e293b" } }
+    }
+  }
+}

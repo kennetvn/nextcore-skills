@@ -220,6 +220,36 @@ test('token-audit: Style Dictionary and Tokens Studio JSON flatten groups and re
   }
 });
 
+test('token-audit: dark modes in Tokens Studio sets, DTCG $extensions, and Figma variables', () => {
+  const tsBad = tool('token-audit.mjs', fx('tokens', 'tokens-studio', 'dark-bad.json'), '--json');
+  assert.ok(tsBad.json.findings.some((f) => f.rule === 'contrast' && f.where === 'light: --color-foreground on --color-background'), 'Tokens Studio light contrast');
+  assert.ok(tsBad.json.findings.some((f) => f.rule === 'dark-missing' && f.where === '--color-surface'), 'Tokens Studio dark-missing');
+  assert.equal(tsBad.code, 1);
+  const tsGood = tool('token-audit.mjs', fx('tokens', 'tokens-studio', 'dark-good.json'), '--json');
+  assert.deepEqual(tsGood.json.findings, []);
+  assert.equal(tsGood.json.darkTokens, 3);
+  assert.equal(tsGood.code, 0);
+
+  const dtcgBad = tool('token-audit.mjs', fx('tokens', 'dtcg-modes', 'bad.json'), '--json');
+  assert.ok(dtcgBad.json.findings.some((f) => f.rule === 'contrast' && f.where === 'dark: --color-foreground on --color-background'), 'DTCG dark contrast');
+  assert.ok(dtcgBad.json.findings.some((f) => f.rule === 'dark-missing' && f.where === '--color-surface'), 'DTCG dark-missing');
+  assert.equal(dtcgBad.code, 1);
+  const dtcgGood = tool('token-audit.mjs', fx('tokens', 'dtcg-modes', 'good.json'), '--json');
+  assert.deepEqual(dtcgGood.json.findings, []);
+  assert.equal(dtcgGood.json.darkTokens, 3);
+  assert.equal(dtcgGood.code, 0);
+
+  const figBad = tool('token-audit.mjs', fx('tokens', 'figma-variables', 'bad.json'), '--json');
+  assert.ok(figBad.json.findings.some((f) => f.rule === 'contrast' && f.where === 'dark: --color-foreground on --color-background'), 'Figma dark contrast');
+  assert.ok(figBad.json.findings.some((f) => f.rule === 'dark-missing' && f.where === '--color-surface'), 'Figma dark-missing');
+  assert.equal(figBad.code, 1);
+  const figGood = tool('token-audit.mjs', fx('tokens', 'figma-variables', 'good.json'), '--json');
+  assert.deepEqual(figGood.json.findings, []);
+  assert.equal(figGood.json.tokens, 3);
+  assert.equal(figGood.json.darkTokens, 3);
+  assert.equal(figGood.code, 0);
+});
+
 test('token-audit: Tailwind v3 config read without executing it — bad fails, good stays silent, skips are counted', () => {
   const bad = tool('token-audit.mjs', fx('tokens', 'tw-bad', 'tailwind.config.js'), '--json');
   const got = bad.json.findings.map((f) => f.where);

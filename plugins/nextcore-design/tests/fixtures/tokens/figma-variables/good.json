@@ -1,0 +1,38 @@
+{
+  "modes": { "1:0": "Light", "1:1": "Dark" },
+  "variables": [
+    {
+      "id": "v1",
+      "name": "color/background",
+      "resolvedType": "COLOR",
+      "valuesByMode": {
+        "1:0": { "r": 1, "g": 1, "b": 1, "a": 1 },
+        "1:1": { "r": 0.07, "g": 0.07, "b": 0.07, "a": 1 }
+      }
+    },
+    {
+      "id": "v2",
+      "name": "color/text",
+      "resolvedType": "COLOR",
+      "valuesByMode": {
+        "1:0": { "r": 0.07, "g": 0.07, "b": 0.07, "a": 1 },
+        "1:1": { "r": 0.95, "g": 0.95, "b": 0.95, "a": 1 }
+      }
+    },
+    {
+      "id": "v3",
+      "name": "color/foreground",
+      "resolvedType": "COLOR",
+      "valuesByMode": {
+        "1:0": { "type": "VARIABLE_ALIAS", "id": "v2" },
+        "1:1": { "type": "VARIABLE_ALIAS", "id": "v2" }
+      }
+    },
+    {
+      "id": "v4",
+      "name": "spacing/sm",
+      "resolvedType": "FLOAT",
+      "valuesByMode": { "1:0": 8, "1:1": 8 }
+    }
+  ]
+}
