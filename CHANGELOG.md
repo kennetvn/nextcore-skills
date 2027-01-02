@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 ## [Unreleased]
 
 ### Added
+- `deploy-integration`: Kubernetes / Helm / Argo CD (GitOps) road in `references/channel-detection.md` + `references/gitops-argocd.md` and `templates/deploy-profile.gitops.example.json`, measured on a live `k3s v1.35.5` + `Helm v3.22.2` + `Argo CD v3.6.7` cluster (#44).
 - `slop-check` rule `missing-a11y-name` (warn): icon-only `<button>` without `aria-label` / `aria-labelledby` / `title`, and `<img>` without `alt` (`alt=""` is fine) (#22).
 
 ### Fixed

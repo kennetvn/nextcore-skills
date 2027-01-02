@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "project": "example-gitops-app",
+  "forbid": [
+    "never use mutable :latest tags with imagePullPolicy: IfNotPresent — pin immutable sha256 digests",
+    "never run kubectl rollout undo when Argo CD selfHeal is enabled — revert the GitOps commit instead"
+  ],
+  "targets": [
+    {
+      "id": "web",
+      "app": "HTTP service in namespace demo, Helm chart charts/demo, reconciled by Argo CD",
+      "channel": "gha",
+      "repoPath": ".",
+      "trigger": {
+        "push": { "branch": "main", "paths": ["src/**", "Dockerfile", "package.json"] },
+        "dispatch": true,
+        "who": "push to main builds and pushes the image digest, then updates charts/demo/values.yaml in the GitOps repo"
+      },
+      "gha": {
+        "workflow": ".github/workflows/build-and-promote.yml",
+        "name": "Build and Promote",
+        "runsOn": ["ubuntu-latest"],
+        "secrets": ["REGISTRY_PASSWORD", "GITOPS_DEPLOY_KEY"],
+        "vars": ["AUTO_PROMOTE"],
+        "flags": { "AUTO_PROMOTE": "unset (gh variable get AUTO_PROMOTE: not found) => off, CI pushes image only" }
+      },
+      "imageSource": {
+        "registry": "ghcr.io",
+        "repository": "ghcr.io/example/demo-app",
+        "refMode": "digest",
+        "updatedBy": "CI step writes image.digest in charts/demo/values.yaml",
+        "pullPolicy": "IfNotPresent"
+      },
+      "gitops": {
+        "tool": "argocd",
+        "app": "demo-app (namespace argocd)",
+        "repo": "https://github.com/example/app-gitops.git",
+        "path": "charts/demo",
+        "targetRevision": "main",
+        "autoSync": { "prune": true, "selfHeal": true }
+      },
+      "steps": [
+        "build and push container image, capture Docker-Content-Digest (sha256:...)",
+        "commit the new image.digest into charts/demo/values.yaml in the GitOps repo",
+        "wait for Argo CD sync.status=Synced, health.status=Healthy, operationState.phase=Succeeded",
+        "wait for kubectl rollout status deploy/demo-app -n demo and verify every Ready pod imageID matches the pushed digest"
+      ],
+      "verify": [
+        {
+          "url": "https://demo.example.com/healthz",
+          "via": "public",
+          "expect": 200,
+          "note": "HTTP 200 alone can come from the old pod during a failing wave -1 hook, paused Deployment, or ImagePullBackOff surge"
+        }
+      ],
+      "deployedSha": {
+        "file": "pod.status.containerStatuses[0].imageID",
+        "expect": "ghcr.io/example/demo-app@sha256:<pushed-manifest-digest>"
+      },
+      "rollback": {
+        "auto": false,
+        "how": "revert the GitOps commit that bumped image.digest so Argo CD reconciles back to the previous immutable digest",
+        "command": "git -C ../app-gitops revert --no-edit <bump-sha> && git -C ../app-gitops push origin main"
+      },
+      "forbid": []
+    }
+  ]
+}

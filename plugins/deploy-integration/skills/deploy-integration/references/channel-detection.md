@@ -35,3 +35,18 @@ grep -nE 'runs-on|self-hosted' .github/workflows/*.yml
 7. What did the last five runs do (green/red, minutes)?
 
 Write the answers into the profile and a short table for the person. Leave the pipeline as it is.
+
+## Kubernetes / Helm / Argo CD (GitOps)
+
+When CI only pushes an image and Argo CD syncs a Helm chart or Kustomize overlay, CI green proves only the push.
+Signals: `Chart.yaml`, `kustomization.yaml`, `argoproj.io` `Application`, or a CI step bumping a GitOps repo.
+
+Record ([deploy-profile.gitops.example.json](../templates/deploy-profile.gitops.example.json)): `imageSource` (tag/digest source), `gitops`
+(repo, path, branch), and `deployedSha` / `verify` comparing the pushed manifest digest with running pod
+`status.containerStatuses[].imageID`.
+
+Traps — read [gitops-argocd.md](gitops-argocd.md) (measured on live k3s + Helm + Argo CD):
+
+- `:latest` + `IfNotPresent` stays `Synced` / `Healthy` on the old digest;
+- a failing `sync-wave: "-1"` hook blocks the Deployment while `health` stays `Healthy`;
+- a paused or stuck rollout serves `200` from the old pod while `opPhase` is `Succeeded`.

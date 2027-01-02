@@ -148,7 +148,7 @@ before the SKILL.md split (#48). A route that grows past its budget fails the te
 | a bug fixed twice already | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/diagnose-before-patch.md` | 17.5 KB | 19.7 KB (−11%) | ~4500 |
 | several agents on one repo | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/parallel-agents.md` | 21.5 KB | 21.0 KB (+2%) | ~5500 |
 | working from a GitHub issue | `nextcore-workflow/SKILL.md` → `nextcore-workflow/references/issue-and-commit-trail.md` | 23.8 KB | 24.8 KB (−4%) | ~6100 |
-| deploy through an existing pipeline | `deploy-integration/SKILL.md` → `deploy-integration/references/channel-detection.md` → `deploy-integration/references/profile-schema.md` | 18.1 KB | 18.1 KB (same) | ~4600 |
+| deploy through an existing pipeline | `deploy-integration/SKILL.md` → `deploy-integration/references/channel-detection.md` → `deploy-integration/references/profile-schema.md` | 19.0 KB | 18.1 KB (+5%) | ~4900 |
 | take over a server you can already reach | `deploy-integration/SKILL.md` → `deploy-integration/references/existing-vps-import.md` → `deploy-integration/references/profile-schema.md` | 18.3 KB | 18.3 KB (same) | ~4700 |
 | set up a new server from address + root + password | `deploy-integration/SKILL.md` → `deploy-integration/references/new-vps-bootstrap.md` → `deploy-integration/references/profile-schema.md` | 19.3 KB | 19.2 KB (same) | ~4900 |
 | third-party platform (Zalo) | `cases/zalo/README.md` | 8.5 KB | 8.5 KB (same) | ~2200 |

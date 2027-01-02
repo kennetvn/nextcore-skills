@@ -154,6 +154,18 @@ test('deploy-integration: the template parses and holds no secret values', () =>
   assert.ok(out.errors.every((e) => /workflow not found/.test(e.msg)), 'only the missing example workflow is reported');
 });
 
+test('deploy-integration: the GitOps template parses and holds no secret values', () => {
+  const t = join(root, 'plugins/deploy-integration/skills/deploy-integration/templates/deploy-profile.gitops.example.json');
+  const p = JSON.parse(readFileSync(t, 'utf8'));
+  assert.equal(p.version, 1);
+  assert.equal(p.targets[0].imageSource.refMode, 'digest');
+  assert.equal(p.targets[0].gitops.tool, 'argocd');
+  const r = spawnSync(process.execPath, [CHECK, t, '--json'], { encoding: 'utf8' });
+  const out = JSON.parse(r.stdout);
+  assert.deepEqual(out.errors.filter((e) => e.target === 'profile'), [], 'no secret-value findings in the GitOps template');
+  assert.ok(out.errors.every((e) => /workflow not found/.test(e.msg)), 'only the missing example workflow is reported');
+});
+
 test('nextcore-install: --skills deploy puts deploy-integration where the agent reads it', () => {
   const d = mkdtempSync(join(tmpdir(), 'dpi-'));
   const r = spawnSync(process.execPath, [join(root, 'cli/nextcore-install.mjs'), '--agent', 'claude', '--skills', 'deploy', '--dir', d], { encoding: 'utf8' });
