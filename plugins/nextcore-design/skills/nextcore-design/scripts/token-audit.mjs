@@ -11,6 +11,7 @@
 //   Android values/colors.xml and values-night/colors.xml (→ --android-color-<name>; ARGB and @color references).
 //   iOS *.xcassets/**/*.colorset/Contents.json (→ --ios-color-<name>; sRGB / display-P3 floats, 0–255 ints, hex; luminosity: dark).
 //   Flutter .dart files with ColorScheme(...) / ThemeData(...) (→ --flutter-<role>; Color(0xAARRGGBB) & Colors.<name>; darkTheme / Brightness.dark).
+//   Jetpack Compose .kt files with lightColorScheme(...) / darkColorScheme(...) and val X = Color(0xFF...) (→ --compose-<role>).
 //   Style Dictionary / Tokens Studio JSON (nested color groups → --group-name; dot-path aliases are resolved).
 //
 // Checks
@@ -499,6 +500,64 @@ function flutterTheme(text) {
   return { lightColors, darkColors, skipped };
 }
 
+const COMPOSE_COLORS = {
+  White: '#ffffff', Black: '#000000', Transparent: '#00000000',
+  Red: '#ff0000', Green: '#00ff00', Blue: '#0000ff',
+  Yellow: '#ffff00', Cyan: '#00ffff', Magenta: '#ff00ff',
+  Gray: '#888888', DarkGray: '#444444', LightGray: '#cccccc',
+};
+
+function parseComposeColor(expr, vals, seen = new Set()) {
+  const s = expr.trim();
+  let m = s.match(/^(?:androidx\.compose\.ui\.graphics\.)?Color\(\s*0x([0-9a-fA-F_]+)\s*\)$/);
+  if (m) {
+    const h = m[1].replace(/_/g, '');
+    if (h.length === 8) return argbHexToCss(h);
+    if (h.length === 6) return `#${h.toLowerCase()}`;
+    return null;
+  }
+  m = s.match(/^(?:androidx\.compose\.ui\.graphics\.)?Color\.([A-Z][a-zA-Z]*)$/);
+  if (m && COMPOSE_COLORS[m[1]]) return COMPOSE_COLORS[m[1]];
+  if (/^[A-Za-z_]\w*$/.test(s) && vals.has(s) && !seen.has(s)) {
+    seen.add(s);
+    return parseComposeColor(vals.get(s), vals, seen);
+  }
+  return null;
+}
+
+function collectComposeVals(text, vals) {
+  const src = stripJsComments(text);
+  for (const m of src.matchAll(/\bval\s+([A-Za-z_]\w*)\s*(?::\s*(?:androidx\.compose\.ui\.graphics\.)?Color\s*)?=\s*([^\n;,()]+(?:\([^)]*\))?)/g)) {
+    vals.set(m[1], m[2].trim());
+  }
+}
+
+/** Jetpack Compose .kt lightColorScheme / darkColorScheme → { lightColors, darkColors, skipped }. Never executes the file. */
+function composeTheme(text, vals) {
+  const src = stripJsComments(text);
+  const lightColors = [];
+  const darkColors = [];
+  let skipped = 0;
+
+  for (const m of src.matchAll(/\bdynamic(?:Light|Dark)ColorScheme\s*\(/g)) skipped++;
+
+  for (const m of src.matchAll(/\b(light|dark)ColorScheme\s*\(/g)) {
+    const isDark = m[1] === 'dark';
+    const openIdx = m.index + m[0].length - 1;
+    const call = matchBalanced(src, openIdx);
+    if (!call) continue;
+    for (const arg of splitTopLevelArgs(call.body)) {
+      const kv = arg.match(/^([A-Za-z_]\w*)\s*=\s*([\s\S]+)$/);
+      if (!kv) { skipped++; continue; }
+      const [, key, val] = kv;
+      const hex = parseComposeColor(val, vals);
+      if (!hex) { skipped++; continue; }
+      (isDark ? darkColors : lightColors).push([`compose-${tokenSlug(key)}`, hex]);
+    }
+  }
+  return { lightColors, darkColors, skipped };
+}
+
 /** Expand .xcassets / .colorset directories into sorted Contents.json paths. */
 function expandTokenFiles(files) {
   const out = [];
@@ -523,7 +582,12 @@ const light = new Map();
 const dark = new Map();
 const sources = []; // non-CSS files: what was read, what was skipped
 let hasDark = false;
-for (const f of expandTokenFiles(tokenFiles)) {
+const expandedFiles = expandTokenFiles(tokenFiles);
+const composeVals = new Map();
+for (const f of expandedFiles) {
+  if (/\.kt$/i.test(f)) collectComposeVals(readFileSync(f, 'utf8'), composeVals);
+}
+for (const f of expandedFiles) {
   const raw = readFileSync(f, 'utf8');
   if (/\.colorset[\\/]Contents\.json$/i.test(f)) {
     const { lightColors, darkColors, skipped } = iosColorSet(raw, f);
@@ -559,6 +623,14 @@ for (const f of expandTokenFiles(tokenFiles)) {
     for (const [k, v] of darkColors) dark.set(k, v);
     if (darkColors.length) hasDark = true;
     sources.push(`${f}: ${lightColors.length + darkColors.length} Flutter colour(s)${darkColors.length ? ' (incl. dark)' : ''}${skipped ? `, ${skipped} skipped (not a literal colour)` : ''}`);
+    continue;
+  }
+  if (/\.kt$/i.test(f)) {
+    const { lightColors, darkColors, skipped } = composeTheme(raw, composeVals);
+    for (const [k, v] of lightColors) light.set(k, v);
+    for (const [k, v] of darkColors) dark.set(k, v);
+    if (darkColors.length) hasDark = true;
+    sources.push(`${f}: ${lightColors.length + darkColors.length} Compose colour(s)${darkColors.length ? ' (incl. dark)' : ''}${skipped ? `, ${skipped} skipped (not a literal colour)` : ''}`);
     continue;
   }
   if (/tailwind\.config\.[cm]?[jt]s$/i.test(f)) {

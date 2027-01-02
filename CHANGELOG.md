@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · versioning: 
 ## [Unreleased]
 
 ### Added
+- **token-audit** — read Jetpack Compose `.kt` `lightColorScheme(...)` / `darkColorScheme(...)` and `val X = Color(0xFF...)` definitions mapped to `--compose-<role>` with automatic `onX` on `X` pairing. (#17)
 - **token-audit** — read Flutter `.dart` `ThemeData` / `ColorScheme` definitions (`Color(0xAARRGGBB)`, `Colors.<name>`, `darkTheme:` / `Brightness.dark`), auto-pairing `onX` on `X`. (#16)
 - **token-audit** — read iOS asset catalog colour sets (`*.xcassets/**/*.colorset/Contents.json`) with sRGB / display-P3 floats, 0–255 ints, hex components, and `luminosity: dark` appearances. (#15)
 - `nextcore-workflow` 1.5.7: "Work you find yourself" in `references/autonomy-and-issues.md`. A proposal carries a goal, a reproduced number, the expected change and a duplicate check; the owner approves.

@@ -46,6 +46,7 @@ What the checkers found on that codebase on day one (56 drawings, 2,226 UI sourc
 | Android | — | `values/colors.xml`, `values-night/colors.xml` | — |
 | iOS | — | `*.xcassets/**/*.colorset/Contents.json` | — |
 | Flutter | — | `.dart` `ColorScheme(...)` / `ThemeData(...)` | — |
+| Jetpack Compose | — | `.kt` `lightColorScheme(...)` / `darkColorScheme(...)` | — |
 
 `routes.txt` is one path per line; `{id}`, `:id`, `<id>`, `[id]` count as wildcards. Tested on a Next.js app
 (2,226 UI files, 2 s) and a plain-PHP admin (0.5 s), where it surfaced 20 extra violet hex gradients the word-based rule had missed.
